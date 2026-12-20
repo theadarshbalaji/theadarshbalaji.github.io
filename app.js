@@ -1,7 +1,7 @@
-import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797788739';
-import { mountScene, mountHero } from './scenes.js?v=1797788739';
-import { mountDemo } from './demos.js?v=1797788739';
-import { createStars } from './stars.js?v=1797788739';
+import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797788873';
+import { mountScene, mountHero } from './scenes.js?v=1797788873';
+import { mountDemo } from './demos.js?v=1797788873';
+import { createStars } from './stars.js?v=1797788873';
 const RESUME = 'Adarsh_Balaji_Resume.pdf';
 const DEFAULT_ACC = '#22d3ee';
 const CAT_ACC = { hw: '#ff9f43', sw: '#22d3ee' };
@@ -68,11 +68,10 @@ const HPIC = { projects: 'img/cyclops/cybot.webp', work: 'img/photos/marut_team.
 const intro = `<p class="kicker hero-name">Adarsh Balaji</p><p class="avail"><i aria-hidden="true"></i>Open to Summer 2027 internships</p>`;
 const nowline = () => `<p class="nowline"><span>${icon('brief', 16)} AI Intern, <b>Landus</b></span><span>${icon('cap', 16)} Research Assistant, <b>TrAC</b></span><span>${icon('badge', 16)} <b>3.84</b> GPA</span></p>`;
 const STORY = [
-  ['me_offclock', 'Off the clock', `<p>I’m Adarsh, a Computer Engineering junior at Iowa State with a minor in Cyber-Physical Systems. I spent my first two years studying Computer Science at BITS Pilani before transferring through the 2+2 program.</p>
+  ['me_offclock', 'Off the clock', `<p>I’m Adarsh, a Computer Engineering junior at Iowa State with a minor in Cyber-Physical Systems. I spent my first two years studying Computer Science at <b>BITS Pilani</b>, one of India’s premier engineering institutes, before transferring through its 2+2 program with Iowa State.</p>
     <p>I work where software meets the physical world: embedded firmware, sensing and controls, and automation, with machine learning where it earns its place. I care about systems that behave the same in the field as they did on the bench.</p>`],
-  ['rack_wide', 'The Cy4CEA grow rack at TrAC', `<p>I do research at Iowa State’s <b>Translational AI Center (TrAC)</b>, a Board of Regents–approved research hub that pairs AI researchers from all seven of the university’s colleges with domain experts to take AI out of the paper and into the real world. It’s also a member of NIST’s U.S. AI Safety Institute Consortium.</p>
-    <p>There, I’m building the sensing and controls for Cy4CEA, the university’s indoor hydroponics testbed: tying crop cameras, Modbus sensor networks and PLC safety interlocks into one data pipeline, and developing nutrient-dosing and lighting controllers designed for model predictive control.</p>
-    <p>On the industry side, I’m an <b>AI Intern at Landus Cooperative</b>, an Iowa farmer-owned cooperative, working in business analytics: turning enterprise grain, seed and crop-input transaction data into demand and price forecasts, and an LLM-driven workflow that turns those forecasts into recommendations for growers.</p>`],
+  ['rack_wide', 'The Cy4CEA grow rack at TrAC', `<p>I do research at Iowa State’s <b>Translational AI Center (TrAC)</b>, the university’s hub for taking AI out of the paper and into the real world, with faculty from all seven of its colleges. There, I’m building the sensing and controls for Cy4CEA, an indoor hydroponics testbed: tying crop cameras, Modbus sensor networks and PLC safety interlocks into one data pipeline, and developing nutrient-dosing and lighting controllers designed for model predictive control.</p>
+    <p>At <b>Landus Cooperative</b>, I’m using AI to drive smarter business decisions for an Iowa farmer-owned cooperative. I’m building forecasting models that anticipate what growers will buy and where grain prices are heading, and an agentic AI layer that turns those forecasts into decisions the business can act on.</p>`],
   ['marut_team', 'With the engineering team at Marut Drones', `<p>Before that, I spent a summer at <b>Marut Drones</b> in Hyderabad writing ArduPilot firmware for agricultural spray drones and flight-testing it on real aircraft: a filter that stops false descents over irrigation wells, faster radar response, and a hill-climb assist for terraced farms.</p>`],
   ['court_days', 'Team runner-up with BITS Pilani', `<p>Away from my laptop, you’ll find me on the badminton court, where I won Men’s Singles gold at the 2026 Iowa Open, or hunting down the next great place to eat. I’m a big foodie.</p>`],
 ];
