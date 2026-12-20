@@ -379,7 +379,7 @@ export const jobs = [
       'Synchronising environmental telemetry with visual crop logs, so every plant image is stored with the conditions it grew in.',
       'Developing automated nutrient-dosing and lighting controllers designed for real-time model predictive control (MPC).',
       'Built an interactive 3D, 21-step simulator for planning the first prototype build.'],
-    stack: ['Modbus', 'PLC interlocks', 'Computer vision', 'Model predictive control', 'Python', 'three.js'], link: '#/projects/cy4cea-build', linkLabel: 'See the build simulator', photo: ['rack', 'The Cy4CEA grow rack: NFT channels with the first seedlings under the lights'] },
+    stack: ['Modbus', 'PLC interlocks', 'Computer vision', 'Model predictive control', 'Python', 'three.js'], link: '#/projects/cy4cea-build', linkLabel: 'See the build simulator' },
   { logo: 'marut', bg: '#fff', role: 'Engineering Intern', org: 'Marut Drones', type: 'Internship', place: 'Hyderabad, India', time: 'Jun – Jul 2026', via: 'Production → Software Engineering',
     summary: 'Wrote flight-controller firmware for agricultural spray drones and tested it on real aircraft in the field.',
     points: ['Engineered a 2.5 s asymmetric delay filter in ArduPilot’s surface tracking that stops false descents over wells and crop gaps while keeping instant climb response.',

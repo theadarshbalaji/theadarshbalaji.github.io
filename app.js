@@ -1,7 +1,7 @@
-import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797787248';
-import { mountScene, mountHero } from './scenes.js?v=1797787248';
-import { mountDemo } from './demos.js?v=1797787248';
-import { createStars } from './stars.js?v=1797787248';
+import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797788071';
+import { mountScene, mountHero } from './scenes.js?v=1797788071';
+import { mountDemo } from './demos.js?v=1797788071';
+import { createStars } from './stars.js?v=1797788071';
 const RESUME = 'Adarsh_Balaji_Resume.pdf';
 const DEFAULT_ACC = '#22d3ee';
 const CAT_ACC = { hw: '#ff9f43', sw: '#22d3ee' };
@@ -35,9 +35,9 @@ const ico = {
 };
 
 const SECTIONS = [
+  { id: 'education', n: 'Education', icon: 'cap', title: 'Where I study.', lede: 'Computer Engineering at Iowa State, by way of BITS Pilani through the 2+2 program.' },
   { id: 'work', n: 'Work', icon: 'brief', title: 'Where I’ve worked.', lede: 'Industry, research and the field: AI for a farmer-owned cooperative, sensing and control for a hydroponics testbed, and firmware on real spray drones.' },
   { id: 'projects', n: 'Projects', icon: 'grid', title: 'Things I’ve built.', lede: 'Drone firmware, FPGA neural networks, robots and AI systems. Each one opens into a full walkthrough: the problem, the engineering and the results.' },
-  { id: 'education', n: 'Education', icon: 'cap', title: 'Where I study.', lede: 'Computer Engineering at Iowa State, by way of BITS Pilani through the 2+2 program.' },
   { id: 'leadership', n: 'Beyond engineering', icon: 'flag', title: 'Leading, serving, competing.', lede: 'Leading teams, representing my cohort and competing on the badminton court.' },
   { id: 'certifications', n: 'Certifications', icon: 'badge', title: 'Certifications.', lede: 'Coursework I’ve taken on beyond the degree.' },
   { id: 'letters', n: 'Letters', icon: 'quote', title: 'In their words.', lede: 'What the people I’ve worked for say about my work.' },
@@ -63,10 +63,36 @@ const preview = {
   contact: () => 'Write to me from here',
 };
 
-const HOME = new URLSearchParams(location.search).get('home') || 'split';
+const HOME = new URLSearchParams(location.search).get('home') || 'about';
 const HPIC = { projects: 'img/cyclops/cybot.webp', work: 'img/photos/marut_team.webp', education: 'img/photos/rack.webp', leadership: 'img/photos/runner_up_trophy.webp', letters: 'img/photos/marut_team.webp', certifications: 'img/me/standing.webp', contact: 'img/me/seated.webp' };
 const intro = `<p class="kicker hero-name">Adarsh Balaji</p><p class="avail"><i aria-hidden="true"></i>Open to Summer 2027 internships</p>`;
 const nowline = () => `<p class="nowline"><span>${icon('brief', 16)} AI Intern, <b>Landus</b></span><span>${icon('cap', 16)} Research Assistant, <b>TrAC</b></span><span>${icon('badge', 16)} <b>3.84</b> GPA</span></p>`;
+function homeAbout() {
+  return `<section class="habout"><div class="wrap">
+    <div class="ha-main">
+      <header class="ha-head">
+        <img class="ha-face" src="img/photos/me_headshot.webp" alt="Adarsh Balaji" width="900" height="900" decoding="async" fetchpriority="high">
+        <div><h1 class="hs-name">Adarsh Balaji</h1>
+          <p class="ha-role">Embedded systems · Controls · Automation</p>
+          <p class="avail"><i aria-hidden="true"></i>Open to Summer 2027 internships</p></div>
+      </header>
+      <div class="ha-bio">
+        <p>I’m a Computer Engineering junior at Iowa State, minoring in Cyber-Physical Systems, and I started out at BITS Pilani through the 2+2 program.</p>
+        <p>I like the part of engineering where software meets the physical world. I’ve written terrain-following firmware that flies on agricultural spray drones, put a neural network into FPGA logic, and I’m now building the sensing and control backbone for a hydroponics research lab.</p>
+        <p>Today I’m an AI Intern at Landus Cooperative and an undergraduate researcher at Iowa State’s Translational AI Center. Away from the bench, you’ll find me on the badminton court.</p>
+      </div>
+      <div class="ha-pics">
+        <figure><img src="img/photos/me_offclock.webp" alt="Adarsh in a black leather jacket, taking a mirror photo" loading="lazy" decoding="async"><figcaption>Off the clock</figcaption></figure>
+        <figure><img src="img/photos/golden_hour.webp" alt="An orange sky over a quiet road at dusk" loading="lazy" decoding="async"><figcaption>Golden hour</figcaption></figure>
+        <figure><img src="img/photos/runner_up_trophy.webp" alt="Adarsh holding a badminton team trophy" loading="lazy" decoding="async"><figcaption>Court days</figcaption></figure>
+      </div>
+      <div class="stack ha-tags">${['Ames, Iowa', 'Computer Engineering', 'Cyber-Physical Systems', 'Embedded C/C++', 'ArduPilot', 'FPGA', 'Applied ML', 'Badminton'].map(t => `<span>${t}</span>`).join('')}</div>
+    </div>
+    <nav class="ha-nav" aria-label="Sections"><p class="sk">Explore</p>${SECTIONS.map((x, i) => `<a href="#/${x.id}"><span class="tn">${String(i + 1).padStart(2, '0')}</span><b>${x.n}</b><span class="go" aria-hidden="true">→</span></a>`).join('')}
+      <div class="ha-links"><a href="${RESUME}" target="_blank" rel="noopener">Résumé ↓</a><a href="https://www.linkedin.com/in/theadarshbalaji/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="${GH}" target="_blank" rel="noopener">GitHub ↗</a></div>
+    </nav>
+  </div></section>`;
+}
 function homeSplit() {
   return `<section class="hsplit"><div class="wrap">
     <div class="hs-l">
@@ -94,6 +120,7 @@ function homeIcons() {
 }
 
 function home() {
+  if (HOME === 'about') return homeAbout();
   if (HOME === 'split') return homeSplit();
   if (HOME === 'type') return homeType();
   if (HOME === 'icons') return homeIcons();
@@ -341,7 +368,7 @@ addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey || e.altKey || /in
 async function sendMail(e) {
   e.preventDefault();
   const f = e.target, st = $('#cstat'), btn = $('#send');
-  if (!f.checkValidity()) { st.textContent = 'Please add your name, a subject and a message.'; f.reportValidity(); return; }
+  if (!f.checkValidity()) { st.textContent = 'Add your name, a subject and a message.'; f.reportValidity(); return; }
   const d = Object.fromEntries(new FormData(f)); if (d._honey) return;
   btn.disabled = true; st.textContent = 'Sending…';
   const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(d._subject)}&body=${encodeURIComponent(d.message + '\n\n— ' + d.name)}`;
@@ -350,7 +377,7 @@ async function sendMail(e) {
     const j = await r.json().catch(() => ({}));
     if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || 'failed');
     f.reset(); st.innerHTML = 'Sent. Thanks, I’ll get back to you soon.';
-  } catch { st.innerHTML = `Couldn’t send from here right now. <a href="${mailto}">Open it in your mail app</a> instead.`; }
+  } catch { st.innerHTML = `Opening your mail app to finish sending… <a href="${mailto}">Click here</a> if it doesn’t open.`; location.href = mailto; }
   btn.disabled = false;
 }
 
