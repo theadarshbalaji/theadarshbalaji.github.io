@@ -1,7 +1,7 @@
-import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797789873';
-import { mountScene, mountHero } from './scenes.js?v=1797789873';
-import { mountDemo } from './demos.js?v=1797789873';
-import { createStars } from './stars.js?v=1797789873';
+import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797790585';
+import { mountScene, mountHero } from './scenes.js?v=1797790585';
+import { mountDemo } from './demos.js?v=1797790585';
+import { createStars } from './stars.js?v=1797790585';
 const RESUME = 'Adarsh_Balaji_Resume.pdf';
 const DEFAULT_ACC = '#22d3ee';
 const CAT_ACC = { hw: '#ff9f43', sw: '#22d3ee' };
@@ -224,14 +224,14 @@ function educationPage() {
 
 function leadershipPage() {
   return frame('leadership', `<section class="sec tight" style="padding-top:10px"><div class="wrap">
-    <ol class="lead">${leadership.map((l, i) => `<li class="reveal${l.photos ? ' wide' : ''}">
+    <ol class="lead">${leadership.map((l, i) => `<li class="reveal${l.photos ? ' wide' : ''}${l.photo ? ' withph' : ''}">
       <div class="lstat"><b>${l.stat}</b><span>${l.statLabel}</span></div>
       <div class="lbody"><h3>${l.title}</h3><p class="org">${l.org} <time>${l.time}</time></p>
         <ul>${l.points.map(x => `<li>${x}</li>`).join('')}</ul>
         ${l.badge ? `<span class="badge">★ ${l.badge}</span>` : ''}
         ${l.link ? `<a class="pill mag" style="margin-top:14px" href="${l.link}">${l.linkLabel} ${arrow}</a>` : ''}
         ${l.photos ? `<div class="lphotos">${l.photos.map(([f, c]) => `<figure><button type="button" class="zoom" data-src="img/photos/${f}.webp" data-cap="${c}" aria-label="Enlarge photo: ${c}"><img src="img/photos/${f}.webp" alt="${c}" loading="lazy" decoding="async"></button><figcaption>${c}</figcaption></figure>`).join('')}</div>` : ''}
-      </div></li>`).join('')}</ol>
+      </div>${l.photo ? `<figure class="lph"><button type="button" class="zoom" data-src="img/photos/${l.photo[0]}.webp" data-cap="${l.photo[1]}" aria-label="Enlarge photo: ${l.photo[1]}"><img src="img/photos/${l.photo[0]}.webp" alt="${l.photo[1]}" loading="lazy" decoding="async"></button><figcaption>${l.photo[1]}</figcaption></figure>` : ''}</li>`).join('')}</ol>
     <div class="clubs reveal"><p class="sk">Clubs & societies</p><div class="stack">${clubs.map(c => `<span>${c}</span>`).join('')}</div></div>
   </div></section>`);
 }
