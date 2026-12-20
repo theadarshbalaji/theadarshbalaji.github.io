@@ -1,8 +1,7 @@
-import { projects, jobs, leadership, certs, education, GH } from './data.js?v=1797740721';
-import { mountScene, mountHero } from './scenes.js?v=1797740721';
-import { mountDemo } from './demos.js?v=1797740721';
-import { mountAvatar } from './avatar.js?v=1797740721';
-import { createStars } from './stars.js?v=1797740721';
+import { projects, jobs, leadership, certs, education, GH } from './data.js?v=1797740919';
+import { mountScene, mountHero } from './scenes.js?v=1797740919';
+import { mountDemo } from './demos.js?v=1797740919';
+import { createStars } from './stars.js?v=1797740919';
 const RESUME = 'Adarsh_Balaji_Resume.pdf';
 const DEFAULT_ACC = '#22d3ee';
 const CAT_ACC = { hw: '#ff9f43', sw: '#22d3ee' };
@@ -39,7 +38,7 @@ function home() {
   const feat = ['cyclops', 'loadsense', 'radar-latency'].map(s => projects.find(p => p.slug === s));
   return `
   <section class="hero">
-    <div class="me"><canvas id="me3d" role="img" aria-label="3D model of Adarsh in a suit; drag to turn it around"></canvas><span class="me-hint" aria-hidden="true">drag to spin 360°</span></div>
+    <figure class="me portrait spot"><img src="img/me/standing.webp" alt="Adarsh Balaji in a navy suit, arms crossed" width="519" height="1778" decoding="async" fetchpriority="high"></figure>
     <div class="wrap">
       <p class="kicker hero-name">Adarsh Balaji</p>
       <h1><span class="line"><span>I build systems</span></span><span class="line"><span>that sense,</span></span><span class="line"><span><em>decide</em> and act.</span></span></h1>
@@ -152,7 +151,7 @@ function contact() {
     <p class="lede">Open to internships and new opportunities.<br>Always happy to talk ideas, tech or badminton.</p>
     <div class="row"><button class="pill solid mag" type="button" id="copyEmail">adarshbhyd@gmail.com <span aria-hidden="true">⧉</span></button><a class="pill mag" href="https://www.linkedin.com/in/theadarshbalaji/" target="_blank" rel="noopener">LinkedIn ${ico.ext}</a><a class="pill mag" href="${GH}" target="_blank" rel="noopener">GitHub ${ico.ext}</a><a class="pill mag" href="${RESUME}" target="_blank" rel="noopener">Résumé ↓</a></div>
     <p class="copy" id="copyMsg" aria-live="polite">Click the email to copy it.</p>
-  </div><div class="me me-sit"><canvas id="sit3d" role="img" aria-label="3D model of Adarsh sitting on a stool; drag to turn it around"></canvas><span class="me-hint" aria-hidden="true">drag to spin 360°</span></div></div></section>`;
+  </div><figure class="me-sit portrait"><img src="img/me/seated.webp" alt="Adarsh Balaji sitting on a stool in a navy suit" width="780" height="1768" loading="lazy" decoding="async"></figure></div></section>`;
 }
 
 const cta = (h, t, href, l) => `<div class="wrap"><div class="cta reveal"><div><h3>${h}</h3><p class="lede" style="font-size:16px;margin-top:6px">${t}</p></div><a class="pill solid mag" href="${href}">${l} ${arrow}</a></div></div>`;
@@ -203,8 +202,6 @@ function hydrate() {
   const hc = $('#hero3d'); if (hc) scenes.push(mountHero(hc, 'wave'));
   const pc = $('#p3d'); if (pc) { const p = projects.find(x => location.hash.endsWith('/' + x.slug)); scenes.push(mountScene(pc, p.scene)); }
   const bc = $('#bad3d'); if (bc) scenes.push(mountScene(bc, 'badminton'));
-  const mc = $('#me3d'); if (mc) { const pr = mountAvatar(mc, { base: 'img/me/standing', height: 4.6, bulge: .2, spot: true, beamLevel: .34 }); scenes.push({ dispose() { pr.then(v => v.dispose()); } }); }
-  const sc = $('#sit3d'); if (sc) { const pr = mountAvatar(sc, { base: 'img/me/seated', height: 4.4, bulge: .2, spot: false }); scenes.push({ dispose() { pr.then(v => v.dispose()); } }); }
   const dm = $('#demo'); if (dm) { const p = projects.find(x => location.hash.endsWith('/' + x.slug)); cleanups.push(mountDemo(dm, p.demo)); }
   const chips = $$('.chips button', app);
   chips.forEach(b => b.addEventListener('click', () => { chips.forEach(c => c.setAttribute('aria-pressed', c === b)); const f = b.dataset.f; $$('#cards .card').forEach(c => { c.hidden = f !== 'all' && c.dataset.tag !== f; }); }));
