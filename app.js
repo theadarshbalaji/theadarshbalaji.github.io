@@ -1,7 +1,7 @@
-import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797786977';
-import { mountScene, mountHero } from './scenes.js?v=1797786977';
-import { mountDemo } from './demos.js?v=1797786977';
-import { createStars } from './stars.js?v=1797786977';
+import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797787248';
+import { mountScene, mountHero } from './scenes.js?v=1797787248';
+import { mountDemo } from './demos.js?v=1797787248';
+import { createStars } from './stars.js?v=1797787248';
 const RESUME = 'Adarsh_Balaji_Resume.pdf';
 const DEFAULT_ACC = '#22d3ee';
 const CAT_ACC = { hw: '#ff9f43', sw: '#22d3ee' };
@@ -220,20 +220,28 @@ function lettersPage() {
 }
 
 function certsPage() {
-  return frame('certifications', `<section class="sec tight" style="padding-top:10px"><div class="wrap">
-    <div class="grid">${certs.map(c => `<div class="box cert reveal"><div class="lg" style="background:#fff">${logo(c.logo, c.by)}</div><div><h3 style="font-size:19px">${c.title}</h3><p class="org" style="margin:4px 0 0">${c.by}</p><time>${c.time}</time></div></div>`).join('')}</div>
-  </div></section>`);
+  return frame('certifications', `<section class="sec tight" style="padding-top:10px"><div class="wrap"><div class="certs">
+    ${certs.map(c => `<article class="cert2 reveal"><div class="lg" style="background:#fff">${logo(c.logo, c.by)}</div><div>
+      <div class="jhead"><div><h3>${c.title}</h3><p class="org">${c.by}</p></div><time>${c.time}</time></div>
+      <p class="csum">${c.summary}</p>
+      ${c.courses ? `<p class="sk">Courses</p><ol class="clist">${c.courses.map(x => `<li>${x}</li>`).join('')}</ol>` : ''}
+      <p class="sk">What I learned</p><div class="stack">${c.skills.map(x => `<span>${x}</span>`).join('')}</div>
+      ${c.url ? `<a class="pill" style="margin-top:18px" href="${c.url}" target="_blank" rel="noopener">View credential ${ico.ext}</a>` : ''}
+    </div></article>`).join('')}
+  </div></div></section>`);
 }
 
 const EMAIL = 'adarshbhyd@gmail.com';
 function contactPage() {
   return frame('contact', `<section class="sec tight" style="padding-top:10px"><div class="wrap ctgrid">
-    <form class="compose reveal" id="compose" novalidate>
-      <div class="frow"><label class="fld"><span>Name</span><input name="name" required autocomplete="name" placeholder="Your name"></label>
-      <label class="fld"><span>Subject</span><input name="_subject" required placeholder="Summer 2027 internship"></label></div>
+    <form class="compose ol reveal" id="compose" novalidate>
+      <div class="otool"><button class="osend" type="submit" id="send">${icon('mail', 15)} Send</button><button class="odisc" type="reset">Discard</button><span class="otitle">New message</span></div>
+      <div class="orow"><span>To</span><span class="ochip"><i>AB</i>Adarsh Balaji</span></div>
+      <label class="orow"><span>From</span><input name="name" required autocomplete="name" placeholder="Your name"></label>
+      <label class="orow"><span>Subject</span><input name="_subject" required placeholder="Add a subject"></label>
       <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
-      <label class="fld"><span>Message</span><textarea name="message" required rows="7" placeholder="Hi Adarsh, …"></textarea></label>
-      <div class="cfoot"><button class="pill solid" type="submit" id="send">Send message ${icon('mail', 16)}</button><p id="cstat" aria-live="polite"></p></div>
+      <textarea name="message" required rows="9" placeholder="Hi Adarsh,&#10;&#10;" aria-label="Message"></textarea>
+      <p id="cstat" class="ostat" aria-live="polite"></p>
     </form>
     <div class="cside reveal">
       <figure class="me-sit portrait"><img src="img/me/seated.webp" alt="Adarsh Balaji sitting on a stool in a navy suit" width="780" height="1768" loading="lazy" decoding="async"></figure>

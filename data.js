@@ -416,16 +416,24 @@ export const letters = [
 ]
 
 export const certs = [
-  { logo: 'dlai', title: 'Deep Learning Specialization', by: 'DeepLearning.AI', time: 'May 2026' },
-  { logo: 'dlai', title: 'Machine Learning Specialization', by: 'DeepLearning.AI · Stanford', time: 'Nov 2025' },
-  { logo: 'google', title: 'Student Upskilling Launchpad', by: 'Google', time: 'May 2025' },
-];
+  { logo: 'dlai', title: 'Deep Learning Specialization', by: 'DeepLearning.AI · Stanford', time: 'May 2026', url: 'https://www.coursera.org/account/accomplishments/specialization/PO8ZNNJ50E86',
+    summary: 'Five courses on building, tuning and shipping neural networks in TensorFlow.',
+    courses: ['Neural Networks and Deep Learning', 'Improving Deep Neural Networks: tuning, regularization, optimization', 'Structuring Machine Learning Projects', 'Convolutional Neural Networks', 'Sequence Models'],
+    skills: ['Backpropagation', 'Hyperparameter tuning', 'CNNs', 'RNNs & LSTMs', 'Transformers', 'Transfer learning', 'TensorFlow'] },
+  { logo: 'dlai', title: 'Machine Learning Specialization', by: 'DeepLearning.AI · Stanford', time: 'Nov 2025', url: 'https://www.coursera.org/account/accomplishments/specialization/UJVG6POL4Y7T',
+    summary: 'Three courses covering the core of classical machine learning, from regression to reinforcement learning.',
+    courses: ['Supervised Machine Learning: Regression and Classification', 'Advanced Learning Algorithms', 'Unsupervised Learning, Recommenders, Reinforcement Learning'],
+    skills: ['Linear & logistic regression', 'Gradient descent', 'Regularization', 'Neural networks', 'Decision trees & XGBoost', 'Clustering & anomaly detection', 'Recommender systems', 'Reinforcement learning'] },
+  { logo: 'google', title: 'Student Upskilling Launchpad', by: 'Google', time: 'May 2025',
+    summary: 'Google’s student program on workplace-ready skills.',
+    skills: ['Critical thinking', 'Problem solving'] },
+]
 
 export const education = [
   { logo: 'isu', title: 'B.S. Computer Engineering', org: 'Iowa State University', place: 'Ames, Iowa', time: 'Aug 2026 – May 2028 (expected)',
     lines: ['Minor in Cyber-Physical Systems', 'GPA 3.84 / 4.00 · Junior'],
-    courses: ['Embedded Systems I (CprE 288)'] },
+    courses: ['Embedded Systems I', 'Electric Circuits and Systems'] },
   { logo: 'bits', title: 'B.E. (Hons) Computer Science', org: 'BITS Pilani, Hyderabad Campus', place: 'Hyderabad, India', time: 'Aug 2024 – May 2026',
     lines: ['First two years of the BITS Pilani – Iowa State 2+2 program', 'Elected Student Representative of the 2+2 cohort'],
-    courses: ['Database Systems (CS F212)'] },
+    courses: ['Computer Programming', 'Data Structures and Algorithms', 'Object Oriented Programming', 'Database Systems', 'Digital Design', 'Microprocessors and Interfacing'] },
 ];
