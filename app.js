@@ -1,7 +1,7 @@
-import { projects, jobs, leadership, certs, education, GH } from './data.js?v=1797743802';
-import { mountScene, mountHero } from './scenes.js?v=1797743802';
-import { mountDemo } from './demos.js?v=1797743802';
-import { createStars } from './stars.js?v=1797743802';
+import { projects, jobs, leadership, certs, education, GH } from './data.js?v=1797744988';
+import { mountScene, mountHero } from './scenes.js?v=1797744988';
+import { mountDemo } from './demos.js?v=1797744988';
+import { createStars } from './stars.js?v=1797744988';
 const RESUME = 'Adarsh_Balaji_Resume.pdf';
 const DEFAULT_ACC = '#22d3ee';
 const CAT_ACC = { hw: '#ff9f43', sw: '#22d3ee' };
@@ -55,8 +55,8 @@ function home() {
       <a class="nowc" href="#/about" style="--acc:#facc15"><span class="ni">${ico.star}</span><b>3.84 GPA</b><span>Minor in Cyber-Physical Systems</span></a>
     </div>
     <div class="roles reveal">
-      <a href="#/experience" style="--acc:#ff9f43"><i></i>AI Intern <em>@</em> Landus</a>
-      <a href="#/experience" style="--acc:#a78bfa"><i></i>Research <em>@</em> TrAC</a>
+      <a href="#/experience" data-jump="landus" style="--acc:#ff9f43"><i></i>AI Intern <em>@</em> Landus</a>
+      <a href="#/experience" data-jump="trac" style="--acc:#a78bfa"><i></i>Research <em>@</em> TrAC</a>
     </div>
   </div></section>
   <section class="sec"><div class="wrap">
@@ -118,7 +118,7 @@ function experience() {
   return `<section class="sec" style="padding-top:150px"><div class="wrap">
     <p class="kicker">Experience</p><h1 class="title">Where I’ve worked.</h1>
     <div style="height:40px"></div>
-    <div class="tl">${jobs.map((j, i) => `<article class="job reveal" style="--acc:${hues[i]}"><div class="lg" style="background:${j.bg}">${logo(j.logo, j.org)}</div><div>
+    <div class="tl">${jobs.map((j, i) => `<article class="job reveal" id="job-${j.logo}" style="--acc:${hues[i]}"><div class="lg" style="background:${j.bg}">${logo(j.logo, j.org)}</div><div>
       <div class="jhead"><div><h3>${j.role}</h3><p class="org">${j.org}</p></div><span class="type">${j.type}</span></div>
       <div class="meta"><span>${ico.cal}${j.time}</span><span>${ico.pin}${j.place}</span><span>${ico.org}${j.via}</span></div>
       <p class="jsum">${j.summary}</p>
@@ -163,7 +163,9 @@ const notFound = () => `<section class="contact"><div class="wrap"><h1>Lost in <
 const routes = [[/^#?\/?$/, home, 'home', 0], [/^#\/work$/, work, 'work', 1], [/^#\/work\/([\w-]+)$/, project, 'work', 2], [/^#\/experience$/, experience, 'experience', 1], [/^#\/about$/, about, 'about', 1], [/^#\/contact$/, contact, 'contact', 1]];
 const ORDER = { home: 0, work: 1, experience: 2, about: 3, contact: 4 };
 const stars = createStars($('#stars'));
-let first = true, lastDepth = 0, lastNav = 'home', clickedSlug = null;
+let first = true, lastDepth = 0, lastNav = 'home', clickedSlug = null, pendingJump = null;
+addEventListener('click', e => { const j = e.target.closest('[data-jump]'); pendingJump = j ? j.dataset.jump : null; if (j && location.hash === j.getAttribute('href')) { e.preventDefault(); jumpTo(j.dataset.jump); } }, true);
+function jumpTo(id) { const t = document.getElementById('job-' + id); if (!t) return; t.classList.add('in'); t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
 addEventListener('click', e => { const c = e.target.closest('a.card[data-slug]'); clickedSlug = c ? c.dataset.slug : null; if (c) c.querySelector('h3').style.viewTransitionName = 'ptitle'; }, true);
 
 function route() {
@@ -181,6 +183,7 @@ function route() {
     document.title = title === 'Home' ? 'Adarsh Balaji · Portfolio' : `${title} · Adarsh Balaji`;
     $$('[data-nav]').forEach(a => a.dataset.nav === nav ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     scrollTo(0, 0); hydrate(); dispatchEvent(new Event('themechange'));
+    if (pendingJump) { const id = pendingJump; pendingJump = null; setTimeout(() => jumpTo(id), wasFirst ? 50 : 650); }
     const h1 = app.querySelector('h1'); h1?.setAttribute('tabindex', '-1'); if (!first) h1?.focus({ preventScroll: true });
     if (pr && clickedSlug === slug) app.querySelector('.ptitle').style.viewTransitionName = 'ptitle';
   };
