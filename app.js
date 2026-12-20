@@ -62,7 +62,7 @@ function home() {
     <div class="grid">${feat.map(p => card(p, projects.indexOf(p))).join('')}</div>
   </div></section>
   <section class="sec" style="padding-top:0"><div class="wrap">
-    <p class="kicker reveal">Where I’ve worked</p><h2 class="title reveal">From drone factories to AI research.</h2>
+    <p class="kicker reveal">Where I’ve worked</p><h2 class="title reveal">The teams I’ve built with.</h2>
     <div class="grid">${jobs.map(j => `<a class="box tilt reveal" href="#/experience" style="text-decoration:none"><div class="lg" style="background:${j.bg};width:100%;height:110px">${logo(j.logo, j.org)}</div><h3 style="margin-top:12px">${j.role}</h3><span class="org">${j.org}</span><time>${j.time}</time></a>`).join('')}</div>
   </div></section>
   ${cta('Want the full story?', 'Every project has its own page: the problem, how it works, what I built and the results.', '#/work', 'Explore projects')}`;
@@ -114,7 +114,7 @@ function experience() {
   const hues = ['#ff9f43', '#22d3ee', '#4ade80'];
   return `<section class="sec" style="padding-top:150px"><div class="wrap">
     <p class="kicker">Experience</p><h1 class="title">Where I’ve worked.</h1>
-    <p class="lede" style="margin-bottom:56px">Forecasting systems for a farmer cooperative, control software for a research greenhouse, and firmware that flies on real drones.</p>
+    <div style="height:40px"></div>
     <div class="tl">${jobs.map((j, i) => `<article class="job reveal" style="--acc:${hues[i]}"><div class="lg" style="background:${j.bg}">${logo(j.logo, j.org)}</div><div>
       <div class="jhead"><div><h3>${j.role}</h3><p class="org">${j.org}</p></div><span class="type">${j.type}</span></div>
       <div class="meta"><span>${ico.cal}${j.time}</span><span>${ico.pin}${j.place}</span><span>${ico.org}${j.via}</span></div>
@@ -129,7 +129,7 @@ function about() {
   const bad = leadership.find(l => /Badminton/.test(l.title)), rest = leadership.filter(l => l !== bad);
   return `<section class="sec" style="padding-top:150px"><div class="wrap">
     <p class="kicker">About</p><h1 class="title">Beyond the code.</h1>
-    <p class="lede">I’m a junior in Computer Engineering at Iowa State, with a minor in Cyber-Physical Systems, and I started at BITS Pilani through the 2+2 program. Outside the lab I lead, compete and teach.</p>
+    <p class="lede">I’m a junior in Computer Engineering at Iowa State, with a minor in Cyber-Physical Systems, and I started at BITS Pilani through the 2+2 program. Outside the lab, you’ll find me leading, volunteering or on the badminton court.</p>
   </div></section>
   <section class="sec tight"><div class="wrap"><h2 class="title reveal" style="font-size:clamp(28px,3vw,40px)">Education</h2>
     <div class="grid two">${education.map(e => `<div class="box edu reveal"><div class="lg" style="background:#fff">${logo(e.logo, e.org)}</div><div><h3>${e.title}</h3><p class="org">${e.org}</p><p>${e.text}</p></div></div>`).join('')}</div></div></section>
