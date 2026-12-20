@@ -204,8 +204,8 @@ function cores(canvas) {
   S.start(); return S;
 }
 function rack(canvas) {
-  const S = stage(canvas, { pos: [5.5, 4.5, 10], look: [0, 1.8, 0] });
-  grid(S, 12, 12, 0, .08);
+  const S = stage(canvas, { pos: [7, 5, 13], look: [1.2, 1.8, 0] });
+  grid(S, 16, 16, 0, .08);
   const frame = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(6, 4.2, 2)), S.ink(new THREE.LineBasicMaterial({ transparent: true, opacity: .55 }))); frame.position.y = 2.1; S.pivot.add(frame);
   for (const y of [1.2, 2.4, 3.6]) { const s = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(6, .02, 2)), S.ink(new THREE.LineBasicMaterial({ transparent: true, opacity: .25 }))); s.position.y = y; S.pivot.add(s); }
   const plants = [], leaf = new THREE.MeshStandardMaterial({ color: 0x4ade80, roughness: .7 });
@@ -213,11 +213,36 @@ function rack(canvas) {
   const lamp = new THREE.Mesh(new THREE.BoxGeometry(5.4, .06, 1.2), new THREE.MeshBasicMaterial({ color: 0xc084fc })); lamp.position.y = 3.5; S.pivot.add(lamp);
   const lightCone = new THREE.Mesh(new THREE.BoxGeometry(5.4, .9, 1.2), new THREE.MeshBasicMaterial({ color: 0xc084fc, transparent: true, opacity: .08, depthWrite: false })); lightCone.position.y = 3; S.pivot.add(lightCone);
   const tank = new THREE.Mesh(new THREE.CylinderGeometry(.5, .5, .9, 24), new THREE.MeshStandardMaterial({ color: 0x60a5fa, transparent: true, opacity: .6 })); tank.position.set(-2.2, .45, 0); S.pivot.add(tank);
+  const pump = new THREE.Mesh(new THREE.BoxGeometry(.45, .35, .35), std({ color: 0x2b2b35 })); pump.position.set(-1.3, .18, 0); S.pivot.add(pump);
   const drops = Array.from({ length: 24 }, (_, i) => { const d = new THREE.Mesh(new THREE.SphereGeometry(.03, 6, 6), new THREE.MeshBasicMaterial({ color: 0x60a5fa })); S.pivot.add(d); return { d, o: i / 24, z: i % 2 ? .45 : -.45 }; });
-  S.pivot.add(at(label('NFT cassettes', { sub: 'tier 3 · bay A1 · 32 plants' }), 0, 4.6, 1));
-  S.pivot.add(at(label('Grow light', { color: '#c084fc', scale: .7 }), 2, 4.1, 1));
-  S.pivot.add(at(label('Nutrient tank', { color: '#60a5fa', scale: .7 }), -2.2, 1.4, 1));
-  S.tick = t => { const g = (t * .12) % 1; plants.forEach((p, i) => p.scale.setScalar(.4 + Math.min(1, g * 1.5 + (i % 4) * .05))); drops.forEach(o => { const k = (t * .3 + o.o) % 1; o.d.position.set(-2.7 + k * 5.4, 2.5, o.z); }); };
+  // sensors
+  const dark = std({ color: 0x1d1d24, metalness: .4 });
+  const cam = (x) => { const g = new THREE.Group(); g.add(new THREE.Mesh(new THREE.BoxGeometry(.35, .22, .25), dark)); const lens = new THREE.Mesh(new THREE.CylinderGeometry(.08, .08, .1, 16), new THREE.MeshStandardMaterial({ color: 0x22d3ee, emissive: 0x0e7490 })); lens.position.y = -.14; g.add(lens); g.position.set(x, 4.05, 0); S.pivot.add(g); const fov = new THREE.Mesh(new THREE.ConeGeometry(.9, 1.4, 4, 1, true), new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: .07, side: THREE.DoubleSide, depthWrite: false })); fov.position.set(x, 3.25, 0); fov.rotation.y = Math.PI / 4; S.pivot.add(fov); return g; };
+  const cams = [cam(-1.6), cam(1.6)];
+  const probe = (x, y, z, col) => { const p = new THREE.Mesh(new THREE.CylinderGeometry(.06, .06, .5, 10), new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: .4 })); p.position.set(x, y, z); S.pivot.add(p); return p; };
+  const ph = probe(-2.05, 1.05, .25, 0xfacc15), lvl = probe(-2.35, 1.05, -.25, 0x60a5fa);
+  const th = new THREE.Mesh(new THREE.BoxGeometry(.3, .3, .12), new THREE.MeshStandardMaterial({ color: 0xff9f43, emissive: 0xff9f43, emissiveIntensity: .3 })); th.position.set(2.9, 3, 1.02); S.pivot.add(th);
+  const plc = new THREE.Mesh(new THREE.BoxGeometry(.7, .9, .4), std({ color: 0x334155 })); plc.position.set(4.6, .45, 1.4); S.pivot.add(plc);
+  const plcLed = new THREE.Mesh(new THREE.SphereGeometry(.05, 10, 10), new THREE.MeshBasicMaterial({ color: 0x4ade80 })); plcLed.position.set(4.6, .75, 1.61); S.pivot.add(plcLed);
+  const pc = new THREE.Group(); const scr = new THREE.Mesh(new THREE.BoxGeometry(1.1, .7, .05), new THREE.MeshBasicMaterial({ color: 0x0ea5e9 })); scr.position.y = .75; pc.add(scr); const stand = new THREE.Mesh(new THREE.BoxGeometry(.08, .4, .08), dark); stand.position.y = .2; pc.add(stand); pc.position.set(4.6, 0, -1.2); S.pivot.add(pc);
+  const hub = new THREE.Vector3(4.6, .95, 1.4), pcIn = new THREE.Vector3(4.6, .75, -1.2);
+  const wires = [[cams[0].position, 0x22d3ee], [cams[1].position, 0x22d3ee], [ph.position, 0xfacc15], [lvl.position, 0x60a5fa], [th.position, 0xff9f43]].map(([p, col]) => { const mid = new THREE.Vector3((p.x + hub.x) / 2, Math.max(p.y, hub.y) + .6, (p.z + hub.z) / 2 + .6); const c = new THREE.QuadraticBezierCurve3(p.clone(), mid, hub); S.pivot.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(c.getPoints(40)), new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: .35 }))); const pk = new THREE.Mesh(new THREE.SphereGeometry(.05, 8, 8), new THREE.MeshBasicMaterial({ color: col })); S.pivot.add(pk); return { c, pk, o: Math.random() }; });
+  const link = new THREE.LineCurve3(hub, pcIn); S.pivot.add(line([hub, pcIn], S.ink(new THREE.LineBasicMaterial({ transparent: true, opacity: .4 }))));
+  const linkPk = new THREE.Mesh(new THREE.SphereGeometry(.06, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffffff })); S.pivot.add(linkPk);
+  S.pivot.add(at(label('NFT cassettes', { sub: 'tier 3 · bay A1 · 32 plants' }), -.3, 5.2, 1));
+  S.pivot.add(at(label('Crop cameras', { color: '#22d3ee', scale: .7 }), -1.6, 4.55, 0));
+  S.pivot.add(at(label('pH · EC', { color: '#facc15', scale: .65 }), -2.9, 1.5, 1));
+  S.pivot.add(at(label('Water level', { color: '#60a5fa', scale: .65 }), -3.3, .6, -.6));
+  S.pivot.add(at(label('Temp · humidity', { color: '#ff9f43', scale: .65 }), 3.1, 3.55, 1.1));
+  S.pivot.add(at(label('PLC · Modbus', { color: '#4ade80', sub: 'safety interlocks', scale: .7 }), 4.6, 1.5, 1.8));
+  S.pivot.add(at(label('Lab computer', { color: '#0ea5e9', sub: 'logs + MPC control', scale: .7 }), 4.6, 1.75, -1.2));
+  S.pivot.add(at(label('Grow light', { color: '#c084fc', scale: .65 }), 1.2, 3.85, 1.1));
+  S.tick = t => {
+    const g = (t * .12) % 1; plants.forEach((p, i) => p.scale.setScalar(.4 + Math.min(1, g * 1.5 + (i % 4) * .05)));
+    drops.forEach(o => { const k = (t * .3 + o.o) % 1; o.d.position.set(-2.7 + k * 5.4, 2.5, o.z); });
+    wires.forEach(w => w.pk.position.copy(w.c.getPointAt((t * .35 + w.o) % 1)));
+    linkPk.position.copy(link.getPointAt((t * .6) % 1)); plcLed.visible = Math.sin(t * 6) > -.3;
+  };
   S.start(); return S;
 }
 function db(canvas) {

@@ -34,9 +34,9 @@ const ico = {
 };
 
 function home() {
-  const feat = ['cyclops', 'loadsense', 'asymmetric-delay-filter'].map(s => projects.find(p => p.slug === s));
+  const feat = ['cyclops', 'loadsense', 'radar-latency'].map(s => projects.find(p => p.slug === s));
   return `
-  <section class="hero"><canvas id="hero3d" aria-hidden="true"></canvas>
+  <section class="hero">
     <div class="wrap">
       <p class="kicker">Adarsh Balaji</p>
       <h1><span class="line"><span>I build systems</span></span><span class="line"><span>that sense,</span></span><span class="line"><span><em>decide</em> and act.</span></span></h1>
@@ -148,7 +148,7 @@ function contact() {
   return `<section class="contact"><div class="wrap">
     <p class="kicker">Contact</p><h1>Let’s build<br>something <em>real</em>.</h1>
     <p class="lede">Open to internships and new opportunities.<br>Always happy to talk ideas, tech or badminton.</p>
-    <div class="row"><button class="pill solid mag" type="button" id="copyEmail">adarshb@iastate.edu <span aria-hidden="true">⧉</span></button><a class="pill mag" href="https://www.linkedin.com/in/theadarshbalaji/" target="_blank" rel="noopener">LinkedIn ${ico.ext}</a><a class="pill mag" href="${GH}" target="_blank" rel="noopener">GitHub ${ico.ext}</a><a class="pill mag" href="${RESUME}" target="_blank" rel="noopener">Résumé ↓</a></div>
+    <div class="row"><button class="pill solid mag" type="button" id="copyEmail">adarshbhyd@gmail.com <span aria-hidden="true">⧉</span></button><a class="pill mag" href="https://www.linkedin.com/in/theadarshbalaji/" target="_blank" rel="noopener">LinkedIn ${ico.ext}</a><a class="pill mag" href="${GH}" target="_blank" rel="noopener">GitHub ${ico.ext}</a><a class="pill mag" href="${RESUME}" target="_blank" rel="noopener">Résumé ↓</a></div>
     <p class="copy" id="copyMsg" aria-live="polite">Click the email to copy it.</p>
   </div></section>`;
 }
@@ -205,7 +205,7 @@ function hydrate() {
   const dm = $('#demo'); if (dm) { const p = projects.find(x => location.hash.endsWith('/' + x.slug)); cleanups.push(mountDemo(dm, p.demo)); }
   const chips = $$('.chips button', app);
   chips.forEach(b => b.addEventListener('click', () => { chips.forEach(c => c.setAttribute('aria-pressed', c === b)); const f = b.dataset.f; $$('#cards .card').forEach(c => { c.hidden = f !== 'all' && c.dataset.tag !== f; }); }));
-  $('#copyEmail')?.addEventListener('click', async () => { const m = $('#copyMsg'); try { await navigator.clipboard.writeText('adarshb@iastate.edu'); m.textContent = 'Copied to your clipboard.'; } catch { m.textContent = 'Email: adarshb@iastate.edu'; } });
+  $('#copyEmail')?.addEventListener('click', async () => { const m = $('#copyMsg'); try { await navigator.clipboard.writeText('adarshbhyd@gmail.com'); m.textContent = 'Copied to your clipboard.'; } catch { m.textContent = 'Email: adarshbhyd@gmail.com'; } });
   $$('.zoom', app).forEach(b => b.addEventListener('click', () => openLightbox(b.dataset.src, b.dataset.cap, b)));
   if (matchMedia('(hover:hover)').matches && !reduce) {
     $$('.tilt', app).forEach(el => { el.addEventListener('pointermove', e => { const b = el.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height; el.style.setProperty('--mx', `${x * 100}%`); el.style.setProperty('--my', `${y * 100}%`); el.style.transform = `perspective(900px) rotateX(${(.5 - y) * 6}deg) rotateY(${(x - .5) * 8}deg) translateY(-4px)`; }); el.addEventListener('pointerleave', () => { el.style.transform = ''; }); });
