@@ -178,7 +178,7 @@ function route() {
     document.title = title === 'Home' ? 'Adarsh Balaji · Portfolio' : `${title} · Adarsh Balaji`;
     $$('[data-nav]').forEach(a => a.dataset.nav === nav ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     scrollTo(0, 0); hydrate(); dispatchEvent(new Event('themechange'));
-    const cr = $('.cur-ring'); if (cr) { cr.classList.remove('hover'); }
+    const cr = $('.cur-ring'); if (cr) { cr.classList.remove('hover'); $('.cur')?.classList.remove('hover'); }
     const h1 = app.querySelector('h1'); h1?.setAttribute('tabindex', '-1'); if (!first) h1?.focus({ preventScroll: true });
     if (pr && clickedSlug === slug) app.querySelector('.ptitle').style.viewTransitionName = 'ptitle';
   };
@@ -227,7 +227,7 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce) {
   const dot = $('.cur'), ring = $('.cur-ring'); let x = -100, y = -100, rx = x, ry = y, s = 1, ts = 1;
   addEventListener('pointermove', e => {
     document.body.classList.add('moved'); x = e.clientX; y = e.clientY;
-    ring.classList.toggle('hover', !!e.target.closest('a,button,input,.card'));
+    dot.classList.toggle('hover', !!e.target.closest('a,button,input,.card'));
   }, { passive: true });
   (function f() { rx += (x - rx) * .2; ry += (y - ry) * .2; s += (ts - s) * .25; dot.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%)`; ring.style.transform = `translate(${rx}px,${ry}px) translate(-50%,-50%) scale(${s})`; requestAnimationFrame(f); })();
 } else { $('.cur')?.remove(); $('.cur-ring')?.remove(); }
