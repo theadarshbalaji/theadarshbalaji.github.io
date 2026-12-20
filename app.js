@@ -1,7 +1,7 @@
-import { projects, jobs, leadership, certs, education, GH } from './data.js?v=1797741162';
-import { mountScene, mountHero } from './scenes.js?v=1797741162';
-import { mountDemo } from './demos.js?v=1797741162';
-import { createStars } from './stars.js?v=1797741162';
+import { projects, jobs, leadership, certs, education, GH } from './data.js?v=1797741517';
+import { mountScene, mountHero } from './scenes.js?v=1797741517';
+import { mountDemo } from './demos.js?v=1797741517';
+import { createStars } from './stars.js?v=1797741517';
 const RESUME = 'Adarsh_Balaji_Resume.pdf';
 const DEFAULT_ACC = '#22d3ee';
 const CAT_ACC = { hw: '#ff9f43', sw: '#22d3ee' };
@@ -38,7 +38,7 @@ function home() {
   const feat = ['cyclops', 'loadsense', 'radar-latency'].map(s => projects.find(p => p.slug === s));
   return `
   <section class="hero">
-    <figure class="me portrait spot"><img src="img/me/standing.webp" alt="Adarsh Balaji in a navy suit, arms crossed" width="519" height="1778" decoding="async" fetchpriority="high"></figure>
+    <figure class="me portrait spot"><span class="pimg"><img src="img/me/standing.webp" alt="Adarsh Balaji in a navy suit, arms crossed" width="519" height="1778" decoding="async" fetchpriority="high"></span></figure>
     <div class="wrap">
       <p class="kicker hero-name">Adarsh Balaji</p>
       <h1><span class="line"><span>I build systems</span></span><span class="line"><span>that sense,</span></span><span class="line"><span><em>decide</em> and act.</span></span></h1>

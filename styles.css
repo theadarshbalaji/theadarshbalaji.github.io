@@ -464,3 +464,10 @@ html.rainbow .chips button.cat-hw[aria-pressed=true],html.rainbow .chips button.
 @media(max-width:900px){.hero .me{width:100%;right:auto;height:70vh}.hero .portrait{justify-content:center;padding:0}}
 /* contact portrait a little bigger */
 .me-sit.portrait{height:min(86vh,740px)}
+
+/* glow anchored to the picture itself */
+.hero .portrait.spot::before{display:none}
+.hero .portrait .pimg{position:relative;display:block;height:170%;flex:none}
+.hero .portrait .pimg img{height:100%;width:auto}
+.hero .portrait .pimg::before{content:"";position:absolute;left:50%;top:3%;width:150%;height:42%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(167,139,250,.3),rgba(34,211,238,.14) 50%,transparent 75%);filter:blur(8px);z-index:0;pointer-events:none}
+.hero .portrait .pimg img{position:relative;z-index:1}
