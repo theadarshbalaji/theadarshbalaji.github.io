@@ -218,6 +218,7 @@ export const projects = [
     facts: [['Role', 'Team lead (2 people)'], ['When', 'Feb – Apr 2026'], ['Event', 'AMD × IEEE hackathon'], ['Hardware', 'Xilinx Kintex-7']],
     tldr: 'LoadSense is a home energy controller built entirely in FPGA logic. A tiny neural network looks at the last 16 minutes of power use and predicts whether the next minute will spike. If it will, the hardware keeps the fridge and medical gear on and sheds, delays or moves the washer and EV charger to solar or battery, with no cloud and no microcontroller.',
     video: 'https://drive.google.com/file/d/1hY0Agr6uC9YSOEl3Wt-HpUqxWSTADT84/view?usp=sharing',
+    videoFile: 'media/loadsense_demo_075x.mp4', poster: 'img/loadsense_poster.webp',
     sections: [
       { h: 'The problem', p: [
         'Household demand spikes are expensive and stress the grid. Most smart-energy products react after the spike, and send data to the cloud to decide what to switch. We wanted something that <strong>predicts</strong> the spike and acts locally, fast enough that the decision is effectively instant.' ] },

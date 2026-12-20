@@ -1,7 +1,7 @@
-import { projects, jobs, leadership, certs, education, GH } from './data.js?v=1797741597';
-import { mountScene, mountHero } from './scenes.js?v=1797741597';
-import { mountDemo } from './demos.js?v=1797741597';
-import { createStars } from './stars.js?v=1797741597';
+import { projects, jobs, leadership, certs, education, GH } from './data.js?v=1797741969';
+import { mountScene, mountHero } from './scenes.js?v=1797741969';
+import { mountDemo } from './demos.js?v=1797741969';
+import { createStars } from './stars.js?v=1797741969';
 const RESUME = 'Adarsh_Balaji_Resume.pdf';
 const DEFAULT_ACC = '#22d3ee';
 const CAT_ACC = { hw: '#ff9f43', sw: '#22d3ee' };
@@ -95,7 +95,7 @@ function section(s) {
 function project(slug) {
   const i = projects.findIndex(p => p.slug === slug); if (i < 0) return notFound();
   const p = projects[i], prev = projects[(i - 1 + projects.length) % projects.length], next = projects[(i + 1) % projects.length];
-  const links = [ghBtn(p), p.live ? `<a class="pill mag" href="${p.live}" target="_blank" rel="noopener">Open live demo ${ico.ext}</a>` : '', p.video ? `<a class="pill mag" href="${p.video}" target="_blank" rel="noopener">Watch the demo ${ico.ext}</a>` : ''].join('');
+  const links = [ghBtn(p), p.live ? `<a class="pill mag" href="${p.live}" target="_blank" rel="noopener">Open live demo ${ico.ext}</a>` : '', p.video ? `<button type="button" class="pill mag" data-scroll="#demo-video">Watch the demo <span aria-hidden="true">↓</span></button>` : ''].join('');
   return `<div class="wrap cat-${p.tag}">
     <section class="phero">
       <div><a class="back" href="#/work">← All projects</a><p class="kicker" style="margin:14px 0 0">${p.tagLabel} <span class="pdate">${p.date}</span></p><h1 class="ptitle">${p.title}</h1><p class="lede">${p.short}</p>
@@ -104,7 +104,7 @@ function project(slug) {
     </section>
     <div class="facts reveal">${p.facts.map(([k, v]) => `<div><b>${k}</b><span>${v}</span></div>`).join('')}</div>
     <div class="tldr reveal"><h2>In one paragraph</h2><p>${p.tldr}</p></div>
-    ${p.video ? `<section class="vid reveal"><h2 class="title" style="font-size:clamp(28px,3vw,40px)">Watch it run</h2><div class="vframe"><iframe src="${p.video.replace(/\/view.*$/, '/preview')}" title="${p.title} demo video" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div><p class="fine">If the video doesn’t load, <a href="${p.video}" target="_blank" rel="noopener">open it on Google Drive</a>.</p></section>` : ''}
+    ${p.video ? `<section class="vid reveal" id="demo-video"><h2 class="title" style="font-size:clamp(28px,3vw,40px)">Watch it run</h2><div class="vframe"><video controls playsinline preload="metadata" poster="${p.poster}"><source src="${p.videoFile}" type="video/mp4">Your browser can’t play this video.</video></div><p class="fine">Played at 0.75× speed so each step is easy to follow. Prefer the original? <a href="${p.video}" target="_blank" rel="noopener">Watch it on Google Drive</a>.</p></section>` : ''}
     ${p.demo ? '<section class="demo reveal" id="demo"></section>' : ''}
     ${p.sections.map(section).join('')}
     <section class="block reveal"><h2>Built with</h2><div class="body"><div class="stack">${p.stack.map(s => `<span>${s}</span>`).join('')}</div></div></section>
@@ -207,6 +207,7 @@ function hydrate() {
   const dm = $('#demo'); if (dm) { const p = projects.find(x => location.hash.endsWith('/' + x.slug)); cleanups.push(mountDemo(dm, p.demo)); }
   const chips = $$('.chips button', app);
   chips.forEach(b => b.addEventListener('click', () => { chips.forEach(c => c.setAttribute('aria-pressed', c === b)); const f = b.dataset.f; $$('#cards .card').forEach(c => { c.hidden = f !== 'all' && c.dataset.tag !== f; }); }));
+  $$('[data-scroll]', app).forEach(b => b.addEventListener('click', () => { const t = $(b.dataset.scroll); if (!t) return; t.classList.add('in'); t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); t.querySelector('video')?.focus({ preventScroll: true }); }));
   $('#copyEmail')?.addEventListener('click', async () => { const m = $('#copyMsg'); try { await navigator.clipboard.writeText('adarshbhyd@gmail.com'); m.textContent = 'Copied to your clipboard.'; } catch { m.textContent = 'Email: adarshbhyd@gmail.com'; } });
   $$('.zoom', app).forEach(b => b.addEventListener('click', () => openLightbox(b.dataset.src, b.dataset.cap, b)));
   if (matchMedia('(hover:hover)').matches && !reduce) {
