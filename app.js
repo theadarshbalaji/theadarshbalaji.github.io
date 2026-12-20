@@ -1,7 +1,7 @@
-import { projects, jobs, leadership, certs, education, GH } from './data.js?v=1797745139';
-import { mountScene, mountHero } from './scenes.js?v=1797745139';
-import { mountDemo } from './demos.js?v=1797745139';
-import { createStars } from './stars.js?v=1797745139';
+import { projects, jobs, leadership, certs, education, GH } from './data.js?v=1797745717';
+import { mountScene, mountHero } from './scenes.js?v=1797745717';
+import { mountDemo } from './demos.js?v=1797745717';
+import { createStars } from './stars.js?v=1797745717';
 const RESUME = 'Adarsh_Balaji_Resume.pdf';
 const DEFAULT_ACC = '#22d3ee';
 const CAT_ACC = { hw: '#ff9f43', sw: '#22d3ee' };
@@ -65,7 +65,7 @@ function home() {
   </div></section>
   <section class="sec" style="padding-top:0"><div class="wrap">
     <p class="kicker reveal">Where I’ve worked</p><h2 class="title reveal">The teams I’ve built with.</h2>
-    <div class="grid">${jobs.map(j => `<a class="box tilt reveal" href="#/experience" style="text-decoration:none"><div class="lg" style="background:${j.bg};width:100%;height:110px">${logo(j.logo, j.org)}</div><h3 style="margin-top:12px">${j.role}</h3><span class="org">${j.org}</span><time>${j.time}</time></a>`).join('')}</div>
+    <div class="grid">${jobs.map(j => `<a class="box tilt reveal" href="#/experience" data-jump="${j.logo}" style="text-decoration:none"><div class="lg" style="background:${j.bg};width:100%;height:110px">${logo(j.logo, j.org)}</div><h3 style="margin-top:12px">${j.role}</h3><span class="org">${j.org}</span><time>${j.time}</time></a>`).join('')}</div>
   </div></section>
   ${cta('Want the full story?', 'Every project has its own page: the problem, how it works, what I built and the results.', '#/work', 'Explore projects')}`;
 }
