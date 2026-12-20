@@ -1,7 +1,7 @@
-import { projects, jobs, leadership, certs, education, GH } from './data.js?v=1797741517';
-import { mountScene, mountHero } from './scenes.js?v=1797741517';
-import { mountDemo } from './demos.js?v=1797741517';
-import { createStars } from './stars.js?v=1797741517';
+import { projects, jobs, leadership, certs, education, GH } from './data.js?v=1797741597';
+import { mountScene, mountHero } from './scenes.js?v=1797741597';
+import { mountDemo } from './demos.js?v=1797741597';
+import { createStars } from './stars.js?v=1797741597';
 const RESUME = 'Adarsh_Balaji_Resume.pdf';
 const DEFAULT_ACC = '#22d3ee';
 const CAT_ACC = { hw: '#ff9f43', sw: '#22d3ee' };
@@ -41,6 +41,7 @@ function home() {
     <figure class="me portrait spot"><span class="pimg"><img src="img/me/standing.webp" alt="Adarsh Balaji in a navy suit, arms crossed" width="519" height="1778" decoding="async" fetchpriority="high"></span></figure>
     <div class="wrap">
       <p class="kicker hero-name">Adarsh Balaji</p>
+      <p class="avail"><i aria-hidden="true"></i>Open to Summer 2027 internships</p>
       <h1><span class="line"><span>I build systems</span></span><span class="line"><span>that sense,</span></span><span class="line"><span><em>decide</em> and act.</span></span></h1>
       <p class="lede">I enjoy tackling real-world problems and taking the lead to bring ideas from concept to reality.</p>
       <div class="row"><a class="pill solid mag" href="#/work">See my work ${arrow}</a><a class="pill mag" href="${RESUME}" target="_blank" rel="noopener">Résumé ↓</a></div>
@@ -103,6 +104,7 @@ function project(slug) {
     </section>
     <div class="facts reveal">${p.facts.map(([k, v]) => `<div><b>${k}</b><span>${v}</span></div>`).join('')}</div>
     <div class="tldr reveal"><h2>In one paragraph</h2><p>${p.tldr}</p></div>
+    ${p.video ? `<section class="vid reveal"><h2 class="title" style="font-size:clamp(28px,3vw,40px)">Watch it run</h2><div class="vframe"><iframe src="${p.video.replace(/\/view.*$/, '/preview')}" title="${p.title} demo video" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div><p class="fine">If the video doesn’t load, <a href="${p.video}" target="_blank" rel="noopener">open it on Google Drive</a>.</p></section>` : ''}
     ${p.demo ? '<section class="demo reveal" id="demo"></section>' : ''}
     ${p.sections.map(section).join('')}
     <section class="block reveal"><h2>Built with</h2><div class="body"><div class="stack">${p.stack.map(s => `<span>${s}</span>`).join('')}</div></div></section>

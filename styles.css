@@ -471,3 +471,20 @@ html.rainbow .chips button.cat-hw[aria-pressed=true],html.rainbow .chips button.
 .hero .portrait .pimg img{height:100%;width:auto}
 .hero .portrait .pimg::before{content:"";position:absolute;left:50%;top:3%;width:150%;height:42%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(167,139,250,.3),rgba(34,211,238,.14) 50%,transparent 75%);filter:blur(8px);z-index:0;pointer-events:none}
 .hero .portrait .pimg img{position:relative;z-index:1}
+
+/* contact portrait bigger */
+.ctgrid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:10px}
+.me-sit.portrait{height:min(calc(100svh - 120px),860px);padding-bottom:6px}
+.contact{padding:96px 0 20px;min-height:100svh}
+.ctgrid .row{flex-wrap:nowrap}
+@media(max-width:1100px){.ctgrid .row{flex-wrap:wrap}}
+
+/* availability badge */
+.avail{display:inline-flex;align-items:center;gap:10px;margin:-6px 0 22px;padding:8px 16px 8px 12px;border-radius:999px;font-size:14px;font-weight:600;color:var(--ink);border:1px solid transparent;background:linear-gradient(#0b0b0b,#0b0b0b) padding-box,var(--grad) border-box;animation:fade 1s .2s both}
+.avail i{width:9px;height:9px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+/* embedded demo video */
+.vid{padding:70px 0;border-bottom:1px solid var(--line);display:grid;gap:16px}
+.vframe{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;border:1px solid transparent;background:linear-gradient(#000,#000) padding-box,var(--grad) border-box}
+.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .fine a{color:var(--ink)}
