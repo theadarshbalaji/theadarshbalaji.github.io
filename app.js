@@ -1,7 +1,7 @@
-import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797789554';
-import { mountScene, mountHero } from './scenes.js?v=1797789554';
-import { mountDemo } from './demos.js?v=1797789554';
-import { createStars } from './stars.js?v=1797789554';
+import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797789873';
+import { mountScene, mountHero } from './scenes.js?v=1797789873';
+import { mountDemo } from './demos.js?v=1797789873';
+import { createStars } from './stars.js?v=1797789873';
 const RESUME = 'Adarsh_Balaji_Resume.pdf';
 const DEFAULT_ACC = '#22d3ee';
 const CAT_ACC = { hw: '#ff9f43', sw: '#22d3ee' };
@@ -20,7 +20,7 @@ let scenes = [], cleanups = [];
 // ---------- pages ----------
 const card = (p, i) => `
   <a class="card tilt reveal cat-${p.tag}" href="#/projects/${p.slug}" data-tag="${p.tag}" data-slug="${p.slug}">
-    <span class="num">${String(i + 1).padStart(2, '0')} · ${p.tagLabel}</span><span class="cdate">${p.date}</span>
+    <span class="num">${p.tagLabel}</span><span class="cdate">${p.date}</span>
     <span class="go" aria-hidden="true">↗</span>
     <h3>${p.title}</h3><p>${p.short}</p>
     <div class="m"><span class="mv">${p.metric}</span><small>${p.metricLabel}</small></div>
@@ -89,7 +89,7 @@ function homeAbout() {
         <figure><img src="img/photos/${img}.webp" alt="${cap}" loading="${i ? 'lazy' : 'eager'}" decoding="async"><figcaption>${cap}</figcaption></figure>
         <div class="stext">${html}</div></div>`).join('')}</div>
     </div>
-    <nav class="ha-nav" aria-label="Sections"><p class="sk">Explore</p>${SECTIONS.map((x, i) => `<a href="#/${x.id}"><span class="tn">${String(i + 1).padStart(2, '0')}</span><b>${x.n}</b><span class="go" aria-hidden="true">→</span></a>`).join('')}
+    <nav class="ha-nav" aria-label="Sections"><p class="sk">Explore</p>${SECTIONS.map((x, i) => `<a href="#/${x.id}"><b>${x.n}</b><span class="go" aria-hidden="true">→</span></a>`).join('')}
     </nav>
   </div></section>`;
 }
@@ -101,13 +101,13 @@ function homeSplit() {
       <p class="avail"><i aria-hidden="true"></i>Open to Summer 2027 internships</p>
     </div>
     <figure class="hs-me"><img src="img/me/standing.webp" alt="Adarsh Balaji in a navy suit, arms crossed" decoding="async" fetchpriority="high"></figure>
-    <nav class="hs-list hub" aria-label="Sections">${SECTIONS.map((x, i) => `<a class="tile" href="#/${x.id}"><span class="tn">${String(i + 1).padStart(2, '0')}</span><b>${x.n}</b><span class="go" aria-hidden="true">→</span></a>`).join('')}</nav>
+    <nav class="hs-list hub" aria-label="Sections">${SECTIONS.map((x, i) => `<a class="tile" href="#/${x.id}"><b>${x.n}</b><span class="go" aria-hidden="true">→</span></a>`).join('')}</nav>
   </div></section>`;
 }
 function homeType() {
   return `<section class="htype"><div class="wrap">
     <div class="ht-top">${intro}<p class="lede">Computer Engineering at Iowa State. I build systems that sense, <em>decide</em> and act.</p></div>
-    <nav class="ht-list hub" aria-label="Sections">${SECTIONS.map((x, i) => `<a class="tile" href="#/${x.id}" data-pic="${HPIC[x.id]}"><b>${x.n}</b><span class="tn">${String(i + 1).padStart(2, '0')}</span></a>`).join('')}</nav>
+    <nav class="ht-list hub" aria-label="Sections">${SECTIONS.map((x, i) => `<a class="tile" href="#/${x.id}" data-pic="${HPIC[x.id]}"><b>${x.n}</b></a>`).join('')}</nav>
     <figure class="ht-pic" aria-hidden="true"><img alt="" src="${HPIC.projects}"></figure>
   </div></section>`;
 }
@@ -137,8 +137,8 @@ function home() {
     </div>
   </section>
   <section class="hubsec"><div class="wrap">
-    <div class="hubhead"><h2>Explore</h2><p class="hint" aria-hidden="true">Press <kbd>1</kbd>–<kbd>${SECTIONS.length}</kbd> or use the arrow keys</p></div>
-    <nav class="hub" aria-label="Sections">${SECTIONS.map((x, i) => `<a class="tile reveal" href="#/${x.id}" data-k="${i + 1}"><span class="tn">${String(i + 1).padStart(2, '0')}</span><span class="ti">${icon(x.icon, 26)}</span><b>${x.n}</b><span class="go" aria-hidden="true">→</span></a>`).join('')}</nav>
+    <div class="hubhead"><h2>Explore</h2></div>
+    <nav class="hub" aria-label="Sections">${SECTIONS.map((x, i) => `<a class="tile reveal" href="#/${x.id}" data-k="${i + 1}"><span class="ti">${icon(x.icon, 26)}</span><b>${x.n}</b><span class="go" aria-hidden="true">→</span></a>`).join('')}</nav>
   </div></section>`;
 }
 
@@ -147,13 +147,13 @@ function frame(id, body, nav = true) {
   const k = SECTIONS.findIndex(x => x.id === id), x = SECTIONS[k], prev = SECTIONS[k - 1], next = SECTIONS[k + 1];
   return `<section class="shead"><div class="wrap">
     <a class="back" href="#/">← Home</a>
-    <p class="kicker">${String(k + 1).padStart(2, '0')} / ${String(SECTIONS.length).padStart(2, '0')} · ${x.n}</p>
+    <p class="kicker">${x.n}</p>
     <h1 class="title">${x.title}</h1><p class="lede">${x.lede}</p>
   </div></section>
   ${body}
   ${nav ? `<div class="wrap"><nav class="snav" aria-label="Sections">
-    ${prev ? `<a href="#/${prev.id}"><small>← ${String(k).padStart(2, '0')}</small><b>${prev.n}</b></a>` : `<a href="#/"><small>←</small><b>Home</b></a>`}
-    ${next ? `<a href="#/${next.id}" class="nx"><small>${String(k + 2).padStart(2, '0')} →</small><b>${next.n}</b></a>` : `<a href="#/" class="nx"><small>→</small><b>Back to home</b></a>`}
+    ${prev ? `<a href="#/${prev.id}"><small>← Previous</small><b>${prev.n}</b></a>` : `<a href="#/"><small>←</small><b>Home</b></a>`}
+    ${next ? `<a href="#/${next.id}" class="nx"><small>Next →</small><b>${next.n}</b></a>` : `<a href="#/" class="nx"><small>→</small><b>Back to home</b></a>`}
   </nav></div>` : ''}`;
 }
 
@@ -226,7 +226,7 @@ function leadershipPage() {
   return frame('leadership', `<section class="sec tight" style="padding-top:10px"><div class="wrap">
     <ol class="lead">${leadership.map((l, i) => `<li class="reveal${l.photos ? ' wide' : ''}">
       <div class="lstat"><b>${l.stat}</b><span>${l.statLabel}</span></div>
-      <div class="lbody"><p class="ln">${String(i + 1).padStart(2, '0')}</p><h3>${l.title}</h3><p class="org">${l.org} <time>${l.time}</time></p>
+      <div class="lbody"><h3>${l.title}</h3><p class="org">${l.org} <time>${l.time}</time></p>
         <ul>${l.points.map(x => `<li>${x}</li>`).join('')}</ul>
         ${l.badge ? `<span class="badge">★ ${l.badge}</span>` : ''}
         ${l.link ? `<a class="pill mag" style="margin-top:14px" href="${l.link}">${l.linkLabel} ${arrow}</a>` : ''}
@@ -270,10 +270,9 @@ function contactPage() {
   return `<section class="ctwrap"><div class="wrap ct2">
     <div class="cmain">
       <a class="back" href="#/">← Home</a>
-      <p class="kicker">${String(k + 1).padStart(2, '0')} / ${String(SECTIONS.length).padStart(2, '0')} · ${x.n}</p>
+      <p class="kicker">${x.n}</p>
       <h1 class="title">${x.title}</h1><p class="lede">${x.lede}</p>
       <div class="clist2">${CONTACTS.map(([h, ic, t, sub, arr, attr], i) => `<a class="cl reveal${i ? '' : ' primary'}" href="${h}" ${attr}><span class="mi">${ic}</span><span><small>${t}</small><b>${sub}</b></span><span class="go" aria-hidden="true">${arr}</span></a>`).join('')}</div>
-      <div><button class="pill" type="button" id="copyEmail">Copy email <span aria-hidden="true">⧉</span></button><p class="copy" id="copyMsg" aria-live="polite"></p></div>
     </div>
     <figure class="ct-me"><img src="img/me/seated.webp" alt="Adarsh Balaji sitting on a stool in a navy suit" width="780" height="1768" decoding="async" fetchpriority="high"></figure>
   </div></section>`;
@@ -304,7 +303,7 @@ function route() {
   const swap = () => {
     scenes.forEach(s => s.dispose()); scenes = []; cleanups.forEach(f => f()); cleanups = [];
     root.style.setProperty('--acc', pr ? CAT_ACC[pr.tag] : DEFAULT_ACC);
-    app.innerHTML = `<div class="page on">${html}</div><footer><div class="wrap"><span>© 2026 Adarsh Balaji</span></div></footer>`;
+    app.innerHTML = `<div class="page on">${html}</div><footer><div class="wrap"><span>© 2026 Adarsh Balaji. All rights reserved.</span></div></footer>`;
     document.title = title === 'Home' ? 'Adarsh Balaji · Portfolio' : `${title} · Adarsh Balaji`;
     $$('[data-nav]').forEach(a => a.dataset.nav === nav ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     scrollTo(0, 0); hydrate(); dispatchEvent(new Event('themechange'));
