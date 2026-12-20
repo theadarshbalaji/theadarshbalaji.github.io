@@ -1,7 +1,7 @@
-import { projects, jobs, leadership, certs, education, GH } from './data.js?v=1797742035';
-import { mountScene, mountHero } from './scenes.js?v=1797742035';
-import { mountDemo } from './demos.js?v=1797742035';
-import { createStars } from './stars.js?v=1797742035';
+import { projects, jobs, leadership, certs, education, GH } from './data.js?v=1797742080';
+import { mountScene, mountHero } from './scenes.js?v=1797742080';
+import { mountDemo } from './demos.js?v=1797742080';
+import { createStars } from './stars.js?v=1797742080';
 const RESUME = 'Adarsh_Balaji_Resume.pdf';
 const DEFAULT_ACC = '#22d3ee';
 const CAT_ACC = { hw: '#ff9f43', sw: '#22d3ee' };
@@ -143,7 +143,7 @@ function about() {
     <div class="grid">${rest.map(l => `<div class="box reveal"><h3>${l.title}</h3><span class="org">${l.org}</span><time>${l.time}</time><p>${l.text}</p>${l.badge ? `<span class="badge">★ ${l.badge}</span>` : ''}${l.tags ? `<div class="tags">${l.tags.map(t => `<span>${t}</span>`).join('')}</div>` : ''}${l.link ? `<a class="pill mag" style="align-self:flex-start;margin-top:8px" href="${l.link}">See LoadSense ${arrow}</a>` : ''}</div>`).join('')}</div></div></section>
   <section class="sec tight"><div class="wrap"><h2 class="title reveal" style="font-size:clamp(28px,3vw,40px)">Certifications</h2>
     <div class="grid">${certs.map(c => `<div class="box cert reveal"><div class="lg" style="background:#fff">${logo(c.logo, c.by)}</div><div><h3 style="font-size:19px">${c.title}</h3><p class="org" style="margin:4px 0 0">${c.by}</p><time>${c.time}</time></div></div>`).join('')}</div></div></section>
-  <section class="sec tight" style="padding-bottom:140px"><div class="wrap"><h2 class="title reveal" style="font-size:clamp(28px,3vw,40px)">Volunteering</h2>
+  <section class="sec tight" style="padding-bottom:70px"><div class="wrap"><h2 class="title reveal" style="font-size:clamp(28px,3vw,40px)">Volunteering</h2>
     <div class="box reveal"><h3>Education Volunteer</h3><span class="org">Nirmaan Organization</span><time>Jan – May 2025</time><p>Helped local school children with their homework and with topics they found hard.</p></div></div></section>`;
 }
 
