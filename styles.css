@@ -908,3 +908,5 @@ pre.code{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .ct2.solo{grid-template-columns:minmax(0,680px)}
 .ct2.solo .clist2{grid-template-columns:minmax(0,1fr)}
 .cl b{word-break:normal;overflow-wrap:anywhere}
+/* home story photos: show the whole image, no cropping */
+.sph img{width:auto;max-width:100%;height:auto;max-height:520px;aspect-ratio:auto;object-fit:contain}
