@@ -30,12 +30,12 @@ export const projects = [
   },
   {
     slug: 'cyclops',
-    date: 'Fall 2026',
+    date: 'Aug – Dec 2026',
     title: 'Cyclops',
     short: 'A remote-driven warehouse courier robot that maps the floor live as it drives.',
     tag: 'hw', tagLabel: 'Hardware & robotics', scene: 'robot', hue: '#38bdf8',
     metric: 'Live map', metricLabel: 'built from IR, sonar, bumpers and floor sensors',
-    facts: [['Team', '5 people · Team Cyclops'], ['When', 'Fall 2026'], ['Course', 'CprE 288 · Iowa State'], ['Hardware', 'iRobot CyBot · TM4C123']],
+    facts: [['Team', '5 people · Team Cyclops'], ['When', 'Aug – Dec 2026'], ['Course', 'CprE 288 · Iowa State'], ['Hardware', 'iRobot CyBot · TM4C123']],
     tldr: 'Warehouse aisles hide hazards that change every shift. Cyclops carries parts across the floor so a person doesn’t have to walk it. An operator drives it from a laptop without ever seeing the floor, so the robot reports everything it senses and the control app turns that into a live map: pillars, carts, parts bins, holes in the floor and the boundary tape.',
     sections: [
       { h: 'See it', gallery: [['cybot', 'The robot: an iRobot base carrying the TM4C123 LaunchPad, an LCD and a servo turret with IR and ultrasonic sensors'], ['cybot_arduino', 'Status lights: an Arduino UNO R4 shows red while Cyclops moves and green once it parks'], ['field', 'The test course: PVC pillars and carts, a hole in the floor and a taped boundary'], ['gui', 'The operator’s live map after a run to Bay 2, with every object and hazard the robot found']] },
@@ -182,12 +182,12 @@ export const projects = [
   {
     slug: 'pysimpledb',
     hue: '#60a5fa',
-    date: 'Mar – Apr 2026',
+    date: 'Mar – May 2026',
     title: 'pySimpleDB Optimizer',
     short: 'Query planning and B-tree indexes that turned a 300 s query into 0.3 s.',
     tag: 'sw', tagLabel: 'Software & AI', scene: 'db',
     metric: '1000×', metricLabel: 'faster on the 4-table join',
-    facts: [['Role', 'Course project'], ['When', 'Mar – Apr 2026'], ['Course', 'BITS CS F212 (DBMS)'], ['Stack', 'Python']],
+    facts: [['Role', 'Course project'], ['When', 'Mar – May 2026'], ['Course', 'BITS CS F212 (DBMS)'], ['Stack', 'Python']],
     tldr: 'pySimpleDB is a small teaching database written in Python. Out of the box it joins tables by trying every combination and scans every row for every lookup. I added a smarter query planner and B-tree indexes, so a query that timed out after 300 seconds now runs in about a third of a second.',
     sections: [
       { h: 'The problem', p: [
