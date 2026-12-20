@@ -1,7 +1,7 @@
-import { projects, jobs, leadership, certs, education, GH } from './data.js?v=1797742853';
-import { mountScene, mountHero } from './scenes.js?v=1797742853';
-import { mountDemo } from './demos.js?v=1797742853';
-import { createStars } from './stars.js?v=1797742853';
+import { projects, jobs, leadership, certs, education, GH } from './data.js?v=1797742913';
+import { mountScene, mountHero } from './scenes.js?v=1797742913';
+import { mountDemo } from './demos.js?v=1797742913';
+import { createStars } from './stars.js?v=1797742913';
 const RESUME = 'Adarsh_Balaji_Resume.pdf';
 const DEFAULT_ACC = '#22d3ee';
 const CAT_ACC = { hw: '#ff9f43', sw: '#22d3ee' };
@@ -130,7 +130,7 @@ function experience() {
 
 function about() {
   const bad = leadership.find(l => /Badminton/.test(l.title)), rest = leadership.filter(l => l !== bad);
-  return `<section class="sec" style="padding-top:150px"><div class="wrap">
+  return `<section class="sec" style="padding-top:150px;padding-bottom:0"><div class="wrap">
     <p class="kicker">About</p><h1 class="title">Beyond the code.</h1>
     <p class="lede">I’m a junior in Computer Engineering at Iowa State, with a minor in Cyber-Physical Systems, and I started at BITS Pilani through the 2+2 program. Outside the lab, you’ll find me on the badminton court.</p>
   </div></section>
