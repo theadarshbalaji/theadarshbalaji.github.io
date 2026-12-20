@@ -891,3 +891,20 @@ pre.code{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .edu2 .lph img{aspect-ratio:4/3}
 @media(max-width:1100px){.edu2.hasph{grid-template-columns:150px minmax(0,1fr)}.edu2 .lph{grid-column:2;max-width:360px}}
 @media(max-width:700px){.edu2.hasph{grid-template-columns:minmax(0,1fr)}.edu2 .lph{grid-column:auto}}
+/* home story: photo under its text */
+.story{gap:52px}
+.srow2{display:grid;gap:20px;max-width:680px}
+.sph{margin:0}
+.sph img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:18px;border:1px solid var(--line)}
+.sph.s0 img{object-position:center 22%}
+.sph.s2 img{object-position:center 45%}
+.sph.s3 img{object-position:center 28%}
+.sph figcaption{margin-top:10px;color:var(--mute);font-size:13px}
+/* contact without portrait */
+.ct2.solo{grid-template-columns:minmax(0,760px)}
+.ct2.solo .clist2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ctwrap{min-height:calc(100svh - 64px)}
+@media(max-width:700px){.ct2.solo .clist2{grid-template-columns:minmax(0,1fr)}}
+.ct2.solo{grid-template-columns:minmax(0,680px)}
+.ct2.solo .clist2{grid-template-columns:minmax(0,1fr)}
+.cl b{word-break:normal;overflow-wrap:anywhere}

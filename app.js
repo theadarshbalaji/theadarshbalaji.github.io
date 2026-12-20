@@ -1,7 +1,7 @@
-import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797790923';
-import { mountScene, mountHero } from './scenes.js?v=1797790923';
-import { mountDemo } from './demos.js?v=1797790923';
-import { createStars } from './stars.js?v=1797790923';
+import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797794256';
+import { mountScene, mountHero } from './scenes.js?v=1797794256';
+import { mountDemo } from './demos.js?v=1797794256';
+import { createStars } from './stars.js?v=1797794256';
 const RESUME = 'Adarsh_Balaji_Resume.pdf';
 const DEFAULT_ACC = '#22d3ee';
 const CAT_ACC = { hw: '#ff9f43', sw: '#22d3ee' };
@@ -85,9 +85,9 @@ function homeAbout() {
           <p class="ha-role">Computer Engineering @ Iowa State · Embedded systems, sensing & controls · AI & business analytics @ Landus · Research @ TrAC</p>
           <p class="avail"><i aria-hidden="true"></i>Open to Summer 2027 internships</p></div>
       </header>
-      <div class="story">${STORY.map(([img, cap, html], i) => `<div class="srow${i % 2 ? ' flip' : ''} reveal">
-        <figure><img src="img/photos/${img}.webp" alt="${cap}" loading="${i ? 'lazy' : 'eager'}" decoding="async"><figcaption>${cap}</figcaption></figure>
-        <div class="stext">${html}</div></div>`).join('')}</div>
+      <div class="story">${STORY.map(([img, cap, html], i) => `<div class="srow2 reveal">
+        <div class="stext">${html}</div>
+        <figure class="sph s${i}"><img src="img/photos/${img}.webp" alt="${cap}" loading="${i ? 'lazy' : 'eager'}" decoding="async"><figcaption>${cap}</figcaption></figure></div>`).join('')}</div>
     </div>
     <nav class="ha-nav" aria-label="Sections"><p class="sk">Explore</p>${SECTIONS.map((x, i) => `<a href="#/${x.id}"><b>${x.n}</b><span class="go" aria-hidden="true">→</span></a>`).join('')}
     </nav>
@@ -267,14 +267,13 @@ const CONTACTS = [
 ];
 function contactPage() {
   const k = SECTIONS.findIndex(x => x.id === 'contact'), x = SECTIONS[k];
-  return `<section class="ctwrap"><div class="wrap ct2">
+  return `<section class="ctwrap"><div class="wrap ct2 solo">
     <div class="cmain">
       <a class="back" href="#/">← Home</a>
       <p class="kicker">${x.n}</p>
       <h1 class="title">${x.title}</h1><p class="lede">${x.lede}</p>
       <div class="clist2">${CONTACTS.map(([h, ic, t, sub, arr, attr], i) => `<a class="cl reveal${i ? '' : ' primary'}" href="${h}" ${attr}><span class="mi">${ic}</span><span><small>${t}</small><b>${sub}</b></span><span class="go" aria-hidden="true">${arr}</span></a>`).join('')}</div>
     </div>
-    <figure class="ct-me"><img src="img/me/seated.webp" alt="Adarsh Balaji sitting on a stool in a navy suit" width="780" height="1768" decoding="async" fetchpriority="high"></figure>
   </div></section>`;
 }
 
