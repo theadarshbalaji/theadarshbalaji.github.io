@@ -399,7 +399,7 @@ export const leadership = [
     badge: 'BITS Pilani Certificate of Recognition', photo: ['bits_recognition', 'Receiving the BITS Pilani Certificate of Recognition'] },
   { stat: '5', statLabel: 'engineers led', title: 'Team Lead · Cyclops', org: 'CprE 288, Iowa State University', time: 'Aug – Dec 2026',
     points: ['Led a five-person team from concept to a validated courier robot, owning the system architecture, the timeline and full-system integration.', 'Wrote the robot’s low-level C drivers and brought firmware, sensors and the operator app together.'],
-    link: '#/projects/cyclops', linkLabel: 'See Cyclops' },
+    link: '#/projects/cyclops', linkLabel: 'See Cyclops', photo: ['../cyclops/cybot', 'CyBot'] },
   { stat: '950 ns', statLabel: 'response time we shipped in hardware', title: 'Team Lead · LoadSense', org: 'AMD × IEEE FPGA Hackathon', time: 'Feb – Apr 2026',
     points: ['Led a two-person team that took an FPGA energy controller from a blank page to working, timing-verified hardware.', 'Owned the neural network and RTL design, plus the final technical report.'],
     link: '#/projects/loadsense', linkLabel: 'See LoadSense', photo: ['loadsense_team', 'With my LoadSense teammate'] },
@@ -436,7 +436,7 @@ export const certs = [
 export const education = [
   { logo: 'isu', title: 'B.S. Computer Engineering', org: 'Iowa State University', place: 'Ames, Iowa', time: 'Aug 2026 – May 2028 (expected)',
     lines: ['Minor in Cyber-Physical Systems', 'GPA 3.84 / 4.00 · Junior'],
-    courses: ['Embedded Systems I', 'Electric Circuits and Systems'] },
+    courses: ['Embedded Systems I', 'Electric Circuits and Systems'], photo: ['isu_campanile', 'The Campanile, Iowa State'] },
   { logo: 'bits', title: 'B.E. (Hons) Computer Science', org: 'BITS Pilani, Hyderabad Campus', place: 'Hyderabad, India', time: 'Aug 2024 – May 2026',
     lines: ['First two years of the BITS Pilani – Iowa State 2+2 program', 'Elected Student Representative of the 2+2 cohort'],
     courses: ['Computer Programming', 'Data Structures and Algorithms', 'Object Oriented Programming', 'Database Systems', 'Digital Design', 'Microprocessors and Interfacing'] },

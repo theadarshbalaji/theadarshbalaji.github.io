@@ -887,3 +887,7 @@ pre.code{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .lstat b{white-space:nowrap}
 @media(max-width:1100px){.lead>li.withph{grid-template-columns:220px minmax(0,1fr)}}
 @media(max-width:760px){.lead>li.withph{grid-template-columns:minmax(0,1fr)}}
+.edu2.hasph{grid-template-columns:150px minmax(0,1fr) 280px}
+.edu2 .lph img{aspect-ratio:4/3}
+@media(max-width:1100px){.edu2.hasph{grid-template-columns:150px minmax(0,1fr)}.edu2 .lph{grid-column:2;max-width:360px}}
+@media(max-width:700px){.edu2.hasph{grid-template-columns:minmax(0,1fr)}.edu2 .lph{grid-column:auto}}

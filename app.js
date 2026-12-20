@@ -1,7 +1,7 @@
-import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797790585';
-import { mountScene, mountHero } from './scenes.js?v=1797790585';
-import { mountDemo } from './demos.js?v=1797790585';
-import { createStars } from './stars.js?v=1797790585';
+import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797790753';
+import { mountScene, mountHero } from './scenes.js?v=1797790753';
+import { mountDemo } from './demos.js?v=1797790753';
+import { createStars } from './stars.js?v=1797790753';
 const RESUME = 'Adarsh_Balaji_Resume.pdf';
 const DEFAULT_ACC = '#22d3ee';
 const CAT_ACC = { hw: '#ff9f43', sw: '#22d3ee' };
@@ -214,11 +214,11 @@ function workPage() {
 
 function educationPage() {
   return frame('education', `<section class="sec tight" style="padding-top:10px"><div class="wrap"><div class="edus">
-    ${education.map(e => `<article class="box edu2 reveal"><div class="lg" style="background:#fff">${logo(e.logo, e.org)}</div><div>
+    ${education.map(e => `<article class="box edu2 reveal${e.photo ? ' hasph' : ''}"><div class="lg" style="background:#fff">${logo(e.logo, e.org)}</div><div>
       <h3>${e.title}</h3><p class="org">${e.org}</p>
       <div class="meta"><span>${ico.cal}${e.time}</span><span>${ico.pin}${e.place}</span></div>
       <ul>${e.lines.map(l => `<li>${l}</li>`).join('')}</ul>
-      <p class="sk">Relevant coursework</p><div class="stack">${e.courses.map(c => `<span>${c}</span>`).join('')}</div></div></article>`).join('')}
+      <p class="sk">Relevant coursework</p><div class="stack">${e.courses.map(c => `<span>${c}</span>`).join('')}</div></div>${e.photo ? `<figure class="lph"><button type="button" class="zoom" data-src="img/photos/${e.photo[0]}.webp" data-cap="${e.photo[1]}" aria-label="Enlarge photo: ${e.photo[1]}"><img src="img/photos/${e.photo[0]}.webp" alt="${e.photo[1]}" loading="lazy" decoding="async"></button><figcaption>${e.photo[1]}</figcaption></figure>` : ''}</article>`).join('')}
   </div></div></section>`);
 }
 
