@@ -439,5 +439,5 @@ export const education = [
     courses: ['Embedded Systems I', 'Electric Circuits and Systems'], photo: ['isu_campanile', 'The Campanile, Iowa State'] },
   { logo: 'bits', title: 'B.E. (Hons) Computer Science', org: 'BITS Pilani, Hyderabad Campus', place: 'Hyderabad, India', time: 'Aug 2024 – May 2026',
     lines: ['First two years of the BITS Pilani – Iowa State 2+2 program', 'Elected Student Representative of the 2+2 cohort'],
-    courses: ['Computer Programming', 'Data Structures and Algorithms', 'Object Oriented Programming', 'Database Systems', 'Digital Design', 'Microprocessors and Interfacing'] },
+    courses: ['Computer Programming', 'Data Structures and Algorithms', 'Object Oriented Programming', 'Database Systems', 'Digital Design', 'Microprocessors and Interfacing'], photo: ['bits_hyd', 'BITS Pilani, Hyderabad Campus'] },
 ];
