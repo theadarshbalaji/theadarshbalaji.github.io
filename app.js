@@ -174,7 +174,7 @@ function route() {
   const swap = () => {
     scenes.forEach(s => s.dispose()); scenes = []; cleanups.forEach(f => f()); cleanups = [];
     root.style.setProperty('--acc', pr ? pr.hue : DEFAULT_ACC);
-    app.innerHTML = `<div class="page on">${html}</div><footer><div class="wrap"><span>© 2026 Adarsh Balaji</span><span>Ames, Iowa</span></div></footer>`;
+    app.innerHTML = `<div class="page on">${html}</div><footer><div class="wrap"><span>© 2026 Adarsh Balaji</span></div></footer>`;
     document.title = title === 'Home' ? 'Adarsh Balaji · Portfolio' : `${title} · Adarsh Balaji`;
     $$('[data-nav]').forEach(a => a.dataset.nav === nav ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     scrollTo(0, 0); hydrate(); dispatchEvent(new Event('themechange'));

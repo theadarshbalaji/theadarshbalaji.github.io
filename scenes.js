@@ -84,99 +84,175 @@ function hero(canvas, style = 'planet') {
   S.start(); return S;
 }
 
-// ---------- Project scenes (kept deliberately simple) ----------
+// ---------- Labels, grids and small helpers for richer scenes ----------
+function label(text, { size = 34, color, sub, scale = 1 } = {}) {
+  const acc = color || css('--acc') || '#22d3ee', ink = css('--ink') || '#f5f5f5';
+  const c = document.createElement('canvas'), x = c.getContext('2d'), f = `600 ${size}px Inter, system-ui, sans-serif`, fs = `500 ${size * .62}px Inter, system-ui, sans-serif`;
+  x.font = f; const w1 = x.measureText(text).width; x.font = fs; const w2 = sub ? x.measureText(sub).width : 0;
+  const pad = size * .55, W = Math.ceil(Math.max(w1, w2) + pad * 2 + size * .5), H = Math.ceil(size * (sub ? 2.3 : 1.55));
+  c.width = W * 2; c.height = H * 2; x.scale(2, 2);
+  x.fillStyle = 'rgba(8,8,8,.82)'; x.strokeStyle = acc; x.lineWidth = 2; x.beginPath(); x.roundRect(1, 1, W - 2, H - 2, H / 2.4); x.fill(); x.stroke();
+  x.fillStyle = acc; x.beginPath(); x.arc(pad * .75, sub ? H * .36 : H / 2, size * .14, 0, 7); x.fill();
+  x.fillStyle = ink; x.font = f; x.textBaseline = 'middle'; x.fillText(text, pad * .75 + size * .4, sub ? H * .36 : H / 2);
+  if (sub) { x.fillStyle = 'rgba(245,245,245,.6)'; x.font = fs; x.fillText(sub, pad * .75 + size * .4, H * .72); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, depthTest: false }));
+  const k = .0095 * scale; s.scale.set(W * k, H * k, 1); s.renderOrder = 10; return s;
+}
+const at = (obj, x, y, z = 0) => (obj.position.set(x, y, z), obj);
+function grid(S, size = 20, div = 20, y = 0, op = .12) { const g = new THREE.GridHelper(size, div, 0xffffff, 0xffffff); g.material.transparent = true; g.material.opacity = op; g.position.y = y; S.pivot.add(g); return g; }
+const dashed = (pts, color, op = .6) => { const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineDashedMaterial({ color, dashSize: .2, gapSize: .14, transparent: true, opacity: op })); l.computeLineDistances(); return l; };
+
+// ---------- Project scenes ----------
 function droneGap(canvas) {
-  const S = stage(canvas, { pos: [0, 5, 16], look: [0, 1.6, 0] });
-  const crop = S.ink(std({ transparent: true, opacity: .4 })), geo = new THREE.BoxGeometry(.5, 1, 3.6);
-  for (let x = -9; x <= 9; x += 1) { if (x > -1.6 && x < 1.6) continue; const m = new THREE.Mesh(geo, crop); m.position.set(x, .5, 0); S.pivot.add(m); }
-  const well = new THREE.Mesh(new THREE.TorusGeometry(1.2, .05, 8, 60), S.acc(glow({ opacity: .9 }))); well.rotation.x = Math.PI / 2; S.pivot.add(well);
-  S.pivot.add(line([new THREE.Vector3(-10, 4, 0), new THREE.Vector3(10, 4, 0)], S.acc(new THREE.LineBasicMaterial())));
-  const drone = makeDrone(S); drone.scale.setScalar(.7); S.pivot.add(drone);
-  S.tick = t => { drone.position.set(((t * 2 + 6) % 22) - 11, 4.3, 0); drone.userData.spin(t); };
+  const S = stage(canvas, { pos: [0, 6, 19.5], look: [0, 2, 0] });
+  grid(S, 24, 24, 0, .08);
+  const crop = S.ink(std({ transparent: true, opacity: .45 })), top = new THREE.MeshStandardMaterial({ color: 0x6ee7a0, roughness: .8 });
+  for (let x = -10; x <= 10; x += .9) { if (x > -1.6 && x < 1.6) continue; for (const z of [-1.2, 0, 1.2]) { const h = .9 + ((x * 7 + z * 3) % 1 + 1) % 1 * .4; const m = new THREE.Mesh(new THREE.CylinderGeometry(.12, .16, h, 6), crop); m.position.set(x, h / 2, z); S.pivot.add(m); const l = new THREE.Mesh(new THREE.ConeGeometry(.32, .5, 6), top); l.position.set(x, h + .15, z); S.pivot.add(l); } }
+  const hole = new THREE.Mesh(new THREE.CylinderGeometry(1.25, 1.25, 2.5, 40, 1, true), S.acc(glow({ opacity: .12, side: THREE.DoubleSide }))); hole.position.y = -1.2; S.pivot.add(hole);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(1.25, .05, 8, 60), S.acc(glow())); rim.rotation.x = Math.PI / 2; S.pivot.add(rim);
+  S.pivot.add(line([new THREE.Vector3(-11, 4.3, 0), new THREE.Vector3(11, 4.3, 0)], S.acc(new THREE.LineBasicMaterial())));
+  const stockPts = []; for (let x = -11; x <= 11; x += .1) { const d = x < -1.4 ? 0 : x < 1.4 ? (x + 1.4) / 2.8 * 2 : Math.max(0, 2 - (x - 1.4) * .9); stockPts.push(new THREE.Vector3(x, 4.3 - d, 0)); }
+  S.pivot.add(dashed(stockPts, 0xff5f5f, .7));
+  S.pivot.add(at(label('With filter', { sub: 'holds 3 m over the gap' }), -4.6, 6));
+  S.pivot.add(at(label('Stock ArduPilot', { color: '#ff5f5f', sub: 'dips toward the crop' }), 3.6, 1.6, 1.5));
+  S.pivot.add(at(label('Irrigation well', { scale: .85 }), 0, -.6, 2));
+  const drone = makeDrone(S); drone.scale.setScalar(.85); S.pivot.add(drone);
+  const beam = new THREE.Mesh(new THREE.ConeGeometry(.55, 3.8, 24, 1, true), S.acc(glow({ opacity: .14, side: THREE.DoubleSide, depthWrite: false }))); S.pivot.add(beam);
+  S.tick = t => { const x = ((t * 2 + 6) % 22) - 11; drone.position.set(x, 4.5, 0); drone.userData.spin(t); beam.position.set(x, 2.5, 0); beam.material.opacity = Math.abs(x) < 1.3 ? .3 : .12; };
   S.start(); return S;
 }
 function droneRadar(canvas) {
-  const S = stage(canvas, { pos: [2, 2.5, 10], look: [1, 0, 0] });
+  const S = stage(canvas, { pos: [2.5, 3, 12], look: [1.5, -.3, 0] });
+  grid(S, 30, 30, -3.6, .1);
   const drone = makeDrone(S); drone.rotation.z = -.26; S.pivot.add(drone);
-  const cone = (len, rad, rz, pos) => { const g = new THREE.Group(), c = new THREE.Mesh(new THREE.ConeGeometry(rad, len, 32, 1, true), S.acc(glow({ opacity: .14, side: THREE.DoubleSide, depthWrite: false }))); c.position.y = -len / 2; g.add(c); g.rotation.z = rz; g.position.set(...pos); drone.add(g); const ring = new THREE.Mesh(new THREE.TorusGeometry(1, .02, 6, 48), S.acc(glow())); ring.rotation.x = Math.PI / 2; g.add(ring); return { ring, len, rad }; };
-  const cs = [cone(3.6, 1.2, .26, [0, -.2, 0]), cone(5.5, 2.2, Math.PI / 2 + .26, [.5, 0, 0])];
-  S.tick = t => { drone.userData.spin(t); drone.position.y = Math.sin(t * 1.5) * .1; cs.forEach(c => { const k = (t * .8) % 1; c.ring.position.y = -k * c.len; c.ring.scale.setScalar(k * c.rad + .01); c.ring.material.opacity = 1 - k; }); };
+  const cone = (len, rad, rz, pos, col) => { const g = new THREE.Group(), c = new THREE.Mesh(new THREE.ConeGeometry(rad, len, 32, 1, true), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: .13, side: THREE.DoubleSide, depthWrite: false })); c.position.y = -len / 2; g.add(c); g.rotation.z = rz; g.position.set(...pos); drone.add(g); const rings = [0, 1, 2].map(() => { const r = new THREE.Mesh(new THREE.TorusGeometry(1, .02, 6, 48), new THREE.MeshBasicMaterial({ color: col, transparent: true })); r.rotation.x = Math.PI / 2; g.add(r); return r; }); return { rings, len, rad }; };
+  const cs = [cone(3.4, 1.1, .26, [0, -.2, 0], 0x4ade80), cone(6, 2.3, Math.PI / 2 + .26, [.5, 0, 0], 0x22d3ee)];
+  const poles = [0, 1, 2, 3].map(i => { const p = new THREE.Group(); p.add(at(new THREE.Mesh(new THREE.CylinderGeometry(.1, .12, 4.2, 10), S.ink(std({ transparent: true, opacity: .8 }))), 0, -1.5)); p.add(at(new THREE.Mesh(new THREE.SphereGeometry(.7, 12, 10), new THREE.MeshStandardMaterial({ color: 0x4ade80, roughness: .9, transparent: true, opacity: .55 })), 0, .9)); p.position.set(5 + i * 3.5, 0, i % 2 ? 1.4 : -1.4); S.pivot.add(p); return p; });
+  S.pivot.add(at(label('MR72 · 77 GHz', { color: '#22d3ee', sub: 'sees obstacles ahead' }), 4.2, 2.4));
+  S.pivot.add(at(label('NRA24', { color: '#4ade80', sub: 'measures height' }), -.6, -2.6, 1));
+  S.pivot.add(at(label('15° pre-tilt', { scale: .85 }), -.6, 1.7));
+  S.tick = t => { drone.userData.spin(t); drone.position.y = Math.sin(t * 1.5) * .1; cs.forEach(c => c.rings.forEach((r, i) => { const k = (t * .7 + i / 3) % 1; r.position.y = -k * c.len; r.scale.setScalar(k * c.rad + .01); r.material.opacity = (1 - k) * .9; })); poles.forEach(p => { p.position.x -= .025; if (p.position.x < -7) p.position.x += 14; }); };
   S.start(); return S;
 }
 function droneTerrace(canvas) {
-  const S = stage(canvas, { pos: [0, 4, 20], look: [0, 3, 0] });
-  const W = 2.4, H = 1, X0 = -7.2, mat = S.ink(std({ transparent: true, opacity: .35 }));
-  for (let i = 0; i < 6; i++) { const h = (i + 1) * H, b = new THREE.Mesh(new THREE.BoxGeometry(W, h, 3), mat); b.position.set(X0 + W * i + W / 2, h / 2, 0); S.pivot.add(b); }
-  const pts = []; for (let i = 0; i < 6; i++) { const y = (i + 1) * H + 1.2, x = X0 + W * i; pts.push(new THREE.Vector3(x - 1.1, y - H, 0), new THREE.Vector3(x + .5, y, 0)); }
+  const S = stage(canvas, { pos: [0, 5, 21], look: [0, 3.2, 0] });
+  const W = 2.4, H = 1, X0 = -7.2, soil = new THREE.MeshStandardMaterial({ color: 0x8b6b4a, roughness: 1, transparent: true, opacity: .75 }), grass = new THREE.MeshStandardMaterial({ color: 0x4ade80, roughness: .9 });
+  for (let i = 0; i < 6; i++) { const h = (i + 1) * H, b = new THREE.Mesh(new THREE.BoxGeometry(W, h, 3.4), soil); b.position.set(X0 + W * i + W / 2, h / 2, 0); S.pivot.add(b); const g = new THREE.Mesh(new THREE.BoxGeometry(W, .08, 3.4), grass); g.position.set(X0 + W * i + W / 2, h + .04, 0); S.pivot.add(g); for (let k = 0; k < 4; k++) { const c = new THREE.Mesh(new THREE.ConeGeometry(.12, .4, 5), grass); c.position.set(X0 + W * i + .4 + k * .5, h + .25, 1.1); S.pivot.add(c); } }
+  const pts = []; for (let i = 0; i < 6; i++) { const y = (i + 1) * H + 1.3, x = X0 + W * i; pts.push(new THREE.Vector3(x - 1.1, y - H, 0), new THREE.Vector3(x + .5, y, 0)); }
   const curve = new THREE.CatmullRomCurve3(pts); S.pivot.add(line(curve.getPoints(200), S.acc(new THREE.LineBasicMaterial())));
+  const stair = []; for (let i = 0; i < 6; i++) { const y = i * H + 1.3, x = X0 + W * i; stair.push(new THREE.Vector3(x - 1.6, y, 0), new THREE.Vector3(x - .2, y, 0), new THREE.Vector3(x - .2, y + H, 0)); }
+  S.pivot.add(dashed(stair, 0xff9f43, .7));
   const drone = makeDrone(S); drone.scale.setScalar(.45); S.pivot.add(drone);
-  S.tick = t => { const p = curve.getPointAt((t * .06) % 1); drone.position.copy(p); drone.userData.spin(t); };
+  const cone = new THREE.Mesh(new THREE.ConeGeometry(.45, 1.8, 20, 1, true), S.acc(glow({ opacity: .2, side: THREE.DoubleSide, depthWrite: false }))); cone.rotation.z = Math.PI / 2; S.pivot.add(cone);
+  S.pivot.add(at(label('Smooth slanted climb', { sub: 'Method B · custom Loiter' }), -3.5, 7.6));
+  S.pivot.add(at(label('Stop-climb-go', { color: '#ff9f43', sub: 'Method A · parameters' }), 4.6, 1.4, 2));
+  S.pivot.add(at(label('wall < 4 m → climb', { scale: .8 }), -5.5, 3.6, 1.5));
+  S.tick = t => { const u = (t * .05) % 1, p = curve.getPointAt(u); drone.position.copy(p); drone.userData.spin(t); cone.position.set(p.x + 1.2, p.y, 0); };
   S.start(); return S;
 }
 function robot(canvas) {
-  const S = stage(canvas, { pos: [0, 9, 10.5], look: [0, -.3, 0] });
-  S.pivot.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(9, 6).rotateX(-Math.PI / 2)), S.ink(new THREE.LineBasicMaterial({ transparent: true, opacity: .5 }))));
-  const pm = S.ink(std({ transparent: true, opacity: .8 }));
-  [[-2.5, -1], [1.5, 1.5], [2.8, -1.6], [-1, 1.8]].forEach(([x, z], i) => { const r = i % 2 ? .35 : .18, p = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 1.4, 20), pm); p.position.set(x, .7, z); S.pivot.add(p); });
+  const S = stage(canvas, { pos: [0, 9.5, 10.5], look: [0, -.4, 0] });
+  grid(S, 9, 9, 0, .12);
+  const tape = (w, h, col) => { const m = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(w, h).rotateX(-Math.PI / 2)), new THREE.LineBasicMaterial({ color: col })); m.position.y = .01; return m; };
+  S.pivot.add(tape(9, 6, 0xffffff), tape(8.8, 5.8, 0xffffff));
+  const hole = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xff5f5f, transparent: true, opacity: .7 })); hole.position.set(.2, .02, -.6); S.pivot.add(hole);
+  const bay = (x, z, n) => { const b = tape(1.2, 1.2, 0xfacc15); b.position.set(x, .02, z); S.pivot.add(b); S.pivot.add(at(label(n, { color: '#facc15', scale: .7 }), x, .9, z)); };
+  bay(3.6, 2.2, 'BAY 1'); bay(-3.6, 2.2, 'Supply');
+  const pm = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .6 });
+  [[-2.5, -1.2, .18], [1.6, 1.4, .18], [2.8, -1.7, .4], [-1.2, 1.8, .4]].forEach(([x, z, r]) => { const p = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 1.3, 20), pm); p.position.set(x, .65, z); S.pivot.add(p); });
+  S.pivot.add(at(label('Pillar', { color: '#60a5fa', sub: '< 8 cm wide', scale: .75 }), -2.5, 2, -1.2));
+  S.pivot.add(at(label('Cart', { color: '#22d3ee', sub: '≥ 8 cm wide', scale: .75 }), 2.8, 2, -1.7));
+  S.pivot.add(at(label('Hole', { color: '#ff5f5f', scale: .75 }), .2, 1, -.6));
   const bot = new THREE.Group(); S.pivot.add(bot);
-  bot.add(new THREE.Mesh(new THREE.CylinderGeometry(.7, .7, .3, 40), std({ color: 0x1d1d24 })));
-  const top = new THREE.Mesh(new THREE.CylinderGeometry(.66, .66, .06, 40), S.acc(std())); top.position.y = .18; bot.add(top);
-  const scan = new THREE.Mesh(new THREE.CircleGeometry(2.2, 32, -.4, .8), S.acc(glow({ opacity: .22, side: THREE.DoubleSide, depthWrite: false }))); scan.rotation.x = -Math.PI / 2; scan.position.y = .25; bot.add(scan);
-  const trail = [], tl = new THREE.Line(new THREE.BufferGeometry(), S.acc(new THREE.LineBasicMaterial({ transparent: true, opacity: .6 }))); S.pivot.add(tl);
-  S.tick = t => { const a = t * .35, x = Math.cos(a) * 3.2, z = Math.sin(a * 2) * 1.4; bot.position.set(x, .15, z); bot.rotation.y = Math.atan2(-Math.sin(a) * 3.2, Math.cos(a * 2) * 2.8) - Math.PI / 2; scan.rotation.z = Math.sin(t * 2) * .7; trail.unshift(new THREE.Vector3(x, .02, z)); if (trail.length > 60) trail.pop(); tl.geometry.setFromPoints(trail); };
+  bot.add(new THREE.Mesh(new THREE.CylinderGeometry(.6, .6, .28, 40), new THREE.MeshStandardMaterial({ color: 0x4ade80, roughness: .6 })));
+  const board = new THREE.Mesh(new THREE.BoxGeometry(.7, .06, .55), new THREE.MeshStandardMaterial({ color: 0xe11d48 })); board.position.y = .2; bot.add(board);
+  const turret = new THREE.Mesh(new THREE.BoxGeometry(.18, .18, .18), std({ color: 0x1d1d24 })); turret.position.set(.45, .3, 0); bot.add(turret);
+  const scan = new THREE.Mesh(new THREE.CircleGeometry(2, 32, -.5, 1), S.acc(glow({ opacity: .22, side: THREE.DoubleSide, depthWrite: false }))); scan.rotation.x = -Math.PI / 2; scan.position.set(.45, .3, 0); bot.add(scan);
+  const tag = label('Cyclops', { sub: 'scanning…', scale: .8 }); S.pivot.add(tag);
+  const trail = [], tl = new THREE.Line(new THREE.BufferGeometry(), S.acc(new THREE.LineBasicMaterial({ transparent: true, opacity: .7 }))); S.pivot.add(tl);
+  S.tick = t => { const a = t * .3, x = Math.cos(a) * 3, z = Math.sin(a * 2) * 1.3 + .2; const dx = -Math.sin(a) * 3, dz = Math.cos(a * 2) * 2.6; bot.position.set(x, .14, z); bot.rotation.y = -Math.atan2(dz, dx); scan.rotation.z = Math.sin(t * 2) * .6; tag.position.set(x, 1.4, z); trail.unshift(new THREE.Vector3(x, .03, z)); if (trail.length > 90) trail.pop(); tl.geometry.setFromPoints(trail); };
   S.start(); return S;
 }
 function chip(canvas) {
-  const S = stage(canvas, { pos: [0, 5, 10], look: [0, 1, 0] });
-  S.pivot.add(new THREE.Mesh(new THREE.BoxGeometry(3, .3, 3), std({ color: 0x1d1d24, metalness: .6 })));
-  const lid = new THREE.Mesh(new THREE.BoxGeometry(1.6, .05, 1.6), S.acc(std())); lid.position.y = .18; S.pivot.add(lid);
-  const layers = [8, 4, 2, 1], nodes = [], net = new THREE.Group(); net.position.y = 1.4; S.pivot.add(net);
+  const S = stage(canvas, { pos: [0, 5, 11], look: [0, 1.4, 0] });
+  const pcb = new THREE.Mesh(new THREE.BoxGeometry(6, .12, 4.2), new THREE.MeshStandardMaterial({ color: 0x0f3d2e, roughness: .8 })); pcb.position.y = -.2; S.pivot.add(pcb);
+  S.pivot.add(new THREE.Mesh(new THREE.BoxGeometry(2.4, .3, 2.4), std({ color: 0x1d1d24, metalness: .6 })));
+  const lid = new THREE.Mesh(new THREE.BoxGeometry(1.4, .04, 1.4), S.acc(std())); lid.position.y = .17; S.pivot.add(lid);
+  for (let i = 0; i < 10; i++) for (const s of [-1, 1]) { const p = new THREE.Mesh(new THREE.BoxGeometry(.06, .03, .3), std({ color: 0xd4d4d4, metalness: .9 })); p.position.set(-1.05 + i * .233, -.1, s * 1.35); S.pivot.add(p); }
+  const relays = ['Fridge', 'Washer', 'EV'].map((n, i) => { const r = new THREE.Mesh(new THREE.BoxGeometry(.6, .45, .5), std({ color: 0x2b2b35 })); r.position.set(2.3, .05, -1.2 + i * 1.2); S.pivot.add(r); const led = new THREE.Mesh(new THREE.SphereGeometry(.07, 10, 10), new THREE.MeshBasicMaterial({ color: 0x4ade80 })); led.position.set(2.3, .32, -1.2 + i * 1.2); S.pivot.add(led); S.pivot.add(at(label(n, { scale: .6 }), 3.3, .3, -1.2 + i * 1.2)); return led; });
+  const layers = [8, 4, 2, 1], nodes = [], net = new THREE.Group(); net.position.y = 1.2; S.pivot.add(net);
   const nm = S.acc(glow({ opacity: 1 })), em = S.ink(new THREE.LineBasicMaterial({ transparent: true, opacity: .15 }));
-  layers.forEach((n, li) => { nodes[li] = []; for (let k = 0; k < n; k++) { const v = new THREE.Vector3((k - (n - 1) / 2) * .55, li * .8, 0); const s = new THREE.Mesh(new THREE.SphereGeometry(.09, 12, 12), nm); s.position.copy(v); net.add(s); nodes[li].push(v); } });
+  layers.forEach((n, li) => { nodes[li] = []; for (let k = 0; k < n; k++) { const v = new THREE.Vector3((k - (n - 1) / 2) * .5, li * .75, 0); const s = new THREE.Mesh(new THREE.SphereGeometry(.08, 12, 12), nm); s.position.copy(v); net.add(s); nodes[li].push(v); } });
   const edges = []; for (let li = 0; li < 3; li++) nodes[li].forEach(a => nodes[li + 1].forEach(b => { net.add(line([a, b], em)); edges.push([a, b]); }));
-  const sparks = Array.from({ length: 16 }, () => { const s = new THREE.Mesh(new THREE.SphereGeometry(.05, 8, 8), nm); net.add(s); return { s, e: edges[(Math.random() * edges.length) | 0], o: Math.random() }; });
-  S.tick = t => sparks.forEach(p => { const k = (t * .7 + p.o) % 1; if (k < .02) p.e = edges[(Math.random() * edges.length) | 0]; p.s.position.lerpVectors(p.e[0], p.e[1], k); });
+  const sparks = Array.from({ length: 18 }, () => { const s = new THREE.Mesh(new THREE.SphereGeometry(.045, 8, 8), nm); net.add(s); return { s, e: edges[(Math.random() * edges.length) | 0], o: Math.random() }; });
+  net.add(at(label('16 → 4 → 2 → 1 MLP', { scale: .75 }), -1.9, .9)); net.add(at(label('peak?', { scale: .7 }), .9, 2.3));
+  S.pivot.add(at(label('Kintex-7 FPGA', { sub: '285 LUTs · 1 DSP' }), -1.2, -.5, 2.2));
+  S.tick = t => { sparks.forEach(p => { const k = (t * .7 + p.o) % 1; if (k < .02) p.e = edges[(Math.random() * edges.length) | 0]; p.s.position.lerpVectors(p.e[0], p.e[1], k); }); const peak = Math.sin(t * .8) > .3; relays.forEach((l, i) => l.material.color.set(peak && i > 0 ? 0xff9f43 : 0x4ade80)); };
   S.start(); return S;
 }
 function cores(canvas) {
-  const S = stage(canvas, { pos: [0, 8, 12], look: [0, -.3, 0] });
+  const S = stage(canvas, { pos: [-.6, 7, 10], look: [-.6, -.3, 0] });
   const tasks = [3.2, 2.8, 2.4, 1.2, 1.1, 1, .9, .8, .7, .6, .5, .5], fin = [-3, -3, -3, -3], blocks = [];
-  const big = S.acc(std()), small = S.ink(std({ transparent: true, opacity: .5 }));
+  for (let l = 0; l < 4; l++) { const z = (l - 1.5) * 1.1, lane = new THREE.Mesh(new THREE.PlaneGeometry(5.4, .9).rotateX(-Math.PI / 2), S.ink(glow({ opacity: .05 }))); lane.position.set(-.3, 0, z); S.pivot.add(lane); S.pivot.add(at(label(`core ${l + 1}`, { scale: .6 }), -3.7, .2, z)); }
+  const big = S.acc(std()), small = S.ink(std({ transparent: true, opacity: .55 }));
   tasks.forEach((len, k) => { const l = fin.indexOf(Math.min(...fin)), m = new THREE.Mesh(new THREE.BoxGeometry(len - .08, .4, .8), len > 2 ? big : small); blocks.push({ m, to: new THREE.Vector3(fin[l] + len / 2, .2, (l - 1.5) * 1.1), d: k * .2 }); fin[l] += len; S.pivot.add(m); });
+  const mk = Math.max(...fin); S.pivot.add(line([new THREE.Vector3(mk, 0, -2.4), new THREE.Vector3(mk, 0, 2.4)], S.acc(new THREE.LineBasicMaterial())));
+  S.pivot.add(at(label('finish line', { sub: 'longest tasks first (LPT)', scale: .8 }), mk + .4, 1.2, -2.6));
+  S.pivot.add(at(label('ML predicts runtime', { scale: .8 }), -2, 2.6, -1));
   S.tick = t => { const c = t % 7; blocks.forEach(b => { const k = Math.min(1, Math.max(0, (c - b.d) / .7)), e = 1 - (1 - k) ** 3; b.m.position.set(-7 + (b.to.x + 7) * e, b.to.y + Math.sin(e * Math.PI) * .8, b.to.z); b.m.visible = c < 6.5; }); };
   S.start(); return S;
 }
 function rack(canvas) {
-  const S = stage(canvas, { pos: [5, 4, 9], look: [0, 1.6, 0] });
-  const frame = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(6, 3.6, 2)), S.ink(new THREE.LineBasicMaterial({ transparent: true, opacity: .5 }))); frame.position.y = 1.8; S.pivot.add(frame);
-  const plants = [], leaf = S.acc(std());
-  for (let c = 0; c < 2; c++) { const ch = new THREE.Mesh(new THREE.BoxGeometry(5.4, .12, .3), S.ink(std({ transparent: true, opacity: .6 }))); ch.position.set(0, 1.8, c ? .45 : -.45); S.pivot.add(ch); for (let k = 0; k < 10; k++) { const p = new THREE.Mesh(new THREE.SphereGeometry(.16, 12, 10), leaf); p.position.set(-2.4 + k * .53, 2, c ? .45 : -.45); S.pivot.add(p); plants.push(p); } }
-  S.tick = t => { const g = (t * .15) % 1; plants.forEach((p, i) => p.scale.setScalar(.4 + Math.min(1, g * 1.5 + (i % 4) * .05))); };
+  const S = stage(canvas, { pos: [5.5, 4.5, 10], look: [0, 1.8, 0] });
+  grid(S, 12, 12, 0, .08);
+  const frame = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(6, 4.2, 2)), S.ink(new THREE.LineBasicMaterial({ transparent: true, opacity: .55 }))); frame.position.y = 2.1; S.pivot.add(frame);
+  for (const y of [1.2, 2.4, 3.6]) { const s = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(6, .02, 2)), S.ink(new THREE.LineBasicMaterial({ transparent: true, opacity: .25 }))); s.position.y = y; S.pivot.add(s); }
+  const plants = [], leaf = new THREE.MeshStandardMaterial({ color: 0x4ade80, roughness: .7 });
+  for (let c = 0; c < 2; c++) { const ch = new THREE.Mesh(new THREE.BoxGeometry(5.4, .12, .3), std({ color: 0xe5e7eb })); ch.position.set(0, 2.4, c ? .45 : -.45); S.pivot.add(ch); for (let k = 0; k < 10; k++) { const p = new THREE.Mesh(new THREE.IcosahedronGeometry(.17, 0), leaf); p.position.set(-2.4 + k * .53, 2.6, c ? .45 : -.45); S.pivot.add(p); plants.push(p); } }
+  const lamp = new THREE.Mesh(new THREE.BoxGeometry(5.4, .06, 1.2), new THREE.MeshBasicMaterial({ color: 0xc084fc })); lamp.position.y = 3.5; S.pivot.add(lamp);
+  const lightCone = new THREE.Mesh(new THREE.BoxGeometry(5.4, .9, 1.2), new THREE.MeshBasicMaterial({ color: 0xc084fc, transparent: true, opacity: .08, depthWrite: false })); lightCone.position.y = 3; S.pivot.add(lightCone);
+  const tank = new THREE.Mesh(new THREE.CylinderGeometry(.5, .5, .9, 24), new THREE.MeshStandardMaterial({ color: 0x60a5fa, transparent: true, opacity: .6 })); tank.position.set(-2.2, .45, 0); S.pivot.add(tank);
+  const drops = Array.from({ length: 24 }, (_, i) => { const d = new THREE.Mesh(new THREE.SphereGeometry(.03, 6, 6), new THREE.MeshBasicMaterial({ color: 0x60a5fa })); S.pivot.add(d); return { d, o: i / 24, z: i % 2 ? .45 : -.45 }; });
+  S.pivot.add(at(label('NFT cassettes', { sub: 'tier 3 · bay A1 · 32 plants' }), 0, 4.6, 1));
+  S.pivot.add(at(label('Grow light', { color: '#c084fc', scale: .7 }), 2, 4.1, 1));
+  S.pivot.add(at(label('Nutrient tank', { color: '#60a5fa', scale: .7 }), -2.2, 1.4, 1));
+  S.tick = t => { const g = (t * .12) % 1; plants.forEach((p, i) => p.scale.setScalar(.4 + Math.min(1, g * 1.5 + (i % 4) * .05))); drops.forEach(o => { const k = (t * .3 + o.o) % 1; o.d.position.set(-2.7 + k * 5.4, 2.5, o.z); }); };
   S.start(); return S;
 }
 function db(canvas) {
-  const S = stage(canvas, { pos: [0, 2.5, 12], look: [0, 1.5, 0] });
-  const off = S.ink(std({ transparent: true, opacity: .6 })), on = S.acc(std()), em = S.ink(new THREE.LineBasicMaterial({ transparent: true, opacity: .3 }));
-  const pos = [[0, 4], [-2.5, 2], [2.5, 2], [-3.75, 0], [-1.25, 0], [1.25, 0], [3.75, 0]], par = [-1, 0, 0, 1, 1, 2, 2], path = [0, 2, 5];
-  const ms = pos.map(([x, y], i) => { const m = new THREE.Mesh(new THREE.BoxGeometry(1.6, .4, .5), off); m.position.set(x, y, 0); S.pivot.add(m); if (par[i] >= 0) S.pivot.add(line([new THREE.Vector3(pos[par[i]][0], pos[par[i]][1] - .2, 0), new THREE.Vector3(x, y + .2, 0)], em)); return m; });
-  S.tick = t => { const s = Math.floor(t * 1.2) % 5; ms.forEach((m, i) => m.material = path.indexOf(i) > -1 && path.indexOf(i) <= s ? on : off); };
+  const S = stage(canvas, { pos: [0, 2.5, 14.5], look: [0, 1.4, 0] });
+  const off = S.ink(std({ transparent: true, opacity: .55 })), on = S.acc(std()), em = S.ink(new THREE.LineBasicMaterial({ transparent: true, opacity: .3 }));
+  const pos = [[0, 4], [-2.5, 2], [2.5, 2], [-3.75, 0], [-1.25, 0], [1.25, 0], [3.75, 0]], par = [-1, 0, 0, 1, 1, 2, 2], path = [0, 2, 5], keys = ['50', '20', '75', '10·15', '30·40', '60·65', '80·90'];
+  const ms = pos.map(([x, y], i) => { const m = new THREE.Mesh(new THREE.BoxGeometry(1.6, .45, .5), off); m.position.set(x, y, 0); S.pivot.add(m); S.pivot.add(at(label(keys[i], { scale: .55 }), x, y + .55, .3)); if (par[i] >= 0) S.pivot.add(line([new THREE.Vector3(pos[par[i]][0], pos[par[i]][1] - .22, 0), new THREE.Vector3(x, y + .22, 0)], em)); return m; });
+  const rows = Array.from({ length: 14 }, (_, i) => { const r = new THREE.Mesh(new THREE.BoxGeometry(.42, .28, .3), off); r.position.set(-4.2 + i * .65, -1.6, 0); S.pivot.add(r); return r; });
+  S.pivot.add(at(label('B-tree index', { sub: 'find key 65' }), -2.6, 5.2));
+  S.pivot.add(at(label('table rows', { scale: .65 }), -3.4, -2.3));
+  S.pivot.add(at(label('300 s → 0.3 s', { color: '#4ade80', scale: .85 }), 2.6, 5.2));
+  S.tick = t => { const s = Math.floor(t * 1.2) % 5; ms.forEach((m, i) => m.material = path.indexOf(i) > -1 && path.indexOf(i) <= s ? on : off); rows.forEach((r, i) => r.material = s >= 3 && i === 10 ? on : off); };
   S.start(); return S;
 }
 function tree(canvas) {
-  const S = stage(canvas, { pos: [0, 2, 15], look: [0, 1, 0] });
-  const nm = S.ink(std({ transparent: true, opacity: .7 })), lm = S.acc(std()), em = S.ink(new THREE.LineBasicMaterial({ transparent: true, opacity: .3 }));
+  const S = stage(canvas, { pos: [0, 2, 19], look: [0, .8, 0] });
+  const nm = S.ink(std({ transparent: true, opacity: .7 })), em = S.ink(new THREE.LineBasicMaterial({ transparent: true, opacity: .3 }));
+  const yes = new THREE.MeshStandardMaterial({ color: 0x4ade80 }), no = new THREE.MeshStandardMaterial({ color: 0xff5f5f });
+  const qs = [['Sex?', 'Pclass?', 'Age?'], ['Title?', 'Fare?', 'Family?'], ['Pclass?', 'Sex?', 'Age?']];
   const leaves = [];
-  [-4, 0, 4].forEach(ox => { const build = (x, y, d, w) => { const leaf = d === 2, m = new THREE.Mesh(leaf ? new THREE.SphereGeometry(.22, 16, 12) : new THREE.BoxGeometry(.45, .45, .45), leaf ? lm : nm); m.position.set(ox + x, y, 0); S.pivot.add(m); if (leaf) { leaves.push(m); return; } for (const s of [-1, 1]) { S.pivot.add(line([new THREE.Vector3(ox + x, y, 0), new THREE.Vector3(ox + x + s * w, y - 1.5, 0)], em)); build(x + s * w, y - 1.5, d + 1, w / 2); } }; build(0, 3, 0, 1.2); });
-  S.tick = t => leaves.forEach((l, k) => l.scale.setScalar(1 + .35 * Math.max(0, Math.sin(t * 2 - k * .6))));
+  [-4.2, 0, 4.2].forEach((ox, ti) => { let qi = 0; const build = (x, y, d, w) => { const leaf = d === 2, idx = leaves.length; const m = new THREE.Mesh(leaf ? new THREE.SphereGeometry(.22, 16, 12) : new THREE.BoxGeometry(.45, .45, .45), leaf ? (((ti + idx) % 3) ? yes : no) : nm); m.position.set(ox + x, y, 0); S.pivot.add(m); if (leaf) { leaves.push(m); return; } if (d === 0 || qi < 3) S.pivot.add(at(label(qs[ti][Math.min(qi++, 2)], { scale: .5 }), ox + x, y + .55, .3)); for (const s of [-1, 1]) { S.pivot.add(line([new THREE.Vector3(ox + x, y, 0), new THREE.Vector3(ox + x + s * w, y - 1.5, 0)], em)); build(x + s * w, y - 1.5, d + 1, w / 2); } }; build(0, 3, 0, 1.2); S.pivot.add(at(label(`Tree ${ti + 1}`, { scale: .6 }), ox, 4.3)); });
+  const vote = new THREE.Mesh(new THREE.TorusGeometry(.5, .06, 8, 50), S.acc(std())); vote.position.set(0, -1.6, 0); S.pivot.add(vote);
+  S.pivot.add(at(label('Majority vote', { sub: 'survived · 83.2% accuracy' }), 0, -2.6));
+  S.tick = t => { leaves.forEach((l, k) => l.scale.setScalar(1 + .3 * Math.max(0, Math.sin(t * 2 - k * .6)))); vote.rotation.set(t, t * .6, 0); };
   S.start(); return S;
 }
 function graph(canvas) {
-  const S = stage(canvas, { pos: [0, 1.5, 15] });
-  const pts = [[-5, 0, 0], [-1.7, 1, 0], [1.7, -1, 0], [5, 0, 0]].map(p => new THREE.Vector3(...p));
-  pts.forEach((p, i) => { const m = new THREE.Mesh(new THREE.SphereGeometry(i % 3 ? .55 : .75, 24, 16), i % 3 ? S.acc(std()) : S.ink(std({ transparent: true, opacity: .8 }))); m.position.copy(p); S.pivot.add(m); });
+  const S = stage(canvas, { pos: [0, 2, 18.5] });
+  const pts = [[-5.2, 0, 0], [-1.8, 1.1, 0], [1.8, -1.1, 0], [5.2, 0, 0]].map(p => new THREE.Vector3(...p));
+  const cols = [0xf5f5f5, 0x22d3ee, 0xa78bfa, 0xfacc15], names = [['You', '“Raining in Hyderabad?”'], ['Chat client', 'finds the city'], ['MCP server', 'get_weather tool'], ['OpenWeather', 'live data']];
+  pts.forEach((p, i) => { const m = new THREE.Mesh(i === 2 ? new THREE.OctahedronGeometry(.7) : i === 3 ? new THREE.SphereGeometry(.7, 24, 16) : new THREE.BoxGeometry(.9, .9, .9), new THREE.MeshStandardMaterial({ color: cols[i], roughness: .4 })); m.position.copy(p); S.pivot.add(m); S.pivot.add(at(label(names[i][0], { color: '#' + cols[i].toString(16).padStart(6, '0'), sub: names[i][1], scale: .75 }), p.x, p.y + (i % 2 ? 1.4 : -1.4))); });
   const curve = new THREE.CatmullRomCurve3(pts); S.pivot.add(line(curve.getPoints(100), S.ink(new THREE.LineBasicMaterial({ transparent: true, opacity: .3 }))));
-  const pk = Array.from({ length: 3 }, () => { const m = new THREE.Mesh(new THREE.SphereGeometry(.1, 10, 10), S.acc(glow())); S.pivot.add(m); return m; });
-  S.tick = t => pk.forEach((m, i) => { let k = (t * .2 + i / 3) % 2; k = k > 1 ? 2 - k : k; m.position.copy(curve.getPointAt(k)); });
+  const pk = Array.from({ length: 4 }, () => { const m = new THREE.Mesh(new THREE.SphereGeometry(.1, 10, 10), S.acc(glow())); S.pivot.add(m); return m; });
+  S.pivot.add(at(label('“Clear sky, 30°C”', { color: '#4ade80', scale: .7 }), -3.2, -2.6));
+  S.tick = t => pk.forEach((m, i) => { let k = (t * .2 + i / 4) % 2; k = k > 1 ? 2 - k : k; m.position.copy(curve.getPointAt(k)); });
   S.start(); return S;
 }
 
