@@ -409,14 +409,11 @@ export const leadership = [
 export const clubs = ['IEEE Student Branch', 'CSE Club', 'Data Science Club', 'Badminton Club', 'BITS Innovation Cell'];
 
 export const letters = [
-  { from: 'Yatish Kumar Sahoo', role: 'Embedded Firmware Engineer', org: 'Surveycopter Pvt Ltd (affiliate of Marut Drones)', date: '31 July 2026', file: 'letters/Surveycopter_Marut_LOR.pdf', thumb: 'img/photos/lor_thumb.webp',
-    context: 'My supervisor during my summer 2026 engineering internship, where I moved from the drone production line to the firmware team.',
-    quotes: [
-      'His contributions included terrain-following optimization, radar response optimization, millimeter-wave radar integration, and the development of a hill-climbing assistance system for agricultural drones.',
-      'He consistently demonstrated strong analytical thinking and an ability to understand complex engineering systems quickly.',
-      'I am confident that Adarsh has the technical foundation and work ethic to excel in software engineering, embedded systems, robotics, and autonomous systems.' ],
+  { from: 'Yatish Kumar Sahoo', role: 'Embedded Firmware Engineer', org: 'Surveycopter (Marut Drones)', date: 'July 2026',
+    context: 'My supervisor during my summer 2026 engineering internship.',
+    quotes: ['I am confident that Adarsh has the technical foundation and work ethic to excel in software engineering, embedded systems, robotics, and autonomous systems.'],
     related: [['Asymmetric Delay Filter', '#/projects/asymmetric-delay-filter'], ['Radar Latency Fix', '#/projects/radar-latency'], ['Hill-Climb Assist', '#/projects/hill-climb-assist']] },
-];
+]
 
 export const certs = [
   { logo: 'dlai', title: 'Deep Learning Specialization', by: 'DeepLearning.AI', time: 'May 2026' },

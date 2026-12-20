@@ -1,7 +1,7 @@
-import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797786340';
-import { mountScene, mountHero } from './scenes.js?v=1797786340';
-import { mountDemo } from './demos.js?v=1797786340';
-import { createStars } from './stars.js?v=1797786340';
+import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797786440';
+import { mountScene, mountHero } from './scenes.js?v=1797786440';
+import { mountDemo } from './demos.js?v=1797786440';
+import { createStars } from './stars.js?v=1797786440';
 const RESUME = 'Adarsh_Balaji_Resume.pdf';
 const DEFAULT_ACC = '#22d3ee';
 const CAT_ACC = { hw: '#ff9f43', sw: '#22d3ee' };
@@ -38,7 +38,7 @@ const SECTIONS = [
   { id: 'projects', n: 'Projects', icon: 'grid', title: 'Things I’ve built.', lede: 'Drone firmware, FPGA neural networks, robots and AI systems. Each one opens into a full walkthrough: the problem, the engineering and the results.' },
   { id: 'work', n: 'Work', icon: 'brief', title: 'Where I’ve worked.', lede: 'Industry, research and the field: AI for a farmer-owned cooperative, sensing and control for a hydroponics testbed, and firmware on real spray drones.' },
   { id: 'education', n: 'Education', icon: 'cap', title: 'Where I study.', lede: 'Computer Engineering at Iowa State, by way of BITS Pilani through the 2+2 program.' },
-  { id: 'leadership', n: 'Leadership & activities', icon: 'flag', title: 'Beyond the lab.', lede: 'Leading teams, representing my cohort and competing on the badminton court.' },
+  { id: 'leadership', n: 'Leadership & activities', icon: 'flag', title: 'Beyond engineering.', lede: 'Leading teams, representing my cohort and competing on the badminton court.' },
   { id: 'letters', n: 'Letters', icon: 'quote', title: 'In their words.', lede: 'What the people I’ve worked for say about my work.' },
   { id: 'certifications', n: 'Certifications', icon: 'badge', title: 'Certifications.', lede: 'Coursework I’ve taken on beyond the degree.' },
   { id: 'contact', n: 'Contact', icon: 'mail', title: 'Let’s build something real.', lede: 'Open to Summer 2027 internships and new opportunities. Write to me right here and it lands in my inbox.' },
@@ -77,7 +77,7 @@ function home() {
   </section>
   <section class="hubsec"><div class="wrap">
     <div class="hubhead"><h2>Explore</h2><p class="hint" aria-hidden="true">Press <kbd>1</kbd>–<kbd>${SECTIONS.length}</kbd> or use the arrow keys</p></div>
-    <nav class="hub" aria-label="Sections">${SECTIONS.map((x, i) => `<a class="tile reveal" href="#/${x.id}" data-k="${i + 1}"><span class="tn">${String(i + 1).padStart(2, '0')}</span><span class="ti">${icon(x.icon, 26)}</span><b>${x.n}</b><small>${preview[x.id]()}</small><span class="go" aria-hidden="true">→</span></a>`).join('')}</nav>
+    <nav class="hub" aria-label="Sections">${SECTIONS.map((x, i) => `<a class="tile reveal" href="#/${x.id}" data-k="${i + 1}"><span class="tn">${String(i + 1).padStart(2, '0')}</span><span class="ti">${icon(x.icon, 26)}</span><b>${x.n}</b><span class="go" aria-hidden="true">→</span></a>`).join('')}</nav>
   </div></section>`;
 }
 
@@ -178,14 +178,10 @@ function leadershipPage() {
 function lettersPage() {
   return frame('letters', `<section class="sec tight" style="padding-top:10px"><div class="wrap">
     ${letters.map(L => `<article class="letter reveal">
-      <a class="lthumb" href="${L.file}" target="_blank" rel="noopener" aria-label="Open the full letter (PDF)"><img src="${L.thumb}" alt="First page of the letter of recommendation" loading="lazy" decoding="async"><span>Read the full letter ${ico.ext}</span></a>
-      <div>
-        <p class="kicker" style="margin:0">Letter of recommendation · ${L.date}</p>
-        <h3>${L.from}</h3><p class="org">${L.role}, ${L.org}</p>
-        <p class="ctx">${L.context}</p>
-        ${L.quotes.map(q => `<blockquote>“${q}”</blockquote>`).join('')}
-        <p class="sk">Related work</p><div class="row" style="gap:8px">${L.related.map(([t, h]) => `<a class="pill" href="${h}">${t} ${arrow}</a>`).join('')}</div>
-      </div></article>`).join('')}
+      <blockquote>“${L.quotes[0]}”</blockquote>
+      <div class="lfoot"><div><b>${L.from}</b><span>${L.role}, ${L.org} · ${L.date}</span><span class="ctx">${L.context}</span></div>
+      <div class="row" style="gap:8px">${L.related.map(([t, h]) => `<a class="pill" href="${h}">${t} ${arrow}</a>`).join('')}</div></div>
+    </article>`).join('')}
   </div></section>`);
 }
 

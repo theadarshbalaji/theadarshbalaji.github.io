@@ -629,3 +629,11 @@ kbd{font:600 12px Inter,system-ui,sans-serif;padding:2px 7px;border-radius:6px;b
 .letter blockquote{border-image:linear-gradient(#ff5f5f,#facc15,#4ade80,#22d3ee,#a78bfa) 1}
 .edu2 .sk,.lead .sk,.letter .sk{font-size:12px}
 @media(max-width:900px){.hero .me{height:52vh}}
+/* letters, compact */
+.letter{display:block;padding:40px}
+.letter blockquote{font-size:clamp(22px,2.4vw,32px);line-height:1.4;margin:0 0 28px;padding-left:26px}
+.lfoot{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.lfoot b{display:block;font:700 20px "Space Grotesk",Inter,system-ui,sans-serif}
+.lfoot span{display:block;color:var(--soft);font-size:15px;margin-top:4px}
+.lfoot .ctx{color:var(--mute);font-size:14px}
+.tile{min-height:150px}
