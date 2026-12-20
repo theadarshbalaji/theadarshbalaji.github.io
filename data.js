@@ -3,6 +3,32 @@ export const GH = 'https://github.com/theadarshbalaji';
 
 export const projects = [
   {
+    slug: 'cy4cea-build',
+    hue: '#34d399',
+    date: 'Dec 2026',
+    title: 'Cy4CEA Build Simulator',
+    short: 'An interactive 3D, 21-step plan for building Iowa State’s first hydroponic prototype.',
+    tag: 'sw', tagLabel: 'Software & AI', scene: 'rack',
+    metric: '21', metricLabel: 'build steps, site survey to first crop',
+    facts: [['Role', 'Research assistant'], ['When', 'Dec 2026'], ['Where', 'TrAC · Iowa State'], ['Stack', 'three.js']],
+    tldr: 'Cy4CEA is Iowa State’s indoor hydroponics testbed. Before building the first prototype, I turned the assembly guide, build spec and lab workplan into a web page where you step through the build in 3D and see exactly what gets added, and what has to pass, at each step.',
+    live: 'https://theadarshbalaji.github.io/cy4cea-prototype-build/',
+    sections: [
+      { h: 'Why build it', p: [
+        'The first prototype is two NFT (nutrient film technique) cassettes on tier 3 of bay A1, holding 32 plants. The plan for it was spread across several documents: an assembly guide, a build spec, a lab workplan and an order list.',
+        'A team building it needs one place that says what to do next, with what parts, and how to know it worked.' ] },
+      { h: 'What it does', steps: [
+        ['21 steps', 'From step 0 (measure the site) to step 20 (first crop), about 7 weeks.'],
+        ['3D model that grows', 'Each step adds its parts to a model of the rack. Colours show what was just added, built earlier, or comes later.'],
+        ['Checks before moving on', 'Every step lists its tasks, an acceptance test, the components and specs, and the workplan section and target week.'],
+        ['Easy to use', 'Arrow keys or buttons to step, drag to rotate, switch between “this step” and “whole bay”.'] ] },
+      { h: 'Bigger picture', p: [
+        'My wider role at TrAC is the sensing and control system for Cy4CEA: connecting crop cameras, Modbus sensor networks and PLC safety interlocks to a central computer, and building nutrient-dosing and lighting controllers ready for model predictive control.' ] },
+    ],
+    stack: ['three.js', 'JavaScript', 'GitHub Pages', 'Hydroponics (NFT)'],
+    repo: 'cy4cea-prototype-build',
+  },
+  {
     slug: 'cyclops',
     date: 'Fall 2026',
     title: 'Cyclops',
@@ -29,6 +55,84 @@ export const projects = [
     ],
     stack: ['C (bare metal)', 'TM4C123', 'iRobot Open Interface', 'BNO055 IMU', 'ESP32', 'Arduino', 'Python · pygame'],
     repoUrl: 'https://github.com/ambvish/Cyclops',
+  },
+  {
+    slug: 'hill-climb-assist',
+    hue: '#a3e635',
+    date: 'Jun – Jul 2026',
+    title: 'Hill-Climb Assist',
+    short: 'Turns a forward stick push into a smooth climb up terraced hills.',
+    tag: 'hw', tagLabel: 'Hardware & robotics', scene: 'drone-terrace',
+    metric: '400 Hz', metricLabel: 'runs every control-loop cycle',
+    facts: [['Role', 'Designer + firmware'], ['When', 'Jun – Jul 2026'], ['Where', 'Marut Drones'], ['Sensor', 'MR72, front-mounted']],
+    tldr: 'On step-farmed hillsides the pilot has to juggle forward speed and climb at once, and one mistake means flying into a dirt wall. I designed an assist that watches ahead with the radar and, when a terrace wall gets close, automatically trades forward speed for climb, then flies on once the step is cleared.',
+    sections: [
+      { h: 'The problem', p: [
+        'Terrace farms climb a hillside in steps. Flying a heavy spray drone up one by hand means constantly timing <strong>pitch</strong> (forward speed) and <strong>throttle</strong> (climb) together, which is tiring and risky.',
+        'Standard height sensors look straight down, so the drone is blind to a rising wall directly ahead until it’s too late. The goal: the pilot just holds the stick forward, and the drone climbs each step by itself.' ] },
+      { h: 'Two approaches', steps: [
+        ['Method A: parameters only', 'Reconfigure ArduPilot’s built-in object avoidance with the BendyRuler path planner and vertical avoidance on (OA_TYPE=1, OA_OPTIONS=1, 5 m look-ahead, 3 m margin). No code, but the flight is a rigid stop-climb-go staircase.'],
+        ['Method B: custom Loiter logic', 'Intercept the pilot’s stick inside ModeLoiter::run(), which executes 400 times a second, and blend forward speed into climb rate based on how close the wall is. This gives a smooth slanted path.'] ] },
+      { h: 'How Method B works', steps: [
+        ['Armed by a switch', 'Only active when the pilot flips RC aux channel 7 high, so normal Loiter is untouched.'],
+        ['Watch the front sector', 'Reads the nearest distance in the radar’s forward 30° sector. Closer than 4 m counts as a wall.'],
+        ['Trade speed for climb', 'Forward speed is scaled down in proportion to distance (never below 20%), and the freed-up intent becomes a climb of up to 2 m/s.'],
+        ['Smooth it', 'A low-pass filter (α = 0.05) ramps the climb rate so there are no jerks.'],
+        ['Survive dropouts', 'As the nose pitches up the radar can lose the wall briefly. A 400-frame (1 s) hold keeps climbing through the gap.'] ],
+        code: `<span class="k">if</span> (hill_detected) climb_hold_frames = 400;          <span class="c">// 1 s at 400 Hz</span>
+<span class="k">else if</span> (climb_hold_frames > 0) climb_hold_frames--;
+<span class="k">if</span> (climb_hold_frames > 0 &amp;&amp; target_vel_fwd > 0.1f) {
+    <span class="k">float</span> s = max(distance_m / 4.0f, 0.2f);          <span class="c">// closer = smaller</span>
+    target_vel_fwd *= s;                                <span class="c">// slow down</span>
+    <span class="k">float</span> climb = 2.0f * (1.0f - s) * 100.0f;          <span class="c">// cm/s</span>
+    smooth_climb += 0.05f * (climb - smooth_climb);     <span class="c">// low-pass</span>
+}` },
+      { h: 'Results', results: [['4 m', 'wall-detection distance'], ['2 m/s', 'maximum assisted climb'], ['1 s', 'radar-dropout failsafe'], ['0', 'throttle input needed']],
+        p: ['Validated in live field testing with post-flight log analysis. This work is internal to Marut, so the code isn’t public.'] },
+    ],
+    stack: ['C++', 'ArduCopter Loiter mode', 'AP_Proximity', 'BendyRuler', 'MR72', 'RC aux switches'],
+    repo: null,
+  },
+  {
+    slug: 'radar-latency',
+    hue: '#22d3ee',
+    date: 'Jun – Jul 2026',
+    title: 'Radar Latency Fix',
+    short: 'Made two drone radars see the present, not 100 ms ago.',
+    tag: 'hw', tagLabel: 'Hardware & robotics', scene: 'drone-radar',
+    metric: '15°', metricLabel: 'pitch compensation + newest-packet drivers',
+    facts: [['Role', 'Firmware + integration'], ['When', 'Jun – Jul 2026'], ['Where', 'Marut Drones'], ['Sensors', 'NRA24 · MR72 (77 GHz)']],
+    tldr: 'Both radars on Marut’s spray drones reacted late: the terrain radar adjusted height late and the obstacle radar saw trees late. I found two separate causes, the angle the radars were mounted at and the way ArduPilot’s drivers read old data from the serial buffer, and fixed both.',
+    sections: [
+      { h: 'The problem', p: [
+        'Each drone carries two radars. The <strong>NRA24</strong> points down to hold a fixed height above the crop. The <strong>MR72</strong>, a 77 GHz radar, points forward to stop the drone before trees, poles and wires. Flying at 4–8 m/s, both reacted noticeably late.',
+        'I traced the full signal path, from radar chirp → UART packet → flight-controller driver → EKF → controller → motors, and found the delay came from two places: <strong>geometry</strong> and <strong>software</strong>.' ] },
+      { h: 'Fix 1: mounting geometry', p: [
+        'In forward flight the airframe tilts about <strong>15° nose-down</strong>. With the radars mounted square to the frame, the downward radar ends up looking <em>behind</em> the drone at ground it has already passed, and the forward radar tips toward the ground.',
+        'Pre-tilting each radar by the same 15° makes both beams point where they should at cruise speed: the NRA24 is vertical, and the MR72 is level and stays off the ground.' ] },
+      { h: 'Fix 2: newest packet wins', p: [
+        'Both radars stream packets faster than the flight controller reads them, so several wait in the serial buffer between reads. The stock NRA24 driver <strong>averaged</strong> every buffered packet, so each reading was partly old. The MR72 path pushed <strong>every</strong> buffered packet into the obstacle database, so avoidance worked through a backlog.',
+        'I changed both drivers to still drain the buffer and still check every checksum, but keep only the newest valid packet.' ],
+        code: `<span class="c">// NRA24: AP_RangeFinder_USD1_Serial.cpp</span>
+-    sum += _linebuf[3]*256 + _linebuf[2];  count++;
++    latest_reading = _linebuf[3]*256 + _linebuf[2];   <span class="c">// overwrite, don't average</span>
+-    reading_m = (sum * 0.01) / count;
++    reading_m = latest_reading * 0.01;                 <span class="c">// newest packet only</span>
+
+<span class="c">// MR72: cache 8 sector distances while draining, publish once</span>
+<span class="k">if</span> (packet_is_valid) update_sector_data(0, latest_distances[0]);  <span class="c">// ... 45°, 90° … 315°</span>` },
+      { h: 'Fix 3: parameters', table: [['Parameter', 'Value · why'],
+        ['RNGFND1_MAX_RATE', '50 · use the radar’s full update rate'],
+        ['RNGFND1_DELAY_MS', '0 · remove an intentional software delay'],
+        ['EK3_RNG_USE_SPD', '8 · keep trusting the terrain radar up to 8 m/s'],
+        ['PRX1_MIN / PRX1_MAX', '0.2 / 40 m · ignore near-field junk, use full range'],
+        ['SERIALx_BAUD', '115 · 115200 baud for both radars'] ] },
+      { h: 'MR72 bring-up', p: [
+        'Before any of this, the MR72 had to talk to the Cube Orange+ reliably. I wired it over UART, configured the proximity framework in Mission Planner, and validated detection range, orientation and driver behaviour through bench tests and flight-log analysis until obstacle detection was stable in flight.',
+        'Along the way I wrote up how the radar works: it sweeps 76–77 GHz (FMCW), measures range from the beat frequency between sent and returned chirps, and updates about every 30 ms with roughly ±0.1 m accuracy.' ] },
+    ],
+    stack: ['C++', 'ArduPilot drivers', 'UART', 'Cube Orange+', 'NRA24', 'MR72', 'Mission Planner log analysis'],
+    repo: 'DelayOptimization',
   },
   {
     slug: 'asymmetric-delay-filter',
@@ -76,82 +180,31 @@ export const projects = [
     repo: 'Asymmetric_Delay_Filter',
   },
   {
-    slug: 'radar-latency',
-    hue: '#22d3ee',
-    date: 'Jun – Jul 2026',
-    title: 'Radar Latency Fix',
-    short: 'Made two drone radars see the present, not 100 ms ago.',
-    tag: 'hw', tagLabel: 'Hardware & robotics', scene: 'drone-radar',
-    metric: '15°', metricLabel: 'pitch compensation + newest-packet drivers',
-    facts: [['Role', 'Firmware + integration'], ['When', 'Jun – Jul 2026'], ['Where', 'Marut Drones'], ['Sensors', 'NRA24 · MR72 (77 GHz)']],
-    tldr: 'Both radars on Marut’s spray drones reacted late: the terrain radar adjusted height late and the obstacle radar saw trees late. I found two separate causes, the angle the radars were mounted at and the way ArduPilot’s drivers read old data from the serial buffer, and fixed both.',
+    slug: 'pysimpledb',
+    hue: '#60a5fa',
+    date: 'Mar – Apr 2026',
+    title: 'pySimpleDB Optimizer',
+    short: 'Query planning and B-tree indexes that turned a 300 s query into 0.3 s.',
+    tag: 'sw', tagLabel: 'Software & AI', scene: 'db',
+    metric: '1000×', metricLabel: 'faster on the 4-table join',
+    facts: [['Role', 'Course project'], ['When', 'Mar – Apr 2026'], ['Course', 'BITS CS F212 (DBMS)'], ['Stack', 'Python']],
+    tldr: 'pySimpleDB is a small teaching database written in Python. Out of the box it joins tables by trying every combination and scans every row for every lookup. I added a smarter query planner and B-tree indexes, so a query that timed out after 300 seconds now runs in about a third of a second.',
     sections: [
       { h: 'The problem', p: [
-        'Each drone carries two radars. The <strong>NRA24</strong> points down to hold a fixed height above the crop. The <strong>MR72</strong>, a 77 GHz radar, points forward to stop the drone before trees, poles and wires. Flying at 4–8 m/s, both reacted noticeably late.',
-        'I traced the full signal path, from radar chirp → UART packet → flight-controller driver → EKF → controller → motors, and found the delay came from two places: <strong>geometry</strong> and <strong>software</strong>.' ] },
-      { h: 'Fix 1: mounting geometry', p: [
-        'In forward flight the airframe tilts about <strong>15° nose-down</strong>. With the radars mounted square to the frame, the downward radar ends up looking <em>behind</em> the drone at ground it has already passed, and the forward radar tips toward the ground.',
-        'Pre-tilting each radar by the same 15° makes both beams point where they should at cruise speed: the NRA24 is vertical, and the MR72 is level and stays off the ground.' ] },
-      { h: 'Fix 2: newest packet wins', p: [
-        'Both radars stream packets faster than the flight controller reads them, so several wait in the serial buffer between reads. The stock NRA24 driver <strong>averaged</strong> every buffered packet, so each reading was partly old. The MR72 path pushed <strong>every</strong> buffered packet into the obstacle database, so avoidance worked through a backlog.',
-        'I changed both drivers to still drain the buffer and still check every checksum, but keep only the newest valid packet.' ],
-        code: `<span class="c">// NRA24: AP_RangeFinder_USD1_Serial.cpp</span>
--    sum += _linebuf[3]*256 + _linebuf[2];  count++;
-+    latest_reading = _linebuf[3]*256 + _linebuf[2];   <span class="c">// overwrite, don't average</span>
--    reading_m = (sum * 0.01) / count;
-+    reading_m = latest_reading * 0.01;                 <span class="c">// newest packet only</span>
-
-<span class="c">// MR72: cache 8 sector distances while draining, publish once</span>
-<span class="k">if</span> (packet_is_valid) update_sector_data(0, latest_distances[0]);  <span class="c">// ... 45°, 90° … 315°</span>` },
-      { h: 'Fix 3: parameters', table: [['Parameter', 'Value · why'],
-        ['RNGFND1_MAX_RATE', '50 · use the radar’s full update rate'],
-        ['RNGFND1_DELAY_MS', '0 · remove an intentional software delay'],
-        ['EK3_RNG_USE_SPD', '8 · keep trusting the terrain radar up to 8 m/s'],
-        ['PRX1_MIN / PRX1_MAX', '0.2 / 40 m · ignore near-field junk, use full range'],
-        ['SERIALx_BAUD', '115 · 115200 baud for both radars'] ] },
-      { h: 'MR72 bring-up', p: [
-        'Before any of this, the MR72 had to talk to the Cube Orange+ reliably. I wired it over UART, configured the proximity framework in Mission Planner, and validated detection range, orientation and driver behaviour through bench tests and flight-log analysis until obstacle detection was stable in flight.',
-        'Along the way I wrote up how the radar works: it sweeps 76–77 GHz (FMCW), measures range from the beat frequency between sent and returned chirps, and updates about every 30 ms with roughly ±0.1 m accuracy.' ] },
+        'For a multi-table query, the stock planner builds the full <strong>Cartesian product</strong> first and filters afterwards. Four tables of 100, 500, 300 and 20 rows means <strong>300 million</strong> combinations before a single filter runs.',
+        'Every lookup is also a full table scan, so finding one department reads the whole table.' ] },
+      { h: 'What I built', steps: [
+        ['Selection pushdown', 'Filters that only touch one table are applied to that table first, so fewer rows ever reach a join.'],
+        ['Join reordering', 'A greedy planner joins tables that share a condition first, instead of following the order they were written in.'],
+        ['B-tree + composite indexes', 'Node-splitting B-trees that map a value straight to record IDs, plus multi-column indexes (e.g. semester and year).'],
+        ['Index-aware planning', 'When a query filters on an indexed column with a constant, the planner swaps the table scan for an index scan.'] ] },
+      { h: 'Results', table: [['Query', 'Baseline → optimized + indexed'],
+        ['Q1 · 4-table join', '> 300 s, 15M+ blocks → 0.31 s, 355 blocks'],
+        ['Q2', '0.31 s, 1,011 blocks → 0.07 s, 181 blocks'],
+        ['Q3', '0.10 s, 310 blocks → 0.03 s, 110 blocks'] ] },
     ],
-    stack: ['C++', 'ArduPilot drivers', 'UART', 'Cube Orange+', 'NRA24', 'MR72', 'Mission Planner log analysis'],
-    repo: 'DelayOptimization',
-  },
-  {
-    slug: 'hill-climb-assist',
-    hue: '#a3e635',
-    date: 'Jun – Jul 2026',
-    title: 'Hill-Climb Assist',
-    short: 'Turns a forward stick push into a smooth climb up terraced hills.',
-    tag: 'hw', tagLabel: 'Hardware & robotics', scene: 'drone-terrace',
-    metric: '400 Hz', metricLabel: 'runs every control-loop cycle',
-    facts: [['Role', 'Designer + firmware'], ['When', 'Jun – Jul 2026'], ['Where', 'Marut Drones'], ['Sensor', 'MR72, front-mounted']],
-    tldr: 'On step-farmed hillsides the pilot has to juggle forward speed and climb at once, and one mistake means flying into a dirt wall. I designed an assist that watches ahead with the radar and, when a terrace wall gets close, automatically trades forward speed for climb, then flies on once the step is cleared.',
-    sections: [
-      { h: 'The problem', p: [
-        'Terrace farms climb a hillside in steps. Flying a heavy spray drone up one by hand means constantly timing <strong>pitch</strong> (forward speed) and <strong>throttle</strong> (climb) together, which is tiring and risky.',
-        'Standard height sensors look straight down, so the drone is blind to a rising wall directly ahead until it’s too late. The goal: the pilot just holds the stick forward, and the drone climbs each step by itself.' ] },
-      { h: 'Two approaches', steps: [
-        ['Method A: parameters only', 'Reconfigure ArduPilot’s built-in object avoidance with the BendyRuler path planner and vertical avoidance on (OA_TYPE=1, OA_OPTIONS=1, 5 m look-ahead, 3 m margin). No code, but the flight is a rigid stop-climb-go staircase.'],
-        ['Method B: custom Loiter logic', 'Intercept the pilot’s stick inside ModeLoiter::run(), which executes 400 times a second, and blend forward speed into climb rate based on how close the wall is. This gives a smooth slanted path.'] ] },
-      { h: 'How Method B works', steps: [
-        ['Armed by a switch', 'Only active when the pilot flips RC aux channel 7 high, so normal Loiter is untouched.'],
-        ['Watch the front sector', 'Reads the nearest distance in the radar’s forward 30° sector. Closer than 4 m counts as a wall.'],
-        ['Trade speed for climb', 'Forward speed is scaled down in proportion to distance (never below 20%), and the freed-up intent becomes a climb of up to 2 m/s.'],
-        ['Smooth it', 'A low-pass filter (α = 0.05) ramps the climb rate so there are no jerks.'],
-        ['Survive dropouts', 'As the nose pitches up the radar can lose the wall briefly. A 400-frame (1 s) hold keeps climbing through the gap.'] ],
-        code: `<span class="k">if</span> (hill_detected) climb_hold_frames = 400;          <span class="c">// 1 s at 400 Hz</span>
-<span class="k">else if</span> (climb_hold_frames > 0) climb_hold_frames--;
-<span class="k">if</span> (climb_hold_frames > 0 &amp;&amp; target_vel_fwd > 0.1f) {
-    <span class="k">float</span> s = max(distance_m / 4.0f, 0.2f);          <span class="c">// closer = smaller</span>
-    target_vel_fwd *= s;                                <span class="c">// slow down</span>
-    <span class="k">float</span> climb = 2.0f * (1.0f - s) * 100.0f;          <span class="c">// cm/s</span>
-    smooth_climb += 0.05f * (climb - smooth_climb);     <span class="c">// low-pass</span>
-}` },
-      { h: 'Results', results: [['4 m', 'wall-detection distance'], ['2 m/s', 'maximum assisted climb'], ['1 s', 'radar-dropout failsafe'], ['0', 'throttle input needed']],
-        p: ['Validated in live field testing with post-flight log analysis. This work is internal to Marut, so the code isn’t public.'] },
-    ],
-    stack: ['C++', 'ArduCopter Loiter mode', 'AP_Proximity', 'BendyRuler', 'MR72', 'RC aux switches'],
-    repo: null,
+    stack: ['Python', 'Query optimization', 'B-trees', 'Relational algebra', 'Benchmarking'],
+    repo: 'DBMS_Project2',
   },
   {
     slug: 'loadsense',
@@ -214,57 +267,27 @@ export const projects = [
     repo: 'ml_parallel_scheduler',
   },
   {
-    slug: 'cy4cea-build',
-    hue: '#34d399',
-    date: 'Dec 2026',
-    title: 'Cy4CEA Build Simulator',
-    short: 'An interactive 3D, 21-step plan for building Iowa State’s first hydroponic prototype.',
-    tag: 'sw', tagLabel: 'Software & AI', scene: 'rack',
-    metric: '21', metricLabel: 'build steps, site survey to first crop',
-    facts: [['Role', 'Research assistant'], ['When', 'Dec 2026'], ['Where', 'TrAC · Iowa State'], ['Stack', 'three.js']],
-    tldr: 'Cy4CEA is Iowa State’s indoor hydroponics testbed. Before building the first prototype, I turned the assembly guide, build spec and lab workplan into a web page where you step through the build in 3D and see exactly what gets added, and what has to pass, at each step.',
-    live: 'https://theadarshbalaji.github.io/cy4cea-prototype-build/',
+    slug: 'weather-mcp',
+    hue: '#facc15',
+    date: 'Sep 2025',
+    title: 'Weather MCP Agent',
+    short: 'A Model Context Protocol server that lets a chat agent fetch live weather.',
+    tag: 'sw', tagLabel: 'Software & AI', scene: 'graph',
+    metric: 'MCP', metricLabel: 'tool server + chat client',
+    facts: [['Role', 'Solo'], ['Tools', '4 scripts'], ['For', 'Lynq round-2 task'], ['Stack', 'Python · MCP']],
+    tldr: 'A small agent setup: an MCP server exposes a get_weather tool backed by OpenWeather, and a chat client spots the city in your question, calls the tool and answers in plain language. Plus a PDF analyzer and a minimal LLM call.',
     sections: [
-      { h: 'Why build it', p: [
-        'The first prototype is two NFT (nutrient film technique) cassettes on tier 3 of bay A1, holding 32 plants. The plan for it was spread across several documents: an assembly guide, a build spec, a lab workplan and an order list.',
-        'A team building it needs one place that says what to do next, with what parts, and how to know it worked.' ] },
-      { h: 'What it does', steps: [
-        ['21 steps', 'From step 0 (measure the site) to step 20 (first crop), about 7 weeks.'],
-        ['3D model that grows', 'Each step adds its parts to a model of the rack. Colours show what was just added, built earlier, or comes later.'],
-        ['Checks before moving on', 'Every step lists its tasks, an acceptance test, the components and specs, and the workplan section and target week.'],
-        ['Easy to use', 'Arrow keys or buttons to step, drag to rotate, switch between “this step” and “whole bay”.'] ] },
-      { h: 'Bigger picture', p: [
-        'My wider role at TrAC is the sensing and control system for Cy4CEA: connecting crop cameras, Modbus sensor networks and PLC safety interlocks to a central computer, and building nutrient-dosing and lighting controllers ready for model predictive control.' ] },
+      { h: 'How it works', flow: ['You ask', 'Chat client', 'MCP server', 'OpenWeather', 'Answer'],
+        steps: [
+          ['Ask', '“Is it raining in Hyderabad today?”'],
+          ['Find the city', 'The client picks out the city and calls the get_weather tool over MCP.'],
+          ['Fetch', 'The server queries OpenWeather and returns a short summary.'],
+          ['Answer', '“According to the weather API, it’s clear sky, 30°C in Hyderabad.”'] ] },
+      { h: 'Also inside', p: [
+        'A PDF analyzer (page count, metadata, keyword search, text stats) and a minimal OpenAI chat call. When I cleaned up the repo I moved the API keys out of the code into environment variables.' ] },
     ],
-    stack: ['three.js', 'JavaScript', 'GitHub Pages', 'Hydroponics (NFT)'],
-    repo: 'cy4cea-prototype-build',
-  },
-  {
-    slug: 'pysimpledb',
-    hue: '#60a5fa',
-    date: 'Mar – Apr 2026',
-    title: 'pySimpleDB Optimizer',
-    short: 'Query planning and B-tree indexes that turned a 300 s query into 0.3 s.',
-    tag: 'sw', tagLabel: 'Software & AI', scene: 'db',
-    metric: '1000×', metricLabel: 'faster on the 4-table join',
-    facts: [['Role', 'Course project'], ['When', 'Mar – Apr 2026'], ['Course', 'BITS CS F212 (DBMS)'], ['Stack', 'Python']],
-    tldr: 'pySimpleDB is a small teaching database written in Python. Out of the box it joins tables by trying every combination and scans every row for every lookup. I added a smarter query planner and B-tree indexes, so a query that timed out after 300 seconds now runs in about a third of a second.',
-    sections: [
-      { h: 'The problem', p: [
-        'For a multi-table query, the stock planner builds the full <strong>Cartesian product</strong> first and filters afterwards. Four tables of 100, 500, 300 and 20 rows means <strong>300 million</strong> combinations before a single filter runs.',
-        'Every lookup is also a full table scan, so finding one department reads the whole table.' ] },
-      { h: 'What I built', steps: [
-        ['Selection pushdown', 'Filters that only touch one table are applied to that table first, so fewer rows ever reach a join.'],
-        ['Join reordering', 'A greedy planner joins tables that share a condition first, instead of following the order they were written in.'],
-        ['B-tree + composite indexes', 'Node-splitting B-trees that map a value straight to record IDs, plus multi-column indexes (e.g. semester and year).'],
-        ['Index-aware planning', 'When a query filters on an indexed column with a constant, the planner swaps the table scan for an index scan.'] ] },
-      { h: 'Results', table: [['Query', 'Baseline → optimized + indexed'],
-        ['Q1 · 4-table join', '> 300 s, 15M+ blocks → 0.31 s, 355 blocks'],
-        ['Q2', '0.31 s, 1,011 blocks → 0.07 s, 181 blocks'],
-        ['Q3', '0.10 s, 310 blocks → 0.03 s, 110 blocks'] ] },
-    ],
-    stack: ['Python', 'Query optimization', 'B-trees', 'Relational algebra', 'Benchmarking'],
-    repo: 'DBMS_Project2',
+    stack: ['Python', 'Model Context Protocol', 'OpenWeather API', 'OpenAI API', 'PyPDF'],
+    repo: 'Lynq_Round2Task',
   },
   {
     slug: 'titanic-forest',
@@ -288,29 +311,6 @@ export const projects = [
     ],
     stack: ['Python', 'NumPy', 'pandas', 'Jupyter'],
     repo: 'ACM__ML_Task',
-  },
-  {
-    slug: 'weather-mcp',
-    hue: '#facc15',
-    date: 'Sep 2025',
-    title: 'Weather MCP Agent',
-    short: 'A Model Context Protocol server that lets a chat agent fetch live weather.',
-    tag: 'sw', tagLabel: 'Software & AI', scene: 'graph',
-    metric: 'MCP', metricLabel: 'tool server + chat client',
-    facts: [['Role', 'Solo'], ['Tools', '4 scripts'], ['For', 'Lynq round-2 task'], ['Stack', 'Python · MCP']],
-    tldr: 'A small agent setup: an MCP server exposes a get_weather tool backed by OpenWeather, and a chat client spots the city in your question, calls the tool and answers in plain language. Plus a PDF analyzer and a minimal LLM call.',
-    sections: [
-      { h: 'How it works', flow: ['You ask', 'Chat client', 'MCP server', 'OpenWeather', 'Answer'],
-        steps: [
-          ['Ask', '“Is it raining in Hyderabad today?”'],
-          ['Find the city', 'The client picks out the city and calls the get_weather tool over MCP.'],
-          ['Fetch', 'The server queries OpenWeather and returns a short summary.'],
-          ['Answer', '“According to the weather API, it’s clear sky, 30°C in Hyderabad.”'] ] },
-      { h: 'Also inside', p: [
-        'A PDF analyzer (page count, metadata, keyword search, text stats) and a minimal OpenAI chat call. When I cleaned up the repo I moved the API keys out of the code into environment variables.' ] },
-    ],
-    stack: ['Python', 'Model Context Protocol', 'OpenWeather API', 'OpenAI API', 'PyPDF'],
-    repo: 'Lynq_Round2Task',
   },
 ];
 
