@@ -809,3 +809,4 @@ kbd{font:600 12px Inter,system-ui,sans-serif;padding:2px 7px;border-radius:6px;b
 @media(max-width:640px){.tg b{font-size:9.5px;padding:4px 6px}.tg i{width:7px;height:7px}}
 /* logo boxes: never overflow their column */
 .job .lg{width:100%;max-width:150px;height:auto;aspect-ratio:3/2;padding:14px;box-sizing:border-box}
+.lrel .sk{margin:0 0 10px}

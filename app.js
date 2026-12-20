@@ -1,7 +1,7 @@
-import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797789069';
-import { mountScene, mountHero } from './scenes.js?v=1797789069';
-import { mountDemo } from './demos.js?v=1797789069';
-import { createStars } from './stars.js?v=1797789069';
+import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797789151';
+import { mountScene, mountHero } from './scenes.js?v=1797789151';
+import { mountDemo } from './demos.js?v=1797789151';
+import { createStars } from './stars.js?v=1797789151';
 const RESUME = 'Adarsh_Balaji_Resume.pdf';
 const DEFAULT_ACC = '#22d3ee';
 const CAT_ACC = { hw: '#ff9f43', sw: '#22d3ee' };
@@ -242,7 +242,7 @@ function lettersPage() {
     ${letters.map(L => `<article class="letter reveal">
       <blockquote>“${L.quotes[0]}”</blockquote>
       <div class="lfoot"><div><b>${L.from}</b><span>${L.role}, ${L.org} · ${L.date}</span><span class="ctx">${L.context}</span></div>
-      <div class="row" style="gap:8px">${L.related.map(([t, h]) => `<a class="pill" href="${h}">${t} ${arrow}</a>`).join('')}</div></div>
+      <div class="lrel"><p class="sk">Related work</p><div class="row" style="gap:8px">${L.related.map(([t, h]) => `<a class="pill" href="${h}">${t} ${arrow}</a>`).join('')}</div></div></div>
     </article>`).join('')}
   </div></section>`);
 }
