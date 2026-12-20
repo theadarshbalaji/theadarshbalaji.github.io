@@ -1,7 +1,7 @@
-import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797786560';
-import { mountScene, mountHero } from './scenes.js?v=1797786560';
-import { mountDemo } from './demos.js?v=1797786560';
-import { createStars } from './stars.js?v=1797786560';
+import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797786911';
+import { mountScene, mountHero } from './scenes.js?v=1797786911';
+import { mountDemo } from './demos.js?v=1797786911';
+import { createStars } from './stars.js?v=1797786911';
 const RESUME = 'Adarsh_Balaji_Resume.pdf';
 const DEFAULT_ACC = '#22d3ee';
 const CAT_ACC = { hw: '#ff9f43', sw: '#22d3ee' };
@@ -35,12 +35,12 @@ const ico = {
 };
 
 const SECTIONS = [
-  { id: 'projects', n: 'Projects', icon: 'grid', title: 'Things I’ve built.', lede: 'Drone firmware, FPGA neural networks, robots and AI systems. Each one opens into a full walkthrough: the problem, the engineering and the results.' },
   { id: 'work', n: 'Work', icon: 'brief', title: 'Where I’ve worked.', lede: 'Industry, research and the field: AI for a farmer-owned cooperative, sensing and control for a hydroponics testbed, and firmware on real spray drones.' },
+  { id: 'projects', n: 'Projects', icon: 'grid', title: 'Things I’ve built.', lede: 'Drone firmware, FPGA neural networks, robots and AI systems. Each one opens into a full walkthrough: the problem, the engineering and the results.' },
   { id: 'education', n: 'Education', icon: 'cap', title: 'Where I study.', lede: 'Computer Engineering at Iowa State, by way of BITS Pilani through the 2+2 program.' },
-  { id: 'leadership', n: 'Leadership & activities', icon: 'flag', title: 'Beyond engineering.', lede: 'Leading teams, representing my cohort and competing on the badminton court.' },
-  { id: 'letters', n: 'Letters', icon: 'quote', title: 'In their words.', lede: 'What the people I’ve worked for say about my work.' },
+  { id: 'leadership', n: 'Beyond engineering', icon: 'flag', title: 'Leading, serving, competing.', lede: 'Leading teams, representing my cohort and competing on the badminton court.' },
   { id: 'certifications', n: 'Certifications', icon: 'badge', title: 'Certifications.', lede: 'Coursework I’ve taken on beyond the degree.' },
+  { id: 'letters', n: 'Letters', icon: 'quote', title: 'In their words.', lede: 'What the people I’ve worked for say about my work.' },
   { id: 'contact', n: 'Contact', icon: 'mail', title: 'Let’s build something real.', lede: 'Open to Summer 2027 internships and new opportunities. Write to me right here and it lands in my inbox.' },
 ];
 const IC = {
@@ -63,14 +63,18 @@ const preview = {
   contact: () => 'Write to me from here',
 };
 
-const HOME = new URLSearchParams(location.search).get('home') || 'grid';
+const HOME = new URLSearchParams(location.search).get('home') || 'split';
 const HPIC = { projects: 'img/cyclops/cybot.webp', work: 'img/photos/marut_team.webp', education: 'img/photos/rack.webp', leadership: 'img/photos/runner_up_trophy.webp', letters: 'img/photos/marut_team.webp', certifications: 'img/me/standing.webp', contact: 'img/me/seated.webp' };
 const intro = `<p class="kicker hero-name">Adarsh Balaji</p><p class="avail"><i aria-hidden="true"></i>Open to Summer 2027 internships</p>`;
 const nowline = () => `<p class="nowline"><span>${icon('brief', 16)} AI Intern, <b>Landus</b></span><span>${icon('cap', 16)} Research Assistant, <b>TrAC</b></span><span>${icon('badge', 16)} <b>3.84</b> GPA</span></p>`;
 function homeSplit() {
   return `<section class="hsplit"><div class="wrap">
-    <div class="hs-l">${intro}<h1>I build systems that sense, <em>decide</em> and act.</h1>
-      <p class="lede">Computer Engineering at Iowa State. Flight firmware on real drones, neural networks in FPGA logic, AI that helps farmers decide.</p>${nowline()}</div>
+    <div class="hs-l">
+      <h1 class="hs-name">Adarsh Balaji</h1>
+      <p class="hs-focus">Embedded systems, controls and automation, with the software that ties them together.</p>
+      <p class="hs-where">Computer Engineering · Iowa State University</p>
+      <p class="avail"><i aria-hidden="true"></i>Open to Summer 2027 internships</p>
+    </div>
     <figure class="hs-me"><img src="img/me/standing.webp" alt="Adarsh Balaji in a navy suit, arms crossed" decoding="async" fetchpriority="high"></figure>
     <nav class="hs-list hub" aria-label="Sections">${SECTIONS.map((x, i) => `<a class="tile" href="#/${x.id}"><span class="tn">${String(i + 1).padStart(2, '0')}</span><b>${x.n}</b><span class="go" aria-hidden="true">→</span></a>`).join('')}</nav>
   </div></section>`;

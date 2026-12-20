@@ -685,3 +685,8 @@ kbd{font:600 12px Inter,system-ui,sans-serif;padding:2px 7px;border-radius:6px;b
 .hicons .hint{display:block}
 @media(max-width:900px){.hi-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:480px){.hi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hi-grid .ti{width:68px;height:68px}}
+.hs-name{font:700 clamp(52px,6vw,92px)/.98 "Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.045em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content;padding-bottom:.06em}
+.hs-focus{font:500 clamp(20px,1.9vw,26px)/1.4 "Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.01em;color:var(--ink);margin:22px 0 14px}
+.hs-where{color:var(--mute);font-size:15px;margin-bottom:26px}
+.hs-l .avail{margin:0}
+.hs-focus{font-size:clamp(19px,1.6vw,23px);max-width:28ch}
