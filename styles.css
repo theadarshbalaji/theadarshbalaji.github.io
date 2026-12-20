@@ -377,3 +377,28 @@ main,footer{position:relative;z-index:1}
 .cur-ring{display:none!important}
 .cur{width:8px;height:8px;transition:width .3s cubic-bezier(.2,.7,.2,1),height .3s cubic-bezier(.2,.7,.2,1),opacity .3s}
 .cur.hover{width:22px;height:22px}
+
+/* ---------- "All rainbow" colour mode (toggle) ---------- */
+html.rainbow :is(.card .num,.card .mv,.job .org,.box .org,.court .org,.tldr h2,.results b,.flow span.hl,.ptable td:first-child,.type,.badge,.nowc b,.pnav small,.pdate){background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+html.rainbow :is(.card .num,.card .mv,.job .org,.box .org,.court .org,.tldr h2,.results b,.nowc b,.pnav small){display:block;width:fit-content}
+html.rainbow .pnav a:last-child small{margin-left:auto}
+.card .mv{display:block}
+html.rainbow .card::after{background:var(--grad)}
+html.rainbow .roles a i{background:var(--grad);box-shadow:none}
+html.rainbow .card::before{background:radial-gradient(420px circle at var(--mx) var(--my),rgba(255,255,255,.07),transparent 60%)}
+html.rainbow .steps li::before{background:var(--grad);color:#000}
+html.rainbow .badge{background:color-mix(in srgb,#fff 8%,transparent);border:1px solid var(--line)}
+html.rainbow .type{border-color:var(--line)}
+html.rainbow .tl::before{background:linear-gradient(#ff5f5f,#ff9f43,#facc15,#4ade80,#22d3ee,#60a5fa,#a78bfa)}
+html.rainbow .job::before{background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.12)}
+html.rainbow :is(.card,.nowc,.roles a,.steps li,.pnav a,.box,.job):hover{border-color:transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--grad) border-box}
+html.rainbow .nowc .ni{color:#fff;background:rgba(255,255,255,.08)}
+html.rainbow .meta svg{color:#fff}
+
+/* rainbow hovers for every button and link */
+html.rainbow :is(.pill:not(.solid),.chips button,.seg button:not([aria-pressed=true]),.nowc,.roles a):hover{border-color:transparent;background:linear-gradient(#0b0b0b,#0b0b0b) padding-box,var(--grad) border-box}
+html.rainbow .card:hover .go{background:var(--grad);border-color:transparent;color:#000}
+html.rainbow .seg button[aria-pressed=true]{background:var(--grad);color:#000}
+html.rainbow .back:hover{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+html.rainbow .chips button[aria-pressed=true]:hover{background:var(--ink);border-color:var(--ink)}
+html.rainbow .gallery .zoom:hover{border-color:transparent;background:linear-gradient(#000,#000) padding-box,var(--grad) border-box}

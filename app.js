@@ -21,7 +21,7 @@ const card = (p, i) => `
     <span class="num">${String(i + 1).padStart(2, '0')} · ${p.tagLabel}</span><span class="cdate">${p.date}</span>
     <span class="go" aria-hidden="true">↗</span>
     <h3>${p.title}</h3><p>${p.short}</p>
-    <div class="m">${p.metric}<small>${p.metricLabel}</small></div>
+    <div class="m"><span class="mv">${p.metric}</span><small>${p.metricLabel}</small></div>
   </a>`;
 
 const ico = {
