@@ -13,6 +13,7 @@ export const projects = [
     facts: [['Role', 'Research assistant'], ['When', 'Dec 2026'], ['Where', 'TrAC · Iowa State'], ['Stack', 'three.js']],
     tldr: 'Cy4CEA is Iowa State’s indoor hydroponics testbed. Before building the first prototype, I turned the assembly guide, build spec and lab workplan into a web page where you step through the build in 3D and see exactly what gets added, and what has to pass, at each step.',
     live: 'https://theadarshbalaji.github.io/cy4cea-prototype-build/',
+    photo: ['rack_wide', 'The real rack in the Cy4CEA grow lab: NFT channels with the first seedlings under the lights'],
     sections: [
       { h: 'Why build it', p: [
         'The first prototype is two NFT (nutrient film technique) cassettes on tier 3 of bay A1, holding 32 plants. The plan for it was spread across several documents: an assembly guide, a build spec, a lab workplan and an order list.',
@@ -268,6 +269,56 @@ export const projects = [
     repo: 'ml_parallel_scheduler',
   },
   {
+    slug: 'codebaseguru',
+    hue: '#60a5fa',
+    date: 'Nov 2025',
+    title: 'CodebaseGuru',
+    short: 'An AI agent that reads any GitHub repository and returns a health report, built serverless on AWS.',
+    tag: 'sw', tagLabel: 'Software & AI', scene: 'agent',
+    metric: '9', metricLabel: 'package ecosystems the agent can read',
+    facts: [['Team', '3 people · notABot'], ['When', 'Nov 2025'], ['Event', 'AWS Workshop Studio hackathon'], ['My part', 'GitHub data layer']],
+    tldr: 'Point it at a repository and it works out what the project is built with, what the team is working on right now and how healthy the codebase looks. I built the agent’s eyes: the layer that pulls evidence from GitHub and packages it so the model can reason over it reliably.',
+    sections: [
+      { h: 'How it works', flow: ['Repository', 'GitHub fetcher', 'Bedrock (Mistral 7B)', 'Health report', 'DynamoDB'],
+        steps: [
+          ['Observe', 'Pull dependency manifests, open pull requests and recent commits from the GitHub API.'],
+          ['Reason', 'Pack the evidence into one structured prompt and have Mistral 7B on Amazon Bedrock analyse it.'],
+          ['Act', 'Return a markdown report with a health score, and store it in DynamoDB to track the repository over time.'] ] },
+      { h: 'What I built', p: [
+        'The GitHub data layer. It probes for the manifests of nine ecosystems (npm, pip, Maven, Gradle, Bundler, Go, Cargo, Composer and SwiftPM), collects the 10 newest open pull requests and the 10 latest commits, and folds everything into a single <strong>LLM-ready bundle</strong>, with section headers and an XML tag around every file so the model always knows where one file ends and the next begins.' ] },
+      { h: 'Built under constraints', p: [
+        'The hackathon account blocked CloudFormation, CloudShell, IAM changes and Lambda layers. The team deployed API Gateway, Lambda, Bedrock and DynamoDB by hand in the console, reused a pre-provisioned role, and made HTTP calls with only Python’s standard library.' ] },
+    ],
+    stack: ['Python', 'GitHub REST API', 'AWS Lambda', 'API Gateway', 'Amazon Bedrock', 'DynamoDB', 'AWS CDK'],
+    repo: 'notABot',
+  },
+  {
+    slug: 'livemart',
+    hue: '#4ade80',
+    date: 'Sep – Nov 2025',
+    title: 'LiveMart',
+    short: 'A three-sided marketplace for wholesalers, retailers and customers, with live stock and location-aware shopping.',
+    tag: 'sw', tagLabel: 'Software & AI', scene: 'market',
+    metric: '20 / 46', metricLabel: 'commits: the team’s top contributor',
+    facts: [['Team', '4 people'], ['When', 'Sep – Nov 2025'], ['My part', 'Routing, dashboards, order flow, filtering'], ['Stack', 'React · Firebase']],
+    tldr: 'LiveMart models how goods really move through a neighbourhood: wholesalers stock retailers, retailers sell to customers, and every order changes real inventory. Each role gets its own dashboard, and checkout runs as a single server-side transaction, so stock can never go negative and an order is never half-written.',
+    sections: [
+      { h: 'What it does', table: [['Role', 'What they can do'],
+        ['Customer', 'Browse by category and distance, find shops on a live map, check out, track orders'],
+        ['Retailer', 'Manage inventory, fulfil orders, restock from the wholesale market, view sales'],
+        ['Wholesaler', 'Manage bulk stock, accept retailer orders, view transaction history']] },
+      { h: 'What I built', steps: [
+        ['App architecture', 'All pages and client-side routing, including sign-up, login and phone login, plus the customer, retailer and wholesaler dashboards.'],
+        ['The order flow', 'Cart to checkout to order tracking, end to end, across the React UI and the order and product service layers.'],
+        ['Smart filtering', 'Location-based (haversine distance) and category-based filtering of the product catalogue.'],
+        ['Integration', 'Merged the frontend and backend branches and fixed what broke between them.'] ] },
+      { h: 'Under the hood', p: [
+        'Sign-in by email, Google or a one-time phone code through Firebase Auth. A <strong>placeOrder</strong> Cloud Function checks stock, decrements inventory, writes the order, clears the cart and queues the confirmation email inside one Firestore transaction, and it supports backorders on items sourced from wholesalers.' ] },
+    ],
+    stack: ['React 19', 'React Router', 'Firebase Auth', 'Cloud Firestore', 'Cloud Functions', 'Google Maps API', 'Bootstrap'],
+    repo: 'LiveMart',
+  },
+  {
     slug: 'weather-mcp',
     hue: '#facc15',
     date: 'Sep 2025',
@@ -328,21 +379,43 @@ export const jobs = [
       'Synchronising environmental telemetry with visual crop logs, so every plant image is stored with the conditions it grew in.',
       'Developing automated nutrient-dosing and lighting controllers designed for real-time model predictive control (MPC).',
       'Built an interactive 3D, 21-step simulator for planning the first prototype build.'],
-    stack: ['Modbus', 'PLC interlocks', 'Computer vision', 'Model predictive control', 'Python', 'three.js'], link: '#/work/cy4cea-build', linkLabel: 'See the build simulator' },
+    stack: ['Modbus', 'PLC interlocks', 'Computer vision', 'Model predictive control', 'Python', 'three.js'], link: '#/projects/cy4cea-build', linkLabel: 'See the build simulator', photo: ['rack', 'The Cy4CEA grow rack: NFT channels with the first seedlings under the lights'] },
   { logo: 'marut', bg: '#fff', role: 'Engineering Intern', org: 'Marut Drones', type: 'Internship', place: 'Hyderabad, India', time: 'Jun – Jul 2026', via: 'Production → Software Engineering',
     summary: 'Wrote flight-controller firmware for agricultural spray drones and tested it on real aircraft in the field.',
     points: ['Engineered a 2.5 s asymmetric delay filter in ArduPilot’s surface tracking that stops false descents over wells and crop gaps while keeping instant climb response.',
       'Cut radar lag on both terrain and obstacle sensors by pitch-compensating the mounts by 15° and rewriting UART drivers to use only the newest packet.',
       'Designed a 400 Hz hill-climb assist that turns forward stick input into a smooth climb on terraced farms, with a 1 s radar-dropout failsafe.',
       'Started on the production line: drone assembly, wiring, sensor installation, calibration and quality inspection.'],
-    stack: ['C++', 'ArduPilot', 'Embedded firmware', 'Cube Orange+', 'UART · CAN', 'Radar integration', 'Flight-log analysis'], link: '#/work/asymmetric-delay-filter', linkLabel: 'See the drone projects' },
+    stack: ['C++', 'ArduPilot', 'Embedded firmware', 'Cube Orange+', 'UART · CAN', 'Radar integration', 'Flight-log analysis'], link: '#/projects/asymmetric-delay-filter', linkLabel: 'See the drone projects', photo: ['marut_team', 'With the engineering team at Marut Drones, Hyderabad'] },
 ];
 
 export const leadership = [
-  { title: 'Student Representative', org: 'BITS Pilani – Iowa State 2+2 Program', time: 'Sep 2024 – now', text: 'Elected to represent 25+ Computer Engineering students in the program’s first cohort, gathering academic and program feedback for university leadership.', badge: 'BITS Pilani Certificate of Recognition' },
-  { title: 'Competitive Badminton', org: 'BITS Pilani team · Iowa State Badminton Club', time: 'Aug 2024 – now', text: 'Men’s Singles gold at the 2026 Iowa Open and 2nd and 3rd place team finishes at intercollegiate tournaments. Former state and national-level player in India.', badge: 'Gold, 2026 Iowa Open' },
-  { title: 'Hackathon team lead', org: 'AMD × IEEE Hackathon', time: 'Feb – Apr 2026', text: 'Led a two-person team that designed, trained and built LoadSense, an FPGA energy controller, from idea to working hardware.', link: '#/work/loadsense' },
-  { title: 'Clubs & societies', org: 'Iowa State · BITS Pilani', time: '2024 – now', text: 'Active in student engineering and tech communities on both campuses.', tags: ['IEEE Student Branch', 'CSE Club', 'Data Science Club', 'Badminton Club', 'BITS Innovation Cell'] },
+  { stat: '25+', statLabel: 'students represented', title: 'Student Representative', org: 'BITS Pilani – Iowa State 2+2 Program', time: 'Sep 2024 – Present',
+    points: ['Elected to represent the program’s Computer Engineering cohort to university leadership on both campuses.', 'Turn cohort-wide academic and program feedback into concrete asks for administrators.'],
+    badge: 'BITS Pilani Certificate of Recognition' },
+  { stat: '5', statLabel: 'engineers led', title: 'Team Lead · Cyclops', org: 'CprE 288, Iowa State University', time: 'Aug – Dec 2026',
+    points: ['Led a five-person team from concept to a validated courier robot, owning the system architecture, the timeline and full-system integration.', 'Wrote the robot’s low-level C drivers and brought firmware, sensors and the operator app together.'],
+    link: '#/projects/cyclops', linkLabel: 'See Cyclops' },
+  { stat: '950 ns', statLabel: 'response time we shipped in hardware', title: 'Team Lead · LoadSense', org: 'AMD × IEEE FPGA Hackathon', time: 'Feb – Apr 2026',
+    points: ['Led a two-person team that took an FPGA energy controller from a blank page to working, timing-verified hardware.', 'Owned the neural network and RTL design, plus the final technical report.'],
+    link: '#/projects/loadsense', linkLabel: 'See LoadSense' },
+  { stat: '1st', statLabel: 'Iowa Open 2026', title: 'Competitive Badminton', org: 'BITS Pilani University Team · Iowa State Badminton Club', time: 'Aug 2024 – Present',
+    points: ['Men’s Singles gold at the 2026 Iowa Open.', 'Medals for BITS Pilani at ARENA ’26, plus 2nd and 3rd place team podiums at intercollegiate tournaments.', 'Former state and national-level player in India, with 5+ years of high-performance training.'],
+    photos: [['runner_up_trophy', 'Boys’ team, 1st runner-up, with the BITS Pilani squad'], ['iowa_open_medal', 'Men’s Singles gold, Iowa Open 2026'], ['arena26_haul', 'The haul from ARENA ’26 at BITS Pilani, Hyderabad']] },
+  { stat: 'Weekly', statLabel: 'tutoring sessions', title: 'Education Volunteer', org: 'Nirmaan Organization', time: 'Jan – May 2025',
+    points: ['Tutored local school children each week, helping with homework and the topics they found hardest.'] },
+];
+
+export const clubs = ['IEEE Student Branch', 'CSE Club', 'Data Science Club', 'Badminton Club', 'BITS Innovation Cell'];
+
+export const letters = [
+  { from: 'Yatish Kumar Sahoo', role: 'Embedded Firmware Engineer', org: 'Surveycopter Pvt Ltd (affiliate of Marut Drones)', date: '31 July 2026', file: 'letters/Surveycopter_Marut_LOR.pdf', thumb: 'img/photos/lor_thumb.webp',
+    context: 'My supervisor during my summer 2026 engineering internship, where I moved from the drone production line to the firmware team.',
+    quotes: [
+      'His contributions included terrain-following optimization, radar response optimization, millimeter-wave radar integration, and the development of a hill-climbing assistance system for agricultural drones.',
+      'He consistently demonstrated strong analytical thinking and an ability to understand complex engineering systems quickly.',
+      'I am confident that Adarsh has the technical foundation and work ethic to excel in software engineering, embedded systems, robotics, and autonomous systems.' ],
+    related: [['Asymmetric Delay Filter', '#/projects/asymmetric-delay-filter'], ['Radar Latency Fix', '#/projects/radar-latency'], ['Hill-Climb Assist', '#/projects/hill-climb-assist']] },
 ];
 
 export const certs = [
@@ -352,7 +425,10 @@ export const certs = [
 ];
 
 export const education = [
-  { logo: 'isu', title: 'B.S. Computer Engineering', org: 'Iowa State University', text: 'Minor in Cyber-Physical Systems · GPA 3.84 / 4.00 · junior · expected May 2028' },
-  { logo: 'bits', title: 'B.E. (Hons) Computer Science', org: 'BITS Pilani, Hyderabad', text: 'First two years of the BITS Pilani – Iowa State 2+2 program' },
+  { logo: 'isu', title: 'B.S. Computer Engineering', org: 'Iowa State University', place: 'Ames, Iowa', time: 'Aug 2026 – May 2028 (expected)',
+    lines: ['Minor in Cyber-Physical Systems', 'GPA 3.84 / 4.00 · Junior'],
+    courses: ['Embedded Systems I (CprE 288)'] },
+  { logo: 'bits', title: 'B.E. (Hons) Computer Science', org: 'BITS Pilani, Hyderabad Campus', place: 'Hyderabad, India', time: 'Aug 2024 – May 2026',
+    lines: ['First two years of the BITS Pilani – Iowa State 2+2 program', 'Elected Student Representative of the 2+2 cohort'],
+    courses: ['Database Systems (CS F212)'] },
 ];
-

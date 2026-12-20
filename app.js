@@ -1,7 +1,7 @@
-import { projects, jobs, leadership, certs, education, GH } from './data.js?v=1797745778';
-import { mountScene, mountHero } from './scenes.js?v=1797745778';
-import { mountDemo } from './demos.js?v=1797745778';
-import { createStars } from './stars.js?v=1797745778';
+import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797786340';
+import { mountScene, mountHero } from './scenes.js?v=1797786340';
+import { mountDemo } from './demos.js?v=1797786340';
+import { createStars } from './stars.js?v=1797786340';
 const RESUME = 'Adarsh_Balaji_Resume.pdf';
 const DEFAULT_ACC = '#22d3ee';
 const CAT_ACC = { hw: '#ff9f43', sw: '#22d3ee' };
@@ -18,7 +18,7 @@ let scenes = [], cleanups = [];
 
 // ---------- pages ----------
 const card = (p, i) => `
-  <a class="card tilt reveal cat-${p.tag}" href="#/work/${p.slug}" data-tag="${p.tag}" data-slug="${p.slug}">
+  <a class="card tilt reveal cat-${p.tag}" href="#/projects/${p.slug}" data-tag="${p.tag}" data-slug="${p.slug}">
     <span class="num">${String(i + 1).padStart(2, '0')} · ${p.tagLabel}</span><span class="cdate">${p.date}</span>
     <span class="go" aria-hidden="true">↗</span>
     <h3>${p.title}</h3><p>${p.short}</p>
@@ -34,8 +34,36 @@ const ico = {
   ext: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>',
 };
 
+const SECTIONS = [
+  { id: 'projects', n: 'Projects', icon: 'grid', title: 'Things I’ve built.', lede: 'Drone firmware, FPGA neural networks, robots and AI systems. Each one opens into a full walkthrough: the problem, the engineering and the results.' },
+  { id: 'work', n: 'Work', icon: 'brief', title: 'Where I’ve worked.', lede: 'Industry, research and the field: AI for a farmer-owned cooperative, sensing and control for a hydroponics testbed, and firmware on real spray drones.' },
+  { id: 'education', n: 'Education', icon: 'cap', title: 'Where I study.', lede: 'Computer Engineering at Iowa State, by way of BITS Pilani through the 2+2 program.' },
+  { id: 'leadership', n: 'Leadership & activities', icon: 'flag', title: 'Beyond the lab.', lede: 'Leading teams, representing my cohort and competing on the badminton court.' },
+  { id: 'letters', n: 'Letters', icon: 'quote', title: 'In their words.', lede: 'What the people I’ve worked for say about my work.' },
+  { id: 'certifications', n: 'Certifications', icon: 'badge', title: 'Certifications.', lede: 'Coursework I’ve taken on beyond the degree.' },
+  { id: 'contact', n: 'Contact', icon: 'mail', title: 'Let’s build something real.', lede: 'Open to Summer 2027 internships and new opportunities. Write to me right here and it lands in my inbox.' },
+];
+const IC = {
+  grid: '<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',
+  brief: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',
+  cap: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
+  flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+  quote: '<path d="M7 7h4v4c0 3-1.5 5-4 6M15 7h4v4c0 3-1.5 5-4 6"/>',
+  badge: '<circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+};
+const icon = (k, sz = 22) => `<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
+const preview = {
+  projects: () => `${projects.length} projects · drones, FPGAs, robots, AI`,
+  work: () => jobs.map(j => j.org.replace(' Cooperative', '').replace(' (TrAC)', '').replace('Translational AI Center', 'TrAC')).join(' · '),
+  education: () => 'Iowa State · BITS Pilani',
+  leadership: () => 'Team lead · Student rep · Iowa Open gold',
+  letters: () => 'Recommendation from Marut Drones',
+  certifications: () => `${certs.length} certificates · DeepLearning.AI · Google`,
+  contact: () => 'Write to me from here',
+};
+
 function home() {
-  const feat = ['cyclops', 'loadsense', 'radar-latency'].map(s => projects.find(p => p.slug === s));
   return `
   <section class="hero">
     <figure class="me portrait spot"><span class="pimg"><img src="img/me/standing.webp" alt="Adarsh Balaji in a navy suit, arms crossed" width="519" height="1778" decoding="async" fetchpriority="high"></span></figure>
@@ -43,46 +71,42 @@ function home() {
       <p class="kicker hero-name">Adarsh Balaji</p>
       <p class="avail"><i aria-hidden="true"></i>Open to Summer 2027 internships</p>
       <h1><span class="line"><span>I build systems</span></span><span class="line"><span>that sense,</span></span><span class="line"><span><em>decide</em> and act.</span></span></h1>
-      <p class="lede">I enjoy tackling real-world problems and taking the lead to bring ideas from concept to reality.</p>
-      <div class="row"><a class="pill solid mag" href="#/work">See my work ${arrow}</a><a class="pill mag" href="${RESUME}" target="_blank" rel="noopener">Résumé ↓</a></div>
+      <p class="lede">Computer Engineering at Iowa State. I write flight firmware that flies on real drones, put neural networks into FPGA logic, and build AI that helps farmers decide.</p>
+      <p class="nowline"><span>${icon('brief', 16)} AI Intern, <b>Landus</b></span><span>${icon('cap', 16)} Research Assistant, <b>TrAC</b></span><span>${icon('badge', 16)} <b>3.84</b> GPA</span></p>
     </div>
   </section>
-  <section class="sec tight"><div class="wrap">
-    <p class="kicker reveal">Right now</p>
-    <div class="now reveal">
-      <a class="nowc" href="#/about" style="--acc:#38bdf8"><span class="ni">${ico.cap}</span><b>Iowa State University</b><span>Computer Engineering · Junior</span></a>
-      <a class="nowc" href="#/about" style="--acc:#ff5f5f"><span class="ni">${ico.pin}</span><b>Ames, Iowa</b><span>United States</span></a>
-      <a class="nowc" href="#/about" style="--acc:#facc15"><span class="ni">${ico.star}</span><b>3.84 GPA</b><span>Minor in Cyber-Physical Systems</span></a>
-    </div>
-    <div class="roles reveal">
-      <a href="#/experience" data-jump="landus" style="--acc:#ff9f43"><i></i>AI Intern <em>@</em> Landus</a>
-      <a href="#/experience" data-jump="trac" style="--acc:#a78bfa"><i></i>Research <em>@</em> TrAC</a>
-    </div>
-  </div></section>
-  <section class="sec"><div class="wrap">
-    <div class="row reveal" style="justify-content:space-between;align-items:end;margin-bottom:40px"><div><p class="kicker">Selected work</p><h2 class="title" style="margin:0">Projects I’m proud of</h2></div><a class="pill mag" href="#/work">All ${projects.length} projects ${arrow}</a></div>
-    <div class="grid">${feat.map(p => card(p, projects.indexOf(p))).join('')}</div>
-  </div></section>
-  <section class="sec" style="padding-top:0"><div class="wrap">
-    <p class="kicker reveal">Where I’ve worked</p><h2 class="title reveal">The teams I’ve built with.</h2>
-    <div class="grid">${jobs.map(j => `<a class="box tilt reveal" href="#/experience" data-jump="${j.logo}" style="text-decoration:none"><div class="lg" style="background:${j.bg};width:100%;height:110px">${logo(j.logo, j.org)}</div><h3 style="margin-top:12px">${j.role}</h3><span class="org">${j.org}</span><time>${j.time}</time></a>`).join('')}</div>
-  </div></section>
-  ${cta('Want the full story?', 'Every project has its own page: the problem, how it works, what I built and the results.', '#/work', 'Explore projects')}`;
+  <section class="hubsec"><div class="wrap">
+    <div class="hubhead"><h2>Explore</h2><p class="hint" aria-hidden="true">Press <kbd>1</kbd>–<kbd>${SECTIONS.length}</kbd> or use the arrow keys</p></div>
+    <nav class="hub" aria-label="Sections">${SECTIONS.map((x, i) => `<a class="tile reveal" href="#/${x.id}" data-k="${i + 1}"><span class="tn">${String(i + 1).padStart(2, '0')}</span><span class="ti">${icon(x.icon, 26)}</span><b>${x.n}</b><small>${preview[x.id]()}</small><span class="go" aria-hidden="true">→</span></a>`).join('')}</nav>
+  </div></section>`;
 }
 
-function work() {
+// shared section frame: back to home, numbered header, prev/next between sections
+function frame(id, body) {
+  const k = SECTIONS.findIndex(x => x.id === id), x = SECTIONS[k], prev = SECTIONS[k - 1], next = SECTIONS[k + 1];
+  return `<section class="shead"><div class="wrap">
+    <a class="back" href="#/">← Home</a>
+    <p class="kicker">${String(k + 1).padStart(2, '0')} / ${String(SECTIONS.length).padStart(2, '0')} · ${x.n}</p>
+    <h1 class="title">${x.title}</h1><p class="lede">${x.lede}</p>
+  </div></section>
+  ${body}
+  <div class="wrap"><nav class="snav" aria-label="Sections">
+    ${prev ? `<a href="#/${prev.id}"><small>← ${String(k).padStart(2, '0')}</small><b>${prev.n}</b></a>` : `<a href="#/"><small>←</small><b>Home</b></a>`}
+    ${next ? `<a href="#/${next.id}" class="nx"><small>${String(k + 2).padStart(2, '0')} →</small><b>${next.n}</b></a>` : `<a href="#/" class="nx"><small>→</small><b>Back to home</b></a>`}
+  </nav></div>`;
+}
+
+function projectsPage() {
   const tags = [['all', 'All'], ['hw', 'Hardware & robotics'], ['sw', 'Software & AI']];
-  return `<section class="sec" style="padding-top:150px"><div class="wrap">
-    <p class="kicker">Projects</p><h1 class="title">Things I’ve built.</h1>
-    <p class="lede">Open any project for a plain-language walkthrough: what the problem was, how it was solved, and what happened. Code is on GitHub wherever it’s public.</p>
-    <div class="chips" role="group" aria-label="Filter projects" style="margin-top:36px">${tags.map(([k, l], i) => `<button type="button" data-f="${k}" class="cat-${k}" aria-pressed="${!i}">${l}</button>`).join('')}</div>
+  return frame('projects', `<section class="sec tight" style="padding-top:10px"><div class="wrap">
+    <div class="chips" role="group" aria-label="Filter projects">${tags.map(([k, l], i) => `<button type="button" data-f="${k}" class="cat-${k}" aria-pressed="${!i}">${l}</button>`).join('')}</div>
     <div class="grid" id="cards">${projects.map(card).join('')}</div>
-  </div></section>`;
+  </div></section>`);
 }
 
 function section(s) {
   let b = '';
-  if (s.gallery) return `<section class="gal reveal"><h2 class="title" style="font-size:clamp(28px,3vw,40px)">${s.h}</h2><div class="gallery">${s.gallery.map(([f, cap], i) => `<figure><button type="button" class="zoom" data-src="img/cyclops/${f}.webp" data-cap="${cap}" aria-label="Enlarge photo: ${cap}"><img src="img/cyclops/${f}.webp" alt="${cap}" loading="lazy" decoding="async"></button><figcaption>${cap}</figcaption></figure>`).join('')}</div></section>`;
+  if (s.gallery) return `<section class="gal reveal"><h2 class="title" style="font-size:clamp(28px,3vw,40px)">${s.h}</h2><div class="gallery">${s.gallery.map(([f, cap]) => `<figure><button type="button" class="zoom" data-src="img/cyclops/${f}.webp" data-cap="${cap}" aria-label="Enlarge photo: ${cap}"><img src="img/cyclops/${f}.webp" alt="${cap}" loading="lazy" decoding="async"></button><figcaption>${cap}</figcaption></figure>`).join('')}</div></section>`;
   if (s.p && !s.flow) b += s.p.map(t => `<p>${t}</p>`).join('');
   if (s.flow) b += `<div class="flow">${s.flow.map((f, i) => `${i ? '<i>→</i>' : ''}<span class="${i === Math.floor(s.flow.length / 2) ? 'hl' : ''}">${f}</span>`).join('')}</div>` + (s.p ? s.p.map(t => `<p>${t}</p>`).join('') : '');
   if (s.steps) b += `<ol class="steps" style="margin:0;padding:0">${s.steps.map(([t, d]) => `<li><div><b>${t}</b>${d}</div></li>`).join('')}</ol>`;
@@ -98,70 +122,112 @@ function project(slug) {
   const links = [ghBtn(p), p.live ? `<a class="pill mag" href="${p.live}" target="_blank" rel="noopener">Open live demo ${ico.ext}</a>` : '', p.video ? `<button type="button" class="pill mag" data-scroll="#demo-video">Watch the demo <span aria-hidden="true">↓</span></button>` : ''].join('');
   return `<div class="wrap cat-${p.tag}">
     <section class="phero">
-      <div><a class="back" href="#/work">← All projects</a><p class="kicker" style="margin:14px 0 0">${p.tagLabel} <span class="pdate">${p.date}</span></p><h1 class="ptitle">${p.title}</h1><p class="lede">${p.short}</p>
+      <div><a class="back" href="#/projects">← All projects</a><p class="kicker" style="margin:14px 0 0">${p.tagLabel} <span class="pdate">${p.date}</span></p><h1 class="ptitle">${p.title}</h1><p class="lede">${p.short}</p>
         <div class="row" style="margin-top:28px">${links || '<span class="pill" style="cursor:default">Code not public</span>'}</div></div>
       <canvas id="p3d" aria-label="3D illustration of ${p.title}" role="img"></canvas>
     </section>
     <div class="facts reveal">${p.facts.map(([k, v]) => `<div><b>${k}</b><span>${v}</span></div>`).join('')}</div>
     <div class="tldr reveal"><h2>In one paragraph</h2><p>${p.tldr}</p></div>
+    ${p.photo ? `<figure class="pphoto reveal"><img src="img/photos/${p.photo[0]}.webp" alt="${p.photo[1]}" loading="lazy" decoding="async"><figcaption>${p.photo[1]}</figcaption></figure>` : ''}
     ${p.video ? `<section class="vid reveal" id="demo-video"><h2 class="title" style="font-size:clamp(28px,3vw,40px)">Watch it run</h2><div class="vframe"><video controls playsinline preload="metadata" poster="${p.poster}"><source src="${p.videoFile}" type="video/mp4">Your browser can’t play this video.</video></div></section>` : ''}
     ${p.demo ? '<section class="demo reveal" id="demo"></section>' : ''}
     ${p.sections.map(section).join('')}
     <section class="block reveal"><h2>Built with</h2><div class="body"><div class="stack">${p.stack.map(s => `<span>${s}</span>`).join('')}</div></div></section>
-    <div class="cta reveal"><div><h3>${repoUrl(p) ? 'Read the code' : 'Want to know more?'}</h3><p class="lede" style="font-size:16px;margin-top:6px">${repoUrl(p) ? 'The repo has the full source, diagrams and instructions to run it yourself.' : 'Happy to walk through this one in person.'}</p></div>${repoUrl(p) ? ghBtn(p) : `<a class="pill solid mag" href="#/contact">Get in touch ${arrow}</a>`}</div>
-    <nav class="pnav" aria-label="More projects"><a href="#/work/${prev.slug}" class="cat-${prev.tag}"><small>← Previous</small><b>${prev.title}</b></a><a href="#/work/${next.slug}" class="cat-${next.tag}"><small>Next →</small><b>${next.title}</b></a></nav>
+    <nav class="pnav" aria-label="More projects"><a href="#/projects/${prev.slug}" class="cat-${prev.tag}"><small>← Previous</small><b>${prev.title}</b></a><a href="#/projects/${next.slug}" class="cat-${next.tag}"><small>Next →</small><b>${next.title}</b></a></nav>
   </div>`;
 }
 
-function experience() {
+function workPage() {
   const hues = ['#ff9f43', '#22d3ee', '#4ade80'];
-  return `<section class="sec" style="padding-top:150px"><div class="wrap">
-    <p class="kicker">Experience</p><h1 class="title">Where I’ve worked.</h1>
-    <div style="height:40px"></div>
-    <div class="tl">${jobs.map((j, i) => `<article class="job reveal" id="job-${j.logo}" style="--acc:${hues[i]}"><div class="lg" style="background:${j.bg}">${logo(j.logo, j.org)}</div><div>
+  return frame('work', `<section class="sec tight" style="padding-top:10px"><div class="wrap">
+    <div class="tl">${jobs.map((j, i) => `<article class="job reveal${j.photo ? ' hasph' : ''}" id="job-${j.logo}" style="--acc:${hues[i]}"><div class="lg" style="background:${j.bg}">${logo(j.logo, j.org)}</div><div class="jbody">
       <div class="jhead"><div><h3>${j.role}</h3><p class="org">${j.org}</p></div><span class="type">${j.type}</span></div>
       <div class="meta"><span>${ico.cal}${j.time}</span><span>${ico.pin}${j.place}</span><span>${ico.org}${j.via}</span></div>
       <p class="jsum">${j.summary}</p>
       <ul>${j.points.map(x => `<li>${x}</li>`).join('')}</ul>
       <p class="sk">Skills</p><div class="stack">${j.stack.map(s => `<span>${s}</span>`).join('')}</div>
-      ${j.link ? `<a class="pill mag" style="margin-top:20px" href="${j.link}">${j.linkLabel} ${arrow}</a>` : ''}</div></article>`).join('')}</div>
-  </div></section>`;
+      ${j.link ? `<a class="pill mag" style="margin-top:20px" href="${j.link}">${j.linkLabel} ${arrow}</a>` : ''}</div>
+      ${j.photo ? `<figure class="jphoto"><button type="button" class="zoom" data-src="img/photos/${j.photo[0]}.webp" data-cap="${j.photo[1]}" aria-label="Enlarge photo: ${j.photo[1]}"><img src="img/photos/${j.photo[0]}.webp" alt="${j.photo[1]}" loading="lazy" decoding="async"></button><figcaption>${j.photo[1]}</figcaption></figure>` : ''}</article>`).join('')}</div>
+  </div></section>`);
 }
 
-function about() {
-  const bad = leadership.find(l => /Badminton/.test(l.title)), rest = leadership.filter(l => l !== bad);
-  return `<section class="sec" style="padding-top:150px;padding-bottom:0"><div class="wrap">
-    <p class="kicker">About</p><h1 class="title">Beyond the code.</h1>
-    <p class="lede">I’m a junior in Computer Engineering at Iowa State, with a minor in Cyber-Physical Systems, and I started at BITS Pilani through the 2+2 program. Outside the lab, you’ll find me on the badminton court.</p>
-  </div></section>
-  <section class="sec tight"><div class="wrap"><h2 class="title reveal" style="font-size:clamp(28px,3vw,40px)">Education</h2>
-    <div class="grid two">${education.map(e => `<div class="box edu reveal"><div class="lg" style="background:#fff">${logo(e.logo, e.org)}</div><div><h3>${e.title}</h3><p class="org">${e.org}</p><p>${e.text}</p></div></div>`).join('')}</div></div></section>
-  <section class="sec tight"><div class="wrap">
-    <div class="court reveal" style="--acc:#4ade80"><div><p class="kicker" style="margin:0">On the court</p><h2 class="title" style="font-size:clamp(28px,3vw,44px);margin:10px 0 14px">${bad.title}</h2><span class="org">${bad.org}</span><time>${bad.time}</time><p style="margin-top:12px">${bad.text}</p><span class="badge">★ ${bad.badge}</span></div><canvas id="bad3d" aria-label="3D badminton racket and shuttlecock" role="img"></canvas></div>
-  </div></section>
-  <section class="sec tight"><div class="wrap"><h2 class="title reveal" style="font-size:clamp(28px,3vw,40px)">Leadership & activities</h2>
-    <div class="grid">${rest.map(l => `<div class="box reveal"><h3>${l.title}</h3><span class="org">${l.org}</span><time>${l.time}</time><p>${l.text}</p>${l.badge ? `<span class="badge">★ ${l.badge}</span>` : ''}${l.tags ? `<div class="tags">${l.tags.map(t => `<span>${t}</span>`).join('')}</div>` : ''}${l.link ? `<a class="pill mag" style="align-self:flex-start;margin-top:8px" href="${l.link}">See LoadSense ${arrow}</a>` : ''}</div>`).join('')}</div></div></section>
-  <section class="sec tight"><div class="wrap"><h2 class="title reveal" style="font-size:clamp(28px,3vw,40px)">Certifications</h2>
-    <div class="grid">${certs.map(c => `<div class="box cert reveal"><div class="lg" style="background:#fff">${logo(c.logo, c.by)}</div><div><h3 style="font-size:19px">${c.title}</h3><p class="org" style="margin:4px 0 0">${c.by}</p><time>${c.time}</time></div></div>`).join('')}</div></div></section>
-  <section class="sec tight" style="padding-bottom:70px"><div class="wrap"><h2 class="title reveal" style="font-size:clamp(28px,3vw,40px)">Volunteering</h2>
-    <div class="box reveal"><h3>Education Volunteer</h3><span class="org">Nirmaan Organization</span><time>Jan – May 2025</time><p>Helped local school children with their homework and with topics they found hard.</p></div></div></section>`;
+function educationPage() {
+  return frame('education', `<section class="sec tight" style="padding-top:10px"><div class="wrap"><div class="edus">
+    ${education.map(e => `<article class="box edu2 reveal"><div class="lg" style="background:#fff">${logo(e.logo, e.org)}</div><div>
+      <h3>${e.title}</h3><p class="org">${e.org}</p>
+      <div class="meta"><span>${ico.cal}${e.time}</span><span>${ico.pin}${e.place}</span></div>
+      <ul>${e.lines.map(l => `<li>${l}</li>`).join('')}</ul>
+      <p class="sk">Relevant coursework</p><div class="stack">${e.courses.map(c => `<span>${c}</span>`).join('')}</div></div></article>`).join('')}
+  </div></div></section>`);
 }
 
-function contact() {
-  return `<section class="contact"><div class="wrap ctgrid"><div>
-    <p class="kicker">Contact</p><h1>Let’s build<br>something <em>real</em>.</h1>
-    <p class="lede">Open to internships and new opportunities.<br>Always happy to talk ideas, tech or badminton.</p>
-    <div class="row"><button class="pill solid mag" type="button" id="copyEmail">adarshbhyd@gmail.com <span aria-hidden="true">⧉</span></button><a class="pill mag" href="https://www.linkedin.com/in/theadarshbalaji/" target="_blank" rel="noopener">LinkedIn ${ico.ext}</a><a class="pill mag" href="${GH}" target="_blank" rel="noopener">GitHub ${ico.ext}</a><a class="pill mag" href="${RESUME}" target="_blank" rel="noopener">Résumé ↓</a></div>
-    <p class="copy" id="copyMsg" aria-live="polite">Click the email to copy it.</p>
-  </div><figure class="me-sit portrait"><img src="img/me/seated.webp" alt="Adarsh Balaji sitting on a stool in a navy suit" width="780" height="1768" loading="lazy" decoding="async"></figure></div></section>`;
+function leadershipPage() {
+  return frame('leadership', `<section class="sec tight" style="padding-top:10px"><div class="wrap">
+    <ol class="lead">${leadership.map((l, i) => `<li class="reveal${l.photos ? ' wide' : ''}">
+      <div class="lstat"><b>${l.stat}</b><span>${l.statLabel}</span></div>
+      <div class="lbody"><p class="ln">${String(i + 1).padStart(2, '0')}</p><h3>${l.title}</h3><p class="org">${l.org} <time>${l.time}</time></p>
+        <ul>${l.points.map(x => `<li>${x}</li>`).join('')}</ul>
+        ${l.badge ? `<span class="badge">★ ${l.badge}</span>` : ''}
+        ${l.link ? `<a class="pill mag" style="margin-top:14px" href="${l.link}">${l.linkLabel} ${arrow}</a>` : ''}
+        ${l.photos ? `<div class="lphotos">${l.photos.map(([f, c]) => `<figure><button type="button" class="zoom" data-src="img/photos/${f}.webp" data-cap="${c}" aria-label="Enlarge photo: ${c}"><img src="img/photos/${f}.webp" alt="${c}" loading="lazy" decoding="async"></button><figcaption>${c}</figcaption></figure>`).join('')}</div>` : ''}
+      </div></li>`).join('')}</ol>
+    <div class="clubs reveal"><p class="sk">Clubs & societies</p><div class="stack">${clubs.map(c => `<span>${c}</span>`).join('')}</div></div>
+  </div></section>`);
 }
 
-const cta = (h, t, href, l) => `<div class="wrap"><div class="cta reveal"><div><h3>${h}</h3><p class="lede" style="font-size:16px;margin-top:6px">${t}</p></div><a class="pill solid mag" href="${href}">${l} ${arrow}</a></div></div>`;
-const notFound = () => `<section class="contact"><div class="wrap"><h1>Lost in <em>space</em>.</h1><p class="lede">That page doesn’t exist.</p><div class="row"><a class="pill solid" href="#/">Go home</a></div></div></section>`;
+function lettersPage() {
+  return frame('letters', `<section class="sec tight" style="padding-top:10px"><div class="wrap">
+    ${letters.map(L => `<article class="letter reveal">
+      <a class="lthumb" href="${L.file}" target="_blank" rel="noopener" aria-label="Open the full letter (PDF)"><img src="${L.thumb}" alt="First page of the letter of recommendation" loading="lazy" decoding="async"><span>Read the full letter ${ico.ext}</span></a>
+      <div>
+        <p class="kicker" style="margin:0">Letter of recommendation · ${L.date}</p>
+        <h3>${L.from}</h3><p class="org">${L.role}, ${L.org}</p>
+        <p class="ctx">${L.context}</p>
+        ${L.quotes.map(q => `<blockquote>“${q}”</blockquote>`).join('')}
+        <p class="sk">Related work</p><div class="row" style="gap:8px">${L.related.map(([t, h]) => `<a class="pill" href="${h}">${t} ${arrow}</a>`).join('')}</div>
+      </div></article>`).join('')}
+  </div></section>`);
+}
+
+function certsPage() {
+  return frame('certifications', `<section class="sec tight" style="padding-top:10px"><div class="wrap">
+    <div class="grid">${certs.map(c => `<div class="box cert reveal"><div class="lg" style="background:#fff">${logo(c.logo, c.by)}</div><div><h3 style="font-size:19px">${c.title}</h3><p class="org" style="margin:4px 0 0">${c.by}</p><time>${c.time}</time></div></div>`).join('')}</div>
+  </div></section>`);
+}
+
+const EMAIL = 'adarshbhyd@gmail.com';
+function contactPage() {
+  return frame('contact', `<section class="sec tight" style="padding-top:10px"><div class="wrap ctgrid">
+    <form class="compose reveal" id="compose" novalidate>
+      <div class="cbar"><i></i><i></i><i></i><span>New message</span></div>
+      <label class="crow"><span>To</span><input value="Adarsh Balaji &lt;${EMAIL}&gt;" readonly tabindex="-1" aria-label="To"></label>
+      <label class="crow"><span>From</span><input name="name" required autocomplete="name" placeholder="Your name"></label>
+      <label class="crow"><span>Reply to</span><input name="email" type="email" required autocomplete="email" placeholder="you@company.com"></label>
+      <label class="crow"><span>Subject</span><input name="_subject" required placeholder="Summer 2027 internship" value="Let’s connect"></label>
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+      <textarea name="message" required rows="7" placeholder="Hi Adarsh, …" aria-label="Message"></textarea>
+      <div class="cfoot"><button class="pill solid" type="submit" id="send">Send ${icon('mail', 16)}</button><p id="cstat" aria-live="polite"></p></div>
+    </form>
+    <div class="cside reveal">
+      <figure class="me-sit portrait"><img src="img/me/seated.webp" alt="Adarsh Balaji sitting on a stool in a navy suit" width="780" height="1768" loading="lazy" decoding="async"></figure>
+      <div class="clinks">
+        <button class="pill" type="button" id="copyEmail">${EMAIL} <span aria-hidden="true">⧉</span></button>
+        <a class="pill" href="https://www.linkedin.com/in/theadarshbalaji/" target="_blank" rel="noopener">LinkedIn ${ico.ext}</a>
+        <a class="pill" href="${GH}" target="_blank" rel="noopener">GitHub ${ico.ext}</a>
+        <a class="pill" href="${RESUME}" target="_blank" rel="noopener">Résumé ↓</a>
+        <p class="copy" id="copyMsg" aria-live="polite"></p>
+      </div>
+    </div>
+  </div></section>`);
+}
+
+const notFound = () => `<section class="shead"><div class="wrap"><a class="back" href="#/">← Home</a><h1 class="title">Lost in space.</h1><p class="lede">That page doesn’t exist.</p></div></section>`;
 
 // ---------- router + "travel" transitions ----------
-const routes = [[/^#?\/?$/, home, 'home', 0], [/^#\/work$/, work, 'work', 1], [/^#\/work\/([\w-]+)$/, project, 'work', 2], [/^#\/experience$/, experience, 'experience', 1], [/^#\/about$/, about, 'about', 1], [/^#\/contact$/, contact, 'contact', 1]];
-const ORDER = { home: 0, work: 1, experience: 2, about: 3, contact: 4 };
+const routes = [[/^#?\/?$/, home, 'home', 0], [/^#\/projects$/, projectsPage, 'projects', 1], [/^#\/projects\/([\w-]+)$/, project, 'projects', 2], [/^#\/work$/, workPage, 'work', 1], [/^#\/education$/, educationPage, 'education', 1], [/^#\/leadership$/, leadershipPage, 'leadership', 1], [/^#\/letters$/, lettersPage, 'letters', 1], [/^#\/certifications$/, certsPage, 'certifications', 1], [/^#\/contact$/, contactPage, 'contact', 1]];
+const ORDER = Object.fromEntries([['home', 0], ...SECTIONS.map((x, i) => [x.id, i + 1])]);
+// old links keep working
+const LEGACY = [[/^#\/work\/([\w-]+)$/, m => `#/projects/${m[1]}`], [/^#\/experience$/, () => '#/work'], [/^#\/about$/, () => '#/leadership']];
 const stars = createStars($('#stars'));
 let first = true, lastDepth = 0, lastNav = 'home', clickedSlug = null, pendingJump = null;
 addEventListener('click', e => { const j = e.target.closest('[data-jump]'); pendingJump = j ? j.dataset.jump : null; if (j && location.hash === j.getAttribute('href')) { e.preventDefault(); jumpTo(j.dataset.jump); } }, true);
@@ -169,11 +235,12 @@ function jumpTo(id) { const t = document.getElementById('job-' + id); if (!t) re
 addEventListener('click', e => { const c = e.target.closest('a.card[data-slug]'); clickedSlug = c ? c.dataset.slug : null; if (c) c.querySelector('h3').style.viewTransitionName = 'ptitle'; }, true);
 
 function route() {
+  for (const [re, to] of LEGACY) { const m = location.hash.match(re); if (m) { history.replaceState(null, '', to(m)); break; } }
   const h = location.hash || '#/';
   let html = notFound(), nav = '', depth = 1, slug = null;
   for (const [re, fn, n, d] of routes) { const m = h.match(re); if (m) { html = fn(m[1]); nav = n; depth = d; slug = m[1] || null; break; } }
   const pr = slug && projects.find(x => x.slug === slug);
-  const title = pr ? pr.title : nav ? nav[0].toUpperCase() + nav.slice(1) : 'Not found';
+  const title = pr ? pr.title : nav === 'home' ? 'Home' : (SECTIONS.find(x => x.id === nav)?.n || 'Not found');
   // direction: deeper / further right in the menu = forward; back up or left = backward
   const forward = depth !== lastDepth ? depth > lastDepth : (ORDER[nav] ?? 0) >= (ORDER[lastNav] ?? 0);
   const swap = () => {
@@ -212,6 +279,8 @@ function hydrate() {
   chips.forEach(b => b.addEventListener('click', () => { chips.forEach(c => c.setAttribute('aria-pressed', c === b)); const f = b.dataset.f; $$('#cards .card').forEach(c => { c.hidden = f !== 'all' && c.dataset.tag !== f; }); }));
   $$('[data-scroll]', app).forEach(b => b.addEventListener('click', () => { const t = $(b.dataset.scroll); if (!t) return; t.classList.add('in'); t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); t.querySelector('video')?.focus({ preventScroll: true }); }));
   $('#copyEmail')?.addEventListener('click', async () => { const m = $('#copyMsg'); try { await navigator.clipboard.writeText('adarshbhyd@gmail.com'); m.textContent = 'Copied to your clipboard.'; } catch { m.textContent = 'Email: adarshbhyd@gmail.com'; } });
+  const form = $('#compose'); if (form) form.addEventListener('submit', sendMail);
+  $$('.hub .tile', app).forEach((t, i, all) => t.addEventListener('keydown', e => { const cols = getComputedStyle(t.parentElement).gridTemplateColumns.split(' ').length; const d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: cols, ArrowUp: -cols }[e.key]; if (d) { e.preventDefault(); all[Math.max(0, Math.min(all.length - 1, i + d))].focus(); } }));
   $$('.zoom', app).forEach(b => b.addEventListener('click', () => openLightbox(b.dataset.src, b.dataset.cap, b)));
   if (matchMedia('(hover:hover)').matches && !reduce) {
     $$('.tilt', app).forEach(el => { el.addEventListener('pointermove', e => { const b = el.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height; el.style.setProperty('--mx', `${x * 100}%`); el.style.setProperty('--my', `${y * 100}%`); el.style.transform = `perspective(900px) rotateX(${(.5 - y) * 6}deg) rotateY(${(x - .5) * 8}deg) translateY(-4px)`; }); el.addEventListener('pointerleave', () => { el.style.transform = ''; }); });
@@ -228,7 +297,26 @@ function openLightbox(src, cap, from) {
 }
 lb.addEventListener('click', e => { if (e.target === lb || e.target.closest('button')) lb.close(); });
 
-addEventListener('scroll', () => { $('.top').classList.toggle('solid', scrollY > 30); const h = document.documentElement.scrollHeight - innerHeight; prog.style.width = location.hash.startsWith('#/work/') && h > 0 ? `${scrollY / h * 100}%` : '0'; }, { passive: true });
+addEventListener('scroll', () => { $('.top').classList.toggle('solid', scrollY > 30); const h = document.documentElement.scrollHeight - innerHeight; prog.style.width = location.hash.startsWith('#/projects/') && h > 0 ? `${scrollY / h * 100}%` : '0'; }, { passive: true });
+
+// number keys open sections from home
+addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey || e.altKey || /input|textarea/i.test(e.target.tagName)) return; const n = +e.key; if ((location.hash || '#/').match(/^#?\/?$/) && n >= 1 && n <= SECTIONS.length) location.hash = '#/' + SECTIONS[n - 1].id; if (e.key === 'Escape' && !$('#lightbox').open && location.hash.length > 2) location.hash = location.hash.startsWith('#/projects/') ? '#/projects' : '#/'; });
+
+async function sendMail(e) {
+  e.preventDefault();
+  const f = e.target, st = $('#cstat'), btn = $('#send');
+  if (!f.checkValidity()) { st.textContent = 'Please add your name, a valid email and a message.'; f.reportValidity(); return; }
+  const d = Object.fromEntries(new FormData(f)); if (d._honey) return;
+  btn.disabled = true; st.textContent = 'Sending…';
+  const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(d._subject)}&body=${encodeURIComponent(d.message + '\n\n— ' + d.name + ' (' + d.email + ')')}`;
+  try {
+    const r = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ name: d.name, email: d.email, _subject: d._subject, message: d.message, _template: 'table', _captcha: 'false' }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || 'failed');
+    f.reset(); st.innerHTML = 'Sent. Thanks, I’ll get back to you soon.';
+  } catch { st.innerHTML = `Couldn’t send from here right now. <a href="${mailto}">Open it in your mail app</a> instead.`; }
+  btn.disabled = false;
+}
 
 addEventListener('hashchange', route);
 route();

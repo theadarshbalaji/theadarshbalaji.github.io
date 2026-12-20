@@ -269,14 +269,14 @@ function tree(canvas) {
   S.tick = t => { leaves.forEach((l, k) => l.scale.setScalar(1 + .3 * Math.max(0, Math.sin(t * 2 - k * .6)))); vote.rotation.set(t, t * .6, 0); };
   S.start(); return S;
 }
-function graph(canvas) {
+function graph(canvas, names = [['You', '“Raining in Hyderabad?”'], ['Chat client', 'finds the city'], ['MCP server', 'get_weather tool'], ['OpenWeather', 'live data']], result = '“Clear sky, 30°C”') {
   const S = stage(canvas, { pos: [0, 2, 18.5] });
   const pts = [[-5.2, 0, 0], [-1.8, 1.1, 0], [1.8, -1.1, 0], [5.2, 0, 0]].map(p => new THREE.Vector3(...p));
-  const cols = [0xf5f5f5, 0x22d3ee, 0xa78bfa, 0xfacc15], names = [['You', '“Raining in Hyderabad?”'], ['Chat client', 'finds the city'], ['MCP server', 'get_weather tool'], ['OpenWeather', 'live data']];
+  const cols = [0xf5f5f5, 0x22d3ee, 0xa78bfa, 0xfacc15];
   pts.forEach((p, i) => { const m = new THREE.Mesh(i === 2 ? new THREE.OctahedronGeometry(.7) : i === 3 ? new THREE.SphereGeometry(.7, 24, 16) : new THREE.BoxGeometry(.9, .9, .9), new THREE.MeshStandardMaterial({ color: cols[i], roughness: .4 })); m.position.copy(p); S.pivot.add(m); S.pivot.add(at(label(names[i][0], { color: '#' + cols[i].toString(16).padStart(6, '0'), sub: names[i][1], scale: .75 }), p.x, p.y + (i % 2 ? 1.4 : -1.4))); });
   const curve = new THREE.CatmullRomCurve3(pts); S.pivot.add(line(curve.getPoints(100), S.ink(new THREE.LineBasicMaterial({ transparent: true, opacity: .3 }))));
   const pk = Array.from({ length: 4 }, () => { const m = new THREE.Mesh(new THREE.SphereGeometry(.1, 10, 10), S.acc(glow())); S.pivot.add(m); return m; });
-  S.pivot.add(at(label('“Clear sky, 30°C”', { color: '#4ade80', scale: .7 }), -3.2, -2.6));
+  S.pivot.add(at(label(result, { color: '#4ade80', scale: .7 }), -3.2, -2.6));
   S.tick = t => pk.forEach((m, i) => { let k = (t * .2 + i / 4) % 2; k = k > 1 ? 2 - k : k; m.position.copy(curve.getPointAt(k)); });
   S.start(); return S;
 }
@@ -304,6 +304,8 @@ function badminton(canvas) {
   S.start(); return S;
 }
 
-const map = { 'drone-gap': droneGap, 'drone-radar': droneRadar, 'drone-terrace': droneTerrace, robot, chip, cores, rack, db, tree, graph, badminton };
+const market = c => graph(c, [['Wholesaler', 'bulk stock'], ['Retailer', 'restocks · sells'], ['placeOrder', 'one transaction'], ['Customer', 'nearby shops']], 'stock never goes negative');
+const agent = c => graph(c, [['GitHub repo', 'manifests · PRs · commits'], ['Fetcher', 'LLM-ready bundle'], ['Bedrock', 'Mistral 7B'], ['DynamoDB', 'report history']], '“Health score: 92/100”');
+const map = { market, agent, 'drone-gap': droneGap, 'drone-radar': droneRadar, 'drone-terrace': droneTerrace, robot, chip, cores, rack, db, tree, graph, badminton };
 export function mountScene(canvas, kind) { return (map[kind] || graph)(canvas); }
 export function mountHero(canvas, style) { return hero(canvas, style); }
