@@ -1,7 +1,7 @@
-import { projects, jobs, leadership, certs, education, GH } from './data.js?v=1797742080';
-import { mountScene, mountHero } from './scenes.js?v=1797742080';
-import { mountDemo } from './demos.js?v=1797742080';
-import { createStars } from './stars.js?v=1797742080';
+import { projects, jobs, leadership, certs, education, GH } from './data.js?v=1797742853';
+import { mountScene, mountHero } from './scenes.js?v=1797742853';
+import { mountDemo } from './demos.js?v=1797742853';
+import { createStars } from './stars.js?v=1797742853';
 const RESUME = 'Adarsh_Balaji_Resume.pdf';
 const DEFAULT_ACC = '#22d3ee';
 const CAT_ACC = { hw: '#ff9f43', sw: '#22d3ee' };
@@ -132,7 +132,7 @@ function about() {
   const bad = leadership.find(l => /Badminton/.test(l.title)), rest = leadership.filter(l => l !== bad);
   return `<section class="sec" style="padding-top:150px"><div class="wrap">
     <p class="kicker">About</p><h1 class="title">Beyond the code.</h1>
-    <p class="lede">I’m a junior in Computer Engineering at Iowa State, with a minor in Cyber-Physical Systems, and I started at BITS Pilani through the 2+2 program. Outside the lab, you’ll find me leading, volunteering or on the badminton court.</p>
+    <p class="lede">I’m a junior in Computer Engineering at Iowa State, with a minor in Cyber-Physical Systems, and I started at BITS Pilani through the 2+2 program. Outside the lab, you’ll find me on the badminton court.</p>
   </div></section>
   <section class="sec tight"><div class="wrap"><h2 class="title reveal" style="font-size:clamp(28px,3vw,40px)">Education</h2>
     <div class="grid two">${education.map(e => `<div class="box edu reveal"><div class="lg" style="background:#fff">${logo(e.logo, e.org)}</div><div><h3>${e.title}</h3><p class="org">${e.org}</p><p>${e.text}</p></div></div>`).join('')}</div></div></section>
