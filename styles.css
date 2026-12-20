@@ -762,3 +762,13 @@ kbd{font:600 12px Inter,system-ui,sans-serif;padding:2px 7px;border-radius:6px;b
 .otool{padding:14px 18px}
 .orow{min-height:54px}
 .ostat:empty{display:none}
+/* about photos: bento */
+.ha-pics.bento{grid-template-columns:1.05fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));height:min(560px,72vw);max-width:760px}
+.bento figure{position:relative;overflow:hidden;border-radius:20px;border:1px solid var(--line)}
+.bento figure:first-child{grid-row:span 2}
+.bento img{height:100%;aspect-ratio:auto;border:0;border-radius:0;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.bento figure:hover img{transform:scale(1.04)}
+.bento figure:nth-child(3) img{object-position:center 30%}
+.bento figcaption{position:absolute;left:0;right:0;bottom:0;margin:0;padding:28px 16px 12px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font-size:13px;font-weight:600}
+@media(max-width:600px){.ha-pics.bento{grid-template-columns:repeat(2,minmax(0,1fr));height:110vw}.bento figure:last-child{display:block}}
+.bento figure:nth-child(2) img{object-position:center 20%}
