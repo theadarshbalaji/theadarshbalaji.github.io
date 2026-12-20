@@ -1,7 +1,7 @@
-import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797789151';
-import { mountScene, mountHero } from './scenes.js?v=1797789151';
-import { mountDemo } from './demos.js?v=1797789151';
-import { createStars } from './stars.js?v=1797789151';
+import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797789406';
+import { mountScene, mountHero } from './scenes.js?v=1797789406';
+import { mountDemo } from './demos.js?v=1797789406';
+import { createStars } from './stars.js?v=1797789406';
 const RESUME = 'Adarsh_Balaji_Resume.pdf';
 const DEFAULT_ACC = '#22d3ee';
 const CAT_ACC = { hw: '#ff9f43', sw: '#22d3ee' };
@@ -42,7 +42,7 @@ const SECTIONS = [
   { id: 'leadership', n: 'Beyond engineering', icon: 'flag', title: 'Leading, serving, competing.', lede: 'Leading teams, representing my cohort and competing on the badminton court.' },
   { id: 'certifications', n: 'Certifications', icon: 'badge', title: 'Certifications.', lede: 'Coursework I’ve taken on beyond the degree.' },
   { id: 'letters', n: 'Letters', icon: 'quote', title: 'In their words.', lede: 'What the people I’ve worked for say about my work.' },
-  { id: 'contact', n: 'Contact', icon: 'mail', title: 'Let’s build something real.', lede: 'Open to Summer 2027 internships and new opportunities. Write to me right here and it lands in my inbox.' },
+  { id: 'contact', n: 'Contact', icon: 'mail', title: 'Let’s build something real.', lede: 'Open to Summer 2027 internships and new opportunities. The fastest way to reach me is email.' },
 ];
 const IC = {
   grid: '<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',
@@ -90,7 +90,6 @@ function homeAbout() {
         <div class="stext">${html}</div></div>`).join('')}</div>
     </div>
     <nav class="ha-nav" aria-label="Sections"><p class="sk">Explore</p>${SECTIONS.map((x, i) => `<a href="#/${x.id}"><span class="tn">${String(i + 1).padStart(2, '0')}</span><b>${x.n}</b><span class="go" aria-hidden="true">→</span></a>`).join('')}
-      <div class="ha-links"><a href="${RESUME}" target="_blank" rel="noopener">Résumé ↓</a><a href="https://www.linkedin.com/in/theadarshbalaji/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="${GH}" target="_blank" rel="noopener">GitHub ↗</a></div>
     </nav>
   </div></section>`;
 }
@@ -262,25 +261,12 @@ function certsPage() {
 const EMAIL = 'adarshbhyd@gmail.com';
 function contactPage() {
   return frame('contact', `<section class="sec tight" style="padding-top:10px"><div class="wrap ctgrid">
-    <form class="compose ol reveal" id="compose" novalidate>
-      <div class="otool"><button class="osend" type="submit" id="send">${icon('mail', 15)} Send</button><button class="odisc" type="reset">Discard</button><span class="otitle">New message</span></div>
-      <div class="orow"><span>To</span><span class="ochip"><i>AB</i>Adarsh Balaji</span></div>
-      <label class="orow"><span>From</span><input name="name" required autocomplete="name" placeholder="Your name"></label>
-      <label class="orow"><span>Subject</span><input name="_subject" required placeholder="Add a subject"></label>
-      <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
-      <textarea name="message" required rows="9" placeholder="Hi Adarsh,&#10;&#10;" aria-label="Message"></textarea>
-      <p id="cstat" class="ostat" aria-live="polite"></p>
-    </form>
-    <div class="cside reveal">
-      <figure class="me-sit portrait"><img src="img/me/seated.webp" alt="Adarsh Balaji sitting on a stool in a navy suit" width="780" height="1768" loading="lazy" decoding="async"></figure>
-      <div class="clinks">
-        <button class="pill" type="button" id="copyEmail">${EMAIL} <span aria-hidden="true">⧉</span></button>
-        <a class="pill" href="https://www.linkedin.com/in/theadarshbalaji/" target="_blank" rel="noopener">LinkedIn ${ico.ext}</a>
-        <a class="pill" href="${GH}" target="_blank" rel="noopener">GitHub ${ico.ext}</a>
-        <a class="pill" href="${RESUME}" target="_blank" rel="noopener">Résumé ↓</a>
-        <p class="copy" id="copyMsg" aria-live="polite"></p>
-      </div>
+    <div class="cmain reveal">
+      <a class="mailbig" href="mailto:${EMAIL}"><span class="mi">${icon('mail', 26)}</span><span><small>Email me</small><b>${EMAIL}</b></span><span class="go" aria-hidden="true">↗</span></a>
+      <p class="cnote">Opens your email app with my address already filled in.</p>
+      <div class="clinks"><button class="pill" type="button" id="copyEmail">Copy email <span aria-hidden="true">⧉</span></button><p class="copy" id="copyMsg" aria-live="polite"></p></div>
     </div>
+    <figure class="me-sit portrait cside"><img src="img/me/seated.webp" alt="Adarsh Balaji sitting on a stool in a navy suit" width="780" height="1768" loading="lazy" decoding="async"></figure>
   </div></section>`);
 }
 
@@ -343,7 +329,6 @@ function hydrate() {
   $$('[data-scroll]', app).forEach(b => b.addEventListener('click', () => { const t = $(b.dataset.scroll); if (!t) return; t.classList.add('in'); t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); t.querySelector('video')?.focus({ preventScroll: true }); }));
   $('#copyEmail')?.addEventListener('click', async () => { const m = $('#copyMsg'); try { await navigator.clipboard.writeText('adarshbhyd@gmail.com'); m.textContent = 'Copied to your clipboard.'; } catch { m.textContent = 'Email: adarshbhyd@gmail.com'; } });
   const hp = $('.ht-pic img', app); $$('.ht-list .tile', app).forEach(t => ['pointerenter', 'focus'].forEach(ev => t.addEventListener(ev, () => { hp.src = t.dataset.pic; hp.parentElement.classList.add('on'); })));
-  const form = $('#compose'); if (form) form.addEventListener('submit', sendMail);
   $$('.hub .tile', app).forEach((t, i, all) => t.addEventListener('keydown', e => { const cols = getComputedStyle(t.parentElement).gridTemplateColumns.split(' ').length; const d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: cols, ArrowUp: -cols }[e.key]; if (d) { e.preventDefault(); all[Math.max(0, Math.min(all.length - 1, i + d))].focus(); } }));
   $$('.zoom', app).forEach(b => b.addEventListener('click', () => openLightbox(b.dataset.src, b.dataset.cap, b)));
   if (matchMedia('(hover:hover)').matches && !reduce) {

@@ -810,3 +810,18 @@ kbd{font:600 12px Inter,system-ui,sans-serif;padding:2px 7px;border-radius:6px;b
 /* logo boxes: never overflow their column */
 .job .lg{width:100%;max-width:150px;height:auto;aspect-ratio:3/2;padding:14px;box-sizing:border-box}
 .lrel .sk{margin:0 0 10px}
+/* header icons */
+.hdr{display:flex;align-items:center;gap:8px}
+.hic{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);color:var(--ink);transition:border-color .25s,background .25s,transform .25s}
+.hic:hover,.hic:focus-visible{border-color:transparent;background:linear-gradient(#000,#000) padding-box,var(--grad) border-box;transform:translateY(-2px);outline:none}
+@media(max-width:420px){.hic{width:36px;height:36px}.hdr{gap:6px}}
+/* contact */
+.cmain{align-self:center;display:grid;gap:16px}
+.mailbig{display:flex;align-items:center;gap:18px;padding:26px 28px;border-radius:22px;border:1px solid var(--line);background:var(--card);text-decoration:none;transition:border-color .25s,background .25s,transform .25s}
+.mailbig:hover,.mailbig:focus-visible{border-color:transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--grad) border-box;transform:translateY(-3px);outline:none}
+.mailbig .mi{display:grid;place-items:center;width:58px;height:58px;border-radius:16px;background:var(--grad);color:#000;flex:none}
+.mailbig small{display:block;color:var(--mute);font-size:13px;font-weight:600}
+.mailbig b{display:block;font:700 clamp(20px,2.4vw,30px) "Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.02em;word-break:break-all}
+.mailbig .go{margin-left:auto;color:var(--mute);font-size:22px}
+.cnote{color:var(--mute);font-size:14px}
+.cside.me-sit.portrait{height:min(60vh,560px)}
