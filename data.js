@@ -401,7 +401,7 @@ export const leadership = [
     points: ['Led a five-person team from concept to a validated courier robot, owning the system architecture, the timeline and full-system integration.', 'Wrote the robot’s low-level C drivers and brought firmware, sensors and the operator app together.'],
     link: '#/projects/cyclops', linkLabel: 'See Cyclops', photo: ['../cyclops/cybot', 'CyBot'] },
   { stat: '950 ns', statLabel: 'response time we shipped in hardware', title: 'Team Lead · LoadSense', org: 'AMD × IEEE FPGA Hackathon', time: 'Feb – Apr 2026',
-    points: ['Led a two-person team that took an FPGA energy controller from a blank page to working, timing-verified hardware.', 'Owned the neural network and RTL design, plus the final technical report.'],
+    points: ['Led a two-person team that took an FPGA energy controller from a blank page to working, timing-verified hardware.', 'Together we trained the neural network, wrote it in Verilog for a Kintex-7 FPGA and verified it in Vivado timing simulation.'],
     link: '#/projects/loadsense', linkLabel: 'See LoadSense', photo: ['loadsense_team', 'With my LoadSense teammate'] },
   { stat: '1st', statLabel: 'Iowa Open 2026', title: 'Competitive Badminton', org: 'BITS Pilani University Team · Iowa State Badminton Club', time: 'Aug 2024 – Present',
     points: ['Men’s Singles gold at the 2026 Iowa Open.', 'Medals for BITS Pilani at ARENA ’26, plus 2nd and 3rd place team podiums at intercollegiate tournaments.', 'Former state and national-level player in India, with 5+ years of high-performance training.'],
