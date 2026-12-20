@@ -690,3 +690,13 @@ kbd{font:600 12px Inter,system-ui,sans-serif;padding:2px 7px;border-radius:6px;b
 .hs-where{color:var(--mute);font-size:15px;margin-bottom:26px}
 .hs-l .avail{margin:0}
 .hs-focus{font-size:clamp(19px,1.6vw,23px);max-width:28ch}
+/* contact form, clean */
+.compose{padding:28px;display:grid;gap:18px;border-radius:24px}
+.frow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.fld{display:grid;gap:8px}
+.fld span{font-size:13px;font-weight:600;color:var(--mute)}
+.compose .fld input,.compose .fld textarea{min-height:0;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#080808;transition:border-color .2s}
+.compose .fld textarea{min-height:180px}
+.compose .fld input:focus,.compose .fld textarea:focus{border-color:#555}
+.compose .cfoot{padding:0;border:0}
+@media(max-width:600px){.frow{grid-template-columns:minmax(0,1fr)}.compose{padding:20px}}

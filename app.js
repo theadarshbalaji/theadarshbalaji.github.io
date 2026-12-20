@@ -1,7 +1,7 @@
-import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797786911';
-import { mountScene, mountHero } from './scenes.js?v=1797786911';
-import { mountDemo } from './demos.js?v=1797786911';
-import { createStars } from './stars.js?v=1797786911';
+import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797786977';
+import { mountScene, mountHero } from './scenes.js?v=1797786977';
+import { mountDemo } from './demos.js?v=1797786977';
+import { createStars } from './stars.js?v=1797786977';
 const RESUME = 'Adarsh_Balaji_Resume.pdf';
 const DEFAULT_ACC = '#22d3ee';
 const CAT_ACC = { hw: '#ff9f43', sw: '#22d3ee' };
@@ -72,7 +72,6 @@ function homeSplit() {
     <div class="hs-l">
       <h1 class="hs-name">Adarsh Balaji</h1>
       <p class="hs-focus">Embedded systems, controls and automation, with the software that ties them together.</p>
-      <p class="hs-where">Computer Engineering · Iowa State University</p>
       <p class="avail"><i aria-hidden="true"></i>Open to Summer 2027 internships</p>
     </div>
     <figure class="hs-me"><img src="img/me/standing.webp" alt="Adarsh Balaji in a navy suit, arms crossed" decoding="async" fetchpriority="high"></figure>
@@ -230,14 +229,11 @@ const EMAIL = 'adarshbhyd@gmail.com';
 function contactPage() {
   return frame('contact', `<section class="sec tight" style="padding-top:10px"><div class="wrap ctgrid">
     <form class="compose reveal" id="compose" novalidate>
-      <div class="cbar"><i></i><i></i><i></i><span>New message</span></div>
-      <label class="crow"><span>To</span><input value="Adarsh Balaji &lt;${EMAIL}&gt;" readonly tabindex="-1" aria-label="To"></label>
-      <label class="crow"><span>From</span><input name="name" required autocomplete="name" placeholder="Your name"></label>
-      <label class="crow"><span>Reply to</span><input name="email" type="email" required autocomplete="email" placeholder="you@company.com"></label>
-      <label class="crow"><span>Subject</span><input name="_subject" required placeholder="Summer 2027 internship" value="Let’s connect"></label>
+      <div class="frow"><label class="fld"><span>Name</span><input name="name" required autocomplete="name" placeholder="Your name"></label>
+      <label class="fld"><span>Subject</span><input name="_subject" required placeholder="Summer 2027 internship"></label></div>
       <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
-      <textarea name="message" required rows="7" placeholder="Hi Adarsh, …" aria-label="Message"></textarea>
-      <div class="cfoot"><button class="pill solid" type="submit" id="send">Send ${icon('mail', 16)}</button><p id="cstat" aria-live="polite"></p></div>
+      <label class="fld"><span>Message</span><textarea name="message" required rows="7" placeholder="Hi Adarsh, …"></textarea></label>
+      <div class="cfoot"><button class="pill solid" type="submit" id="send">Send message ${icon('mail', 16)}</button><p id="cstat" aria-live="polite"></p></div>
     </form>
     <div class="cside reveal">
       <figure class="me-sit portrait"><img src="img/me/seated.webp" alt="Adarsh Balaji sitting on a stool in a navy suit" width="780" height="1768" loading="lazy" decoding="async"></figure>
@@ -337,12 +333,12 @@ addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey || e.altKey || /in
 async function sendMail(e) {
   e.preventDefault();
   const f = e.target, st = $('#cstat'), btn = $('#send');
-  if (!f.checkValidity()) { st.textContent = 'Please add your name, a valid email and a message.'; f.reportValidity(); return; }
+  if (!f.checkValidity()) { st.textContent = 'Please add your name, a subject and a message.'; f.reportValidity(); return; }
   const d = Object.fromEntries(new FormData(f)); if (d._honey) return;
   btn.disabled = true; st.textContent = 'Sending…';
-  const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(d._subject)}&body=${encodeURIComponent(d.message + '\n\n— ' + d.name + ' (' + d.email + ')')}`;
+  const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(d._subject)}&body=${encodeURIComponent(d.message + '\n\n— ' + d.name)}`;
   try {
-    const r = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ name: d.name, email: d.email, _subject: d._subject, message: d.message, _template: 'table', _captcha: 'false' }) });
+    const r = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ name: d.name, _subject: d._subject, message: d.message, _template: 'table', _captcha: 'false' }) });
     const j = await r.json().catch(() => ({}));
     if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || 'failed');
     f.reset(); st.innerHTML = 'Sent. Thanks, I’ll get back to you soon.';
