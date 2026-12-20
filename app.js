@@ -1,7 +1,7 @@
-import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797788199';
-import { mountScene, mountHero } from './scenes.js?v=1797788199';
-import { mountDemo } from './demos.js?v=1797788199';
-import { createStars } from './stars.js?v=1797788199';
+import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797788290';
+import { mountScene, mountHero } from './scenes.js?v=1797788290';
+import { mountDemo } from './demos.js?v=1797788290';
+import { createStars } from './stars.js?v=1797788290';
 const RESUME = 'Adarsh_Balaji_Resume.pdf';
 const DEFAULT_ACC = '#22d3ee';
 const CAT_ACC = { hw: '#ff9f43', sw: '#22d3ee' };
@@ -79,12 +79,12 @@ function homeAbout() {
       <div class="ha-bio">
         <p>I’m a Computer Engineering junior at Iowa State, minoring in Cyber-Physical Systems, and I started out at BITS Pilani through the 2+2 program.</p>
         <p>I like the part of engineering where software meets the physical world. I’ve written terrain-following firmware that flies on agricultural spray drones, put a neural network into FPGA logic, and I’m now building the sensing and control backbone for a hydroponics research lab.</p>
-        <p>Today I’m an AI Intern at Landus Cooperative and an undergraduate researcher at Iowa State’s Translational AI Center. Away from the bench, you’ll find me on the badminton court.</p>
+        <p>Today I’m an AI Intern at Landus Cooperative and an undergraduate researcher at Iowa State’s Translational AI Center. Away from my laptop, you’ll find me on the badminton court or hunting down the next great place to eat. I’m a big foodie.</p>
       </div>
-      <div class="ha-pics bento">
+      <div class="ha-pics row3">
         <figure><img src="img/photos/me_offclock.webp" alt="Adarsh in a black leather jacket, taking a mirror photo" loading="lazy" decoding="async"><figcaption>Off the clock</figcaption></figure>
         <figure><img src="img/photos/golden_hour.webp" alt="An orange sky over a quiet road at dusk" loading="lazy" decoding="async"><figcaption>Golden hour</figcaption></figure>
-        <figure><img src="img/photos/runner_up_trophy.webp" alt="Adarsh holding a badminton team trophy" loading="lazy" decoding="async"><figcaption>Court days</figcaption></figure>
+        <figure><img src="img/photos/court_days.webp" alt="Adarsh holding a badminton team trophy" loading="lazy" decoding="async"><figcaption>Court days</figcaption></figure>
       </div>
     </div>
     <nav class="ha-nav" aria-label="Sections"><p class="sk">Explore</p>${SECTIONS.map((x, i) => `<a href="#/${x.id}"><span class="tn">${String(i + 1).padStart(2, '0')}</span><b>${x.n}</b><span class="go" aria-hidden="true">→</span></a>`).join('')}
