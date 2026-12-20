@@ -402,3 +402,9 @@ html.rainbow .seg button[aria-pressed=true]{background:var(--grad);color:#000}
 html.rainbow .back:hover{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 html.rainbow .chips button[aria-pressed=true]:hover{background:var(--ink);border-color:var(--ink)}
 html.rainbow .gallery .zoom:hover{border-color:transparent;background:linear-gradient(#000,#000) padding-box,var(--grad) border-box}
+
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.roles a{justify-content:center;min-height:68px;font-size:clamp(17px,1.6vw,21px);border-radius:22px;gap:12px}
+.roles a i{width:11px;height:11px}
+@media(max-width:620px){.roles{grid-template-columns:minmax(0,1fr)}}
+.hero-name{font:700 clamp(26px,3vw,40px)/1.1 "Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.02em;margin-bottom:22px}

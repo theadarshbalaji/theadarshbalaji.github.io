@@ -38,7 +38,7 @@ function home() {
   return `
   <section class="hero">
     <div class="wrap">
-      <p class="kicker">Adarsh Balaji</p>
+      <p class="kicker hero-name">Adarsh Balaji</p>
       <h1><span class="line"><span>I build systems</span></span><span class="line"><span>that sense,</span></span><span class="line"><span><em>decide</em> and act.</span></span></h1>
       <p class="lede">I enjoy tackling real-world problems and taking the lead to bring ideas from concept to reality.</p>
       <div class="row"><a class="pill solid mag" href="#/work">See my work ${arrow}</a><a class="pill mag" href="${RESUME}" target="_blank" rel="noopener">Résumé ↓</a></div>
@@ -54,7 +54,6 @@ function home() {
     <div class="roles reveal">
       <a href="#/experience" style="--acc:#ff9f43"><i></i>AI Intern <em>@</em> Landus</a>
       <a href="#/experience" style="--acc:#a78bfa"><i></i>Research <em>@</em> TrAC</a>
-      <a href="#/about" style="--acc:#4ade80"><i></i>Engineering <em>@</em> Iowa State University &amp; BITS Pilani</a>
     </div>
   </div></section>
   <section class="sec"><div class="wrap">
