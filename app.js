@@ -1,7 +1,7 @@
-import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797797102';
-import { mountScene, mountHero } from './scenes.js?v=1797797102';
-import { mountDemo } from './demos.js?v=1797797102';
-import { createStars } from './stars.js?v=1797797102';
+import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797798049';
+import { mountScene, mountHero } from './scenes.js?v=1797798049';
+import { mountDemo } from './demos.js?v=1797798049';
+import { createStars } from './stars.js?v=1797798049';
 const RESUME = 'Adarsh_Balaji_Resume.pdf';
 const DEFAULT_ACC = '#22d3ee';
 const CAT_ACC = { hw: '#ff9f43', sw: '#22d3ee' };
@@ -77,7 +77,7 @@ const STORY = [
   ['court_days', 'Team runner-up with BITS Pilani', `<p>Away from my laptop, you’ll find me on the badminton court, where I won Men’s Singles gold at the 2026 Iowa Open, or hunting down the next great place to eat. I’m a big foodie.</p>`],
 ];
 function homeAbout() {
-  return `<section class="habout"><div class="wrap">
+  return `<section class="habout"><div class="wrap ha-solo">
     <div class="ha-main">
       <header class="ha-head">
         <img class="ha-face" src="img/photos/me_headshot.webp" alt="Adarsh Balaji" width="900" height="900" decoding="async" fetchpriority="high">
@@ -85,12 +85,13 @@ function homeAbout() {
           <p class="ha-role">Computer Engineering @ Iowa State · Embedded systems, sensing & controls · AI & business analytics @ Landus · Research @ TrAC</p>
           <p class="avail"><i aria-hidden="true"></i>Open to Summer 2027 internships</p></div>
       </header>
-      <div class="story">${STORY.map(([img, cap, html], i) => `<div class="srow2 reveal">
-        <div class="stext">${html}</div>
-        <figure class="sph s${i}"><img src="img/photos/${img}.webp" alt="${cap}" loading="${i ? 'lazy' : 'eager'}" decoding="async"><figcaption>${cap}</figcaption></figure></div>`).join('')}</div>
+      <div class="story">${STORY.map(([img, cap, html], i) => `<div class="srow3${i % 2 ? ' flip' : ''} reveal">
+        <figure class="sph3"><img src="img/photos/${img}.webp" alt="${cap}" loading="${i ? 'lazy' : 'eager'}" decoding="async"><figcaption>${cap}</figcaption></figure>
+        <div class="stext">${html}</div></div>`).join('')}</div>
+      <div class="more"><h2>Want to know more about me?</h2>
+        <nav class="morenav" aria-label="Sections">${SECTIONS.map(x => `<a href="#/${x.id}">${icon(x.icon, 18)}<b>${x.n}</b><span class="go" aria-hidden="true">→</span></a>`).join('')}</nav></div>
     </div>
-    <nav class="ha-nav" aria-label="Sections"><p class="sk">Explore</p>${SECTIONS.map((x, i) => `<a href="#/${x.id}"><b>${x.n}</b><span class="go" aria-hidden="true">→</span></a>`).join('')}
-    </nav>
+
   </div></section>`;
 }
 function homeSplit() {
