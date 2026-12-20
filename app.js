@@ -1,7 +1,8 @@
-import { projects, jobs, leadership, certs, education, GH } from './data.js?v=1797738519';
-import { mountScene, mountHero } from './scenes.js?v=1797738519';
-import { mountDemo } from './demos.js?v=1797738519';
-import { createStars } from './stars.js?v=1797738519';
+import { projects, jobs, leadership, certs, education, GH } from './data.js?v=1797739973';
+import { mountScene, mountHero } from './scenes.js?v=1797739973';
+import { mountDemo } from './demos.js?v=1797739973';
+import { mountAvatar } from './avatar.js?v=1797739973';
+import { createStars } from './stars.js?v=1797739973';
 const RESUME = 'Adarsh_Balaji_Resume.pdf';
 const DEFAULT_ACC = '#22d3ee';
 const CAT_ACC = { hw: '#ff9f43', sw: '#22d3ee' };
@@ -38,6 +39,7 @@ function home() {
   const feat = ['cyclops', 'loadsense', 'radar-latency'].map(s => projects.find(p => p.slug === s));
   return `
   <section class="hero">
+    <div class="me" aria-label="3D model of Adarsh, drag to turn"><canvas id="me3d" role="img" aria-label="3D model of Adarsh in a suit"></canvas><button type="button" class="spot-btn" id="spotBtn" aria-pressed="true"><i aria-hidden="true"></i><span>Spotlight on</span></button><span class="me-hint" aria-hidden="true">drag to turn</span></div>
     <div class="wrap">
       <p class="kicker hero-name">Adarsh Balaji</p>
       <h1><span class="line"><span>I build systems</span></span><span class="line"><span>that sense,</span></span><span class="line"><span><em>decide</em> and act.</span></span></h1>
@@ -145,12 +147,12 @@ function about() {
 }
 
 function contact() {
-  return `<section class="contact"><div class="wrap">
+  return `<section class="contact"><div class="wrap ctgrid"><div>
     <p class="kicker">Contact</p><h1>Let’s build<br>something <em>real</em>.</h1>
     <p class="lede">Open to internships and new opportunities.<br>Always happy to talk ideas, tech or badminton.</p>
     <div class="row"><button class="pill solid mag" type="button" id="copyEmail">adarshbhyd@gmail.com <span aria-hidden="true">⧉</span></button><a class="pill mag" href="https://www.linkedin.com/in/theadarshbalaji/" target="_blank" rel="noopener">LinkedIn ${ico.ext}</a><a class="pill mag" href="${GH}" target="_blank" rel="noopener">GitHub ${ico.ext}</a><a class="pill mag" href="${RESUME}" target="_blank" rel="noopener">Résumé ↓</a></div>
     <p class="copy" id="copyMsg" aria-live="polite">Click the email to copy it.</p>
-  </div></section>`;
+  </div><div class="me me-sit"><canvas id="sit3d" role="img" aria-label="3D model of Adarsh sitting on a stool"></canvas><span class="me-hint" aria-hidden="true">drag to turn</span></div></div></section>`;
 }
 
 const cta = (h, t, href, l) => `<div class="wrap"><div class="cta reveal"><div><h3>${h}</h3><p class="lede" style="font-size:16px;margin-top:6px">${t}</p></div><a class="pill solid mag" href="${href}">${l} ${arrow}</a></div></div>`;
@@ -201,6 +203,14 @@ function hydrate() {
   const hc = $('#hero3d'); if (hc) scenes.push(mountHero(hc, 'wave'));
   const pc = $('#p3d'); if (pc) { const p = projects.find(x => location.hash.endsWith('/' + x.slug)); scenes.push(mountScene(pc, p.scene)); }
   const bc = $('#bad3d'); if (bc) scenes.push(mountScene(bc, 'badminton'));
+  const mc = $('#me3d'); if (mc) {
+    const pr = mountAvatar(mc, { img: 'img/me/stand.webp', depth: 'img/me/stand_depth.png', height: 4.6, bulge: .22, spot: store.get('spot', 'on') === 'on' });
+    scenes.push({ dispose() { pr.then(a => a.dispose()); } });
+    const btn = $('#spotBtn'), sync = v => { btn.setAttribute('aria-pressed', v); btn.querySelector('span').textContent = v ? 'Spotlight on' : 'Spotlight off'; };
+    sync(store.get('spot', 'on') === 'on');
+    pr.then(av => btn.addEventListener('click', () => { const v = !av.spot; av.setSpot(v); sync(v); store.set('spot', v ? 'on' : 'off'); }));
+  }
+  const sc = $('#sit3d'); if (sc) { const pr = mountAvatar(sc, { img: 'img/me/sit.webp', depth: 'img/me/sit_depth.png', height: 4.4, bulge: .22, spot: true, maxTurn: .6 }); scenes.push({ dispose() { pr.then(a => a.dispose()); } }); }
   const dm = $('#demo'); if (dm) { const p = projects.find(x => location.hash.endsWith('/' + x.slug)); cleanups.push(mountDemo(dm, p.demo)); }
   const chips = $$('.chips button', app);
   chips.forEach(b => b.addEventListener('click', () => { chips.forEach(c => c.setAttribute('aria-pressed', c === b)); const f = b.dataset.f; $$('#cards .card').forEach(c => { c.hidden = f !== 'all' && c.dataset.tag !== f; }); }));

@@ -422,3 +422,24 @@ html.rainbow .chips button.cat-hw[aria-pressed=true],html.rainbow .chips button.
 .gallery figure.big .zoom{aspect-ratio:4/3;height:auto;min-height:0}
 .gallery .zoom{aspect-ratio:4/3}
 @media(max-width:640px){.gallery{grid-template-columns:minmax(0,1fr)}}
+
+/* 3D self-portrait */
+.hero .me{position:absolute;top:84px;bottom:20px;right:max(12px,calc((100vw - 1240px)/2));width:min(40vw,520px);z-index:0}
+.hero .wrap{z-index:1;pointer-events:none}.hero .wrap a,.hero .wrap button{pointer-events:auto}
+.me canvas{width:100%;height:100%;display:block}
+.spot-btn{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:10px;min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:rgba(10,10,10,.85);backdrop-filter:blur(8px);color:var(--ink);font:600 13px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.spot-btn i{width:28px;height:16px;border-radius:999px;background:#333;position:relative;transition:background .3s}
+.spot-btn i::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:transform .3s}
+.spot-btn[aria-pressed=true] i{background:var(--grad)}
+.spot-btn[aria-pressed=true] i::after{transform:translateX(12px)}
+.spot-btn:hover{border-color:transparent;background:linear-gradient(#0b0b0b,#0b0b0b) padding-box,var(--grad) border-box}
+.me-hint{position:absolute;right:6px;top:6px;font-size:12px;color:var(--mute);letter-spacing:.04em}
+@media(max-width:900px){.hero{flex-direction:column;align-items:stretch;padding-bottom:30px}.hero .me{position:relative;top:auto;bottom:auto;right:auto;width:100%;height:62vh;order:2}.hero .wrap{padding-top:110px}}
+/* contact with seated figure */
+.contact{place-items:stretch}
+.ctgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:30px;align-items:center;text-align:left}
+.ctgrid .row{justify-content:flex-start}.ctgrid .lede{margin-left:0}
+.me-sit{position:relative;height:min(78vh,640px)}
+@media(max-width:900px){.ctgrid{grid-template-columns:minmax(0,1fr);text-align:center}.ctgrid .row{justify-content:center}.ctgrid .lede{margin:22px auto 34px}.me-sit{height:60vh}}
+
+.hero .me canvas{-webkit-mask-image:none;mask-image:none}
