@@ -1,7 +1,7 @@
-import { projects, jobs, leadership, certs, education, GH } from './data.js?v=1797740919';
-import { mountScene, mountHero } from './scenes.js?v=1797740919';
-import { mountDemo } from './demos.js?v=1797740919';
-import { createStars } from './stars.js?v=1797740919';
+import { projects, jobs, leadership, certs, education, GH } from './data.js?v=1797741162';
+import { mountScene, mountHero } from './scenes.js?v=1797741162';
+import { mountDemo } from './demos.js?v=1797741162';
+import { createStars } from './stars.js?v=1797741162';
 const RESUME = 'Adarsh_Balaji_Resume.pdf';
 const DEFAULT_ACC = '#22d3ee';
 const CAT_ACC = { hw: '#ff9f43', sw: '#22d3ee' };
