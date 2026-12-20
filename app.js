@@ -1,7 +1,7 @@
-import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797788873';
-import { mountScene, mountHero } from './scenes.js?v=1797788873';
-import { mountDemo } from './demos.js?v=1797788873';
-import { createStars } from './stars.js?v=1797788873';
+import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797789069';
+import { mountScene, mountHero } from './scenes.js?v=1797789069';
+import { mountDemo } from './demos.js?v=1797789069';
+import { createStars } from './stars.js?v=1797789069';
 const RESUME = 'Adarsh_Balaji_Resume.pdf';
 const DEFAULT_ACC = '#22d3ee';
 const CAT_ACC = { hw: '#ff9f43', sw: '#22d3ee' };
@@ -10,6 +10,7 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const app = $('#app'), prog = $('.progress'), root = document.documentElement;
 const store = { get(k, d) { try { return localStorage.getItem(k) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tags = L => L ? `<span class="tags-ov" aria-hidden="true">${L.map(([x, y, t, side]) => `<span class="tg ${side === 'l' ? 'l' : ''}" style="left:${x}%;top:${y}%"><i></i><b>${t}</b></span>`).join('')}</span>` : '';
 const logo = (k, alt) => `<img src="logos/${k}.webp" alt="${alt}" loading="lazy" decoding="async">`;
 const arrow = '<span class="arr" aria-hidden="true">→</span>';
 const repoUrl = p => p.repoUrl || (p.repo ? `${GH}/${p.repo}` : '');
@@ -167,7 +168,7 @@ function projectsPage() {
 
 function section(s) {
   let b = '';
-  if (s.gallery) return `<section class="gal reveal"><h2 class="title" style="font-size:clamp(28px,3vw,40px)">${s.h}</h2><div class="gallery">${s.gallery.map(([f, cap]) => `<figure><button type="button" class="zoom" data-src="img/cyclops/${f}.webp" data-cap="${cap}" aria-label="Enlarge photo: ${cap}"><img src="img/cyclops/${f}.webp" alt="${cap}" loading="lazy" decoding="async"></button><figcaption>${cap}</figcaption></figure>`).join('')}</div></section>`;
+  if (s.gallery) return `<section class="gal reveal"><h2 class="title" style="font-size:clamp(28px,3vw,40px)">${s.h}</h2><div class="gallery">${s.gallery.map(([f, cap, L]) => `<figure><button type="button" class="zoom" data-src="img/cyclops/${f}.webp" data-cap="${cap}" aria-label="Enlarge photo: ${cap}"><img src="img/cyclops/${f}.webp" alt="${cap}" loading="lazy" decoding="async">${tags(L)}</button><figcaption>${cap}</figcaption></figure>`).join('')}</div></section>`;
   if (s.p && !s.flow) b += s.p.map(t => `<p>${t}</p>`).join('');
   if (s.flow) b += `<div class="flow">${s.flow.map((f, i) => `${i ? '<i>→</i>' : ''}<span class="${i === Math.floor(s.flow.length / 2) ? 'hl' : ''}">${f}</span>`).join('')}</div>` + (s.p ? s.p.map(t => `<p>${t}</p>`).join('') : '');
   if (s.steps) b += `<ol class="steps" style="margin:0;padding:0">${s.steps.map(([t, d]) => `<li><div><b>${t}</b>${d}</div></li>`).join('')}</ol>`;
@@ -189,7 +190,7 @@ function project(slug) {
     </section>
     <div class="facts reveal">${p.facts.map(([k, v]) => `<div><b>${k}</b><span>${v}</span></div>`).join('')}</div>
     <div class="tldr reveal"><h2>In one paragraph</h2><p>${p.tldr}</p></div>
-    ${p.photo ? `<figure class="pphoto reveal"><img src="img/photos/${p.photo[0]}.webp" alt="${p.photo[1]}" loading="lazy" decoding="async"><figcaption>${p.photo[1]}</figcaption></figure>` : ''}
+    ${p.photo ? `<figure class="pphoto reveal"><span class="lblwrap"><img src="img/photos/${p.photo[0]}.webp" alt="${p.photo[1]}" loading="lazy" decoding="async">${tags(p.photo[2])}</span><figcaption>${p.photo[1]}</figcaption></figure>` : ''}
     ${p.video ? `<section class="vid reveal" id="demo-video"><h2 class="title" style="font-size:clamp(28px,3vw,40px)">Watch it run</h2><div class="vframe"><video controls playsinline preload="metadata" poster="${p.poster}"><source src="${p.videoFile}" type="video/mp4">Your browser can’t play this video.</video></div></section>` : ''}
     ${p.demo ? '<section class="demo reveal" id="demo"></section>' : ''}
     ${p.sections.map(section).join('')}

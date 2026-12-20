@@ -13,7 +13,7 @@ export const projects = [
     facts: [['Role', 'Research assistant'], ['When', 'Dec 2026'], ['Where', 'TrAC · Iowa State'], ['Stack', 'three.js']],
     tldr: 'Cy4CEA is Iowa State’s indoor hydroponics testbed. Before building the first prototype, I turned the assembly guide, build spec and lab workplan into a web page where you step through the build in 3D and see exactly what gets added, and what has to pass, at each step.',
     live: 'https://theadarshbalaji.github.io/cy4cea-prototype-build/',
-    photo: ['rack_wide', 'The real rack in the Cy4CEA grow lab: NFT channels with the first seedlings under the lights'],
+    photo: ['rack_wide', 'The real rack in the Cy4CEA grow lab: NFT channels with the first seedlings under the lights', [[62, 14, 'LED grow lights', 'r'], [40, 27, 'Nutrient feed lines', 'r'], [27, 51, 'Seedlings', 'r'], [57, 77, 'NFT channels', 'r'], [3, 58, 'Aluminium rack frame', 'r']]],
     sections: [
       { h: 'Why build it', p: [
         'The first prototype is two NFT (nutrient film technique) cassettes on tier 3 of bay A1, holding 32 plants. The plan for it was spread across several documents: an assembly guide, a build spec, a lab workplan and an order list.',
@@ -39,7 +39,11 @@ export const projects = [
     facts: [['Team', '5 people · Team Cyclops'], ['When', 'Aug – Dec 2026'], ['Course', 'CprE 288 · Iowa State'], ['Hardware', 'iRobot CyBot · TM4C123']],
     tldr: 'Warehouse aisles hide hazards that change every shift. Cyclops carries parts across the floor so a person doesn’t have to walk it. An operator drives it from a laptop without ever seeing the floor, so the robot reports everything it senses and the control app turns that into a live map: pillars, carts, parts bins, holes in the floor and the boundary tape.',
     sections: [
-      { h: 'See it', gallery: [['cybot', 'The robot: an iRobot base carrying the TM4C123 LaunchPad, an LCD and a servo turret with IR and ultrasonic sensors'], ['cybot_arduino', 'Status lights: an Arduino UNO R4 shows red while Cyclops moves and green once it parks'], ['field', 'The test course: PVC pillars and carts, a hole in the floor and a taped boundary'], ['gui', 'The operator’s live map after a run to Bay 2, with every object and hazard the robot found']] },
+      { h: 'See it', gallery: [
+        ['cybot', 'The robot: an iRobot base carrying the TM4C123 LaunchPad, an LCD and a servo turret with IR and ultrasonic sensors', [[71, 12, 'IR + ultrasonic turret', 'l'], [52, 27, 'LCD status display', 'r'], [33, 41, 'Arduino UNO R4', 'l'], [19, 21, 'Status LEDs', 'l'], [44, 59, 'TM4C123 LaunchPad', 'r'], [30, 86, 'iRobot base', 'r']]],
+        ['cybot_arduino', 'Status lights: an Arduino UNO R4 shows red while Cyclops moves and green once it parks', [[43, 16, 'LCD: live robot state', 'r'], [20, 38, 'Green: parked', 'r'], [25, 61, 'Red: moving', 'r'], [57, 57, 'Arduino UNO R4 WiFi', 'r'], [85, 70, 'TM4C123', 'l']]],
+        ['field', 'The test course: PVC pillars and carts, a hole in the floor and a taped boundary', [[48, 74, 'Cyclops', 'r'], [42, 26, 'Hole in the floor', 'r'], [40, 9, 'Support pillars', 'r'], [66, 21, 'Equipment cart', 'l'], [41, 57, 'Parts bin', 'l'], [87, 70, 'Boundary tape', 'l']]],
+        ['gui', 'The operator’s live map after a run to Bay 2, with every object and hazard the robot found', [[73, 22, 'Parked at Bay 2', 'l'], [54, 50, 'Hole, found by floor sensors', 'r'], [59, 78, 'Objects sorted by width', 'r'], [17, 9, 'Live telemetry', 'r'], [8, 82, 'Drive controls', 'r']]]] },
       { h: 'The problem', p: [
         'Warehousing injury rates run at more than twice the national average, and many accidents come from hazards that move between shifts: a hatch left open, a cart parked in an aisle. People watching out for them often react too late.',
         'Our answer: take the person out of the aisle. A robot travels instead, and its sensors, not someone’s memory of the floor, find the hazards.' ] },
