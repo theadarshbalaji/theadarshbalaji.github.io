@@ -1,7 +1,7 @@
-import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797789406';
-import { mountScene, mountHero } from './scenes.js?v=1797789406';
-import { mountDemo } from './demos.js?v=1797789406';
-import { createStars } from './stars.js?v=1797789406';
+import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797789554';
+import { mountScene, mountHero } from './scenes.js?v=1797789554';
+import { mountDemo } from './demos.js?v=1797789554';
+import { createStars } from './stars.js?v=1797789554';
 const RESUME = 'Adarsh_Balaji_Resume.pdf';
 const DEFAULT_ACC = '#22d3ee';
 const CAT_ACC = { hw: '#ff9f43', sw: '#22d3ee' };
@@ -143,7 +143,7 @@ function home() {
 }
 
 // shared section frame: back to home, numbered header, prev/next between sections
-function frame(id, body) {
+function frame(id, body, nav = true) {
   const k = SECTIONS.findIndex(x => x.id === id), x = SECTIONS[k], prev = SECTIONS[k - 1], next = SECTIONS[k + 1];
   return `<section class="shead"><div class="wrap">
     <a class="back" href="#/">← Home</a>
@@ -151,10 +151,10 @@ function frame(id, body) {
     <h1 class="title">${x.title}</h1><p class="lede">${x.lede}</p>
   </div></section>
   ${body}
-  <div class="wrap"><nav class="snav" aria-label="Sections">
+  ${nav ? `<div class="wrap"><nav class="snav" aria-label="Sections">
     ${prev ? `<a href="#/${prev.id}"><small>← ${String(k).padStart(2, '0')}</small><b>${prev.n}</b></a>` : `<a href="#/"><small>←</small><b>Home</b></a>`}
     ${next ? `<a href="#/${next.id}" class="nx"><small>${String(k + 2).padStart(2, '0')} →</small><b>${next.n}</b></a>` : `<a href="#/" class="nx"><small>→</small><b>Back to home</b></a>`}
-  </nav></div>`;
+  </nav></div>` : ''}`;
 }
 
 function projectsPage() {
@@ -259,15 +259,24 @@ function certsPage() {
 }
 
 const EMAIL = 'adarshbhyd@gmail.com';
+const CONTACTS = [
+  ['mailto:adarshbhyd@gmail.com', `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>`, 'Email', 'adarshbhyd@gmail.com', '↗', ''],
+  ['https://www.linkedin.com/in/theadarshbalaji/', `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0"/></svg>`, 'LinkedIn', 'linkedin.com/in/theadarshbalaji', '↗', 'target="_blank" rel="noopener"'],
+  ['https://github.com/theadarshbalaji', `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>`, 'GitHub', 'github.com/theadarshbalaji', '↗', 'target="_blank" rel="noopener"'],
+  ['Adarsh_Balaji_Resume.pdf', `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M12 11v6M9 14l3 3 3-3"/></svg>`, 'Résumé', 'Download the PDF', '↓', 'target="_blank" rel="noopener"'],
+];
 function contactPage() {
-  return frame('contact', `<section class="sec tight" style="padding-top:10px"><div class="wrap ctgrid">
-    <div class="cmain reveal">
-      <a class="mailbig" href="mailto:${EMAIL}"><span class="mi">${icon('mail', 26)}</span><span><small>Email me</small><b>${EMAIL}</b></span><span class="go" aria-hidden="true">↗</span></a>
-      <p class="cnote">Opens your email app with my address already filled in.</p>
-      <div class="clinks"><button class="pill" type="button" id="copyEmail">Copy email <span aria-hidden="true">⧉</span></button><p class="copy" id="copyMsg" aria-live="polite"></p></div>
+  const k = SECTIONS.findIndex(x => x.id === 'contact'), x = SECTIONS[k];
+  return `<section class="ctwrap"><div class="wrap ct2">
+    <div class="cmain">
+      <a class="back" href="#/">← Home</a>
+      <p class="kicker">${String(k + 1).padStart(2, '0')} / ${String(SECTIONS.length).padStart(2, '0')} · ${x.n}</p>
+      <h1 class="title">${x.title}</h1><p class="lede">${x.lede}</p>
+      <div class="clist2">${CONTACTS.map(([h, ic, t, sub, arr, attr], i) => `<a class="cl reveal${i ? '' : ' primary'}" href="${h}" ${attr}><span class="mi">${ic}</span><span><small>${t}</small><b>${sub}</b></span><span class="go" aria-hidden="true">${arr}</span></a>`).join('')}</div>
+      <div><button class="pill" type="button" id="copyEmail">Copy email <span aria-hidden="true">⧉</span></button><p class="copy" id="copyMsg" aria-live="polite"></p></div>
     </div>
-    <figure class="me-sit portrait cside"><img src="img/me/seated.webp" alt="Adarsh Balaji sitting on a stool in a navy suit" width="780" height="1768" loading="lazy" decoding="async"></figure>
-  </div></section>`);
+    <figure class="ct-me"><img src="img/me/seated.webp" alt="Adarsh Balaji sitting on a stool in a navy suit" width="780" height="1768" decoding="async" fetchpriority="high"></figure>
+  </div></section>`;
 }
 
 const notFound = () => `<section class="shead"><div class="wrap"><a class="back" href="#/">← Home</a><h1 class="title">Lost in space.</h1><p class="lede">That page doesn’t exist.</p></div></section>`;
