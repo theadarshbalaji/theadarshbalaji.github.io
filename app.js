@@ -1,7 +1,7 @@
-import { projects, jobs, leadership, certs, education, GH } from './data.js?v=1797741969';
-import { mountScene, mountHero } from './scenes.js?v=1797741969';
-import { mountDemo } from './demos.js?v=1797741969';
-import { createStars } from './stars.js?v=1797741969';
+import { projects, jobs, leadership, certs, education, GH } from './data.js?v=1797742035';
+import { mountScene, mountHero } from './scenes.js?v=1797742035';
+import { mountDemo } from './demos.js?v=1797742035';
+import { createStars } from './stars.js?v=1797742035';
 const RESUME = 'Adarsh_Balaji_Resume.pdf';
 const DEFAULT_ACC = '#22d3ee';
 const CAT_ACC = { hw: '#ff9f43', sw: '#22d3ee' };
@@ -104,7 +104,7 @@ function project(slug) {
     </section>
     <div class="facts reveal">${p.facts.map(([k, v]) => `<div><b>${k}</b><span>${v}</span></div>`).join('')}</div>
     <div class="tldr reveal"><h2>In one paragraph</h2><p>${p.tldr}</p></div>
-    ${p.video ? `<section class="vid reveal" id="demo-video"><h2 class="title" style="font-size:clamp(28px,3vw,40px)">Watch it run</h2><div class="vframe"><video controls playsinline preload="metadata" poster="${p.poster}"><source src="${p.videoFile}" type="video/mp4">Your browser can’t play this video.</video></div><p class="fine">Played at 0.75× speed so each step is easy to follow. Prefer the original? <a href="${p.video}" target="_blank" rel="noopener">Watch it on Google Drive</a>.</p></section>` : ''}
+    ${p.video ? `<section class="vid reveal" id="demo-video"><h2 class="title" style="font-size:clamp(28px,3vw,40px)">Watch it run</h2><div class="vframe"><video controls playsinline preload="metadata" poster="${p.poster}"><source src="${p.videoFile}" type="video/mp4">Your browser can’t play this video.</video></div></section>` : ''}
     ${p.demo ? '<section class="demo reveal" id="demo"></section>' : ''}
     ${p.sections.map(section).join('')}
     <section class="block reveal"><h2>Built with</h2><div class="body"><div class="stack">${p.stack.map(s => `<span>${s}</span>`).join('')}</div></div></section>
