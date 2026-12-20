@@ -415,3 +415,10 @@ html.rainbow .gallery .zoom:hover{border-color:transparent;background:linear-gra
 html.rainbow .chips button.cat-hw[aria-pressed=true],html.rainbow .chips button.cat-sw[aria-pressed=true]{background:var(--grad);border-color:transparent;color:#000}
 .card.cat-hw::before{background:radial-gradient(420px circle at var(--mx) var(--my),rgba(255,159,67,.12),transparent 60%)}
 .card.cat-sw::before{background:radial-gradient(420px circle at var(--mx) var(--my),rgba(34,211,238,.12),transparent 60%)}
+
+/* gallery: even 2×2 grid of 4:3 photos */
+.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gallery figure.big{grid-column:auto;grid-row:auto}
+.gallery figure.big .zoom{aspect-ratio:4/3;height:auto;min-height:0}
+.gallery .zoom{aspect-ratio:4/3}
+@media(max-width:640px){.gallery{grid-template-columns:minmax(0,1fr)}}

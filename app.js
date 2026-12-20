@@ -1,7 +1,7 @@
-import { projects, jobs, leadership, certs, education, GH } from './data.js?v=1797738228';
-import { mountScene, mountHero } from './scenes.js?v=1797738228';
-import { mountDemo } from './demos.js?v=1797738228';
-import { createStars } from './stars.js?v=1797738228';
+import { projects, jobs, leadership, certs, education, GH } from './data.js?v=1797738519';
+import { mountScene, mountHero } from './scenes.js?v=1797738519';
+import { mountDemo } from './demos.js?v=1797738519';
+import { createStars } from './stars.js?v=1797738519';
 const RESUME = 'Adarsh_Balaji_Resume.pdf';
 const DEFAULT_ACC = '#22d3ee';
 const CAT_ACC = { hw: '#ff9f43', sw: '#22d3ee' };
@@ -80,7 +80,7 @@ function work() {
 
 function section(s) {
   let b = '';
-  if (s.gallery) return `<section class="gal reveal"><h2 class="title" style="font-size:clamp(28px,3vw,40px)">${s.h}</h2><div class="gallery">${s.gallery.map(([f, cap], i) => `<figure class="${i === 0 ? 'big' : ''}"><button type="button" class="zoom" data-src="img/cyclops/${f}.webp" data-cap="${cap}" aria-label="Enlarge photo: ${cap}"><img src="img/cyclops/${f}.webp" alt="${cap}" loading="lazy" decoding="async"></button><figcaption>${cap}</figcaption></figure>`).join('')}</div></section>`;
+  if (s.gallery) return `<section class="gal reveal"><h2 class="title" style="font-size:clamp(28px,3vw,40px)">${s.h}</h2><div class="gallery">${s.gallery.map(([f, cap], i) => `<figure><button type="button" class="zoom" data-src="img/cyclops/${f}.webp" data-cap="${cap}" aria-label="Enlarge photo: ${cap}"><img src="img/cyclops/${f}.webp" alt="${cap}" loading="lazy" decoding="async"></button><figcaption>${cap}</figcaption></figure>`).join('')}</div></section>`;
   if (s.p && !s.flow) b += s.p.map(t => `<p>${t}</p>`).join('');
   if (s.flow) b += `<div class="flow">${s.flow.map((f, i) => `${i ? '<i>→</i>' : ''}<span class="${i === Math.floor(s.flow.length / 2) ? 'hl' : ''}">${f}</span>`).join('')}</div>` + (s.p ? s.p.map(t => `<p>${t}</p>`).join('') : '');
   if (s.steps) b += `<ol class="steps" style="margin:0;padding:0">${s.steps.map(([t, d]) => `<li><div><b>${t}</b>${d}</div></li>`).join('')}</ol>`;
