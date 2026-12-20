@@ -385,7 +385,7 @@ html.rainbow .pnav a:last-child small{margin-left:auto}
 .card .mv{display:block}
 html.rainbow .card::after{background:var(--grad)}
 html.rainbow .roles a i{background:var(--grad);box-shadow:none}
-html.rainbow .card::before{background:radial-gradient(420px circle at var(--mx) var(--my),rgba(255,255,255,.07),transparent 60%)}
+
 html.rainbow .steps li::before{background:var(--grad);color:#000}
 html.rainbow .badge{background:color-mix(in srgb,#fff 8%,transparent);border:1px solid var(--line)}
 html.rainbow .type{border-color:var(--line)}
@@ -408,3 +408,10 @@ html.rainbow .gallery .zoom:hover{border-color:transparent;background:linear-gra
 .roles a i{width:11px;height:11px}
 @media(max-width:620px){.roles{grid-template-columns:minmax(0,1fr)}}
 .hero-name{font:700 clamp(26px,3vw,40px)/1.1 "Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.02em;margin-bottom:22px}
+
+/* two category themes, both drawn from the site rainbow */
+.cat-hw{--grad:linear-gradient(90deg,#ff5f5f,#ff9f43,#facc15);--acc:#ff9f43}
+.cat-sw{--grad:linear-gradient(90deg,#4ade80,#22d3ee,#60a5fa,#a78bfa);--acc:#22d3ee}
+html.rainbow .chips button.cat-hw[aria-pressed=true],html.rainbow .chips button.cat-sw[aria-pressed=true]{background:var(--grad);border-color:transparent;color:#000}
+.card.cat-hw::before{background:radial-gradient(420px circle at var(--mx) var(--my),rgba(255,159,67,.12),transparent 60%)}
+.card.cat-sw::before{background:radial-gradient(420px circle at var(--mx) var(--my),rgba(34,211,238,.12),transparent 60%)}

@@ -4,6 +4,7 @@ import { mountDemo } from './demos.js';
 import { createStars } from './stars.js';
 const RESUME = 'Adarsh_Balaji_Resume.pdf';
 const DEFAULT_ACC = '#22d3ee';
+const CAT_ACC = { hw: '#ff9f43', sw: '#22d3ee' };
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const app = $('#app'), prog = $('.progress'), root = document.documentElement;
@@ -17,7 +18,7 @@ let scenes = [], cleanups = [];
 
 // ---------- pages ----------
 const card = (p, i) => `
-  <a class="card tilt reveal" href="#/work/${p.slug}" data-tag="${p.tag}" data-slug="${p.slug}" style="--acc:${p.hue}">
+  <a class="card tilt reveal cat-${p.tag}" href="#/work/${p.slug}" data-tag="${p.tag}" data-slug="${p.slug}">
     <span class="num">${String(i + 1).padStart(2, '0')} · ${p.tagLabel}</span><span class="cdate">${p.date}</span>
     <span class="go" aria-hidden="true">↗</span>
     <h3>${p.title}</h3><p>${p.short}</p>
@@ -72,7 +73,7 @@ function work() {
   return `<section class="sec" style="padding-top:150px"><div class="wrap">
     <p class="kicker">Projects</p><h1 class="title">Things I’ve built.</h1>
     <p class="lede">Open any project for a plain-language walkthrough: what the problem was, how it was solved, and what happened. Code is on GitHub wherever it’s public.</p>
-    <div class="chips" role="group" aria-label="Filter projects" style="margin-top:36px">${tags.map(([k, l], i) => `<button type="button" data-f="${k}" aria-pressed="${!i}">${l}</button>`).join('')}</div>
+    <div class="chips" role="group" aria-label="Filter projects" style="margin-top:36px">${tags.map(([k, l], i) => `<button type="button" data-f="${k}" class="cat-${k}" aria-pressed="${!i}">${l}</button>`).join('')}</div>
     <div class="grid" id="cards">${projects.map(card).join('')}</div>
   </div></section>`;
 }
@@ -93,7 +94,7 @@ function project(slug) {
   const i = projects.findIndex(p => p.slug === slug); if (i < 0) return notFound();
   const p = projects[i], prev = projects[(i - 1 + projects.length) % projects.length], next = projects[(i + 1) % projects.length];
   const links = [ghBtn(p), p.live ? `<a class="pill mag" href="${p.live}" target="_blank" rel="noopener">Open live demo ${ico.ext}</a>` : '', p.video ? `<a class="pill mag" href="${p.video}" target="_blank" rel="noopener">Watch the demo ${ico.ext}</a>` : ''].join('');
-  return `<div class="wrap">
+  return `<div class="wrap cat-${p.tag}">
     <section class="phero">
       <div><a class="back" href="#/work">← All projects</a><p class="kicker" style="margin:14px 0 0">${p.tagLabel} <span class="pdate">${p.date}</span></p><h1 class="ptitle">${p.title}</h1><p class="lede">${p.short}</p>
         <div class="row" style="margin-top:28px">${links || '<span class="pill" style="cursor:default">Code not public</span>'}</div></div>
@@ -105,7 +106,7 @@ function project(slug) {
     ${p.sections.map(section).join('')}
     <section class="block reveal"><h2>Built with</h2><div class="body"><div class="stack">${p.stack.map(s => `<span>${s}</span>`).join('')}</div></div></section>
     <div class="cta reveal"><div><h3>${repoUrl(p) ? 'Read the code' : 'Want to know more?'}</h3><p class="lede" style="font-size:16px;margin-top:6px">${repoUrl(p) ? 'The repo has the full source, diagrams and instructions to run it yourself.' : 'Happy to walk through this one in person.'}</p></div>${repoUrl(p) ? ghBtn(p) : `<a class="pill solid mag" href="#/contact">Get in touch ${arrow}</a>`}</div>
-    <nav class="pnav" aria-label="More projects"><a href="#/work/${prev.slug}" style="--acc:${prev.hue}"><small>← Previous</small><b>${prev.title}</b></a><a href="#/work/${next.slug}" style="--acc:${next.hue}"><small>Next →</small><b>${next.title}</b></a></nav>
+    <nav class="pnav" aria-label="More projects"><a href="#/work/${prev.slug}" class="cat-${prev.tag}"><small>← Previous</small><b>${prev.title}</b></a><a href="#/work/${next.slug}" class="cat-${next.tag}"><small>Next →</small><b>${next.title}</b></a></nav>
   </div>`;
 }
 
@@ -172,7 +173,7 @@ function route() {
   const forward = depth !== lastDepth ? depth > lastDepth : (ORDER[nav] ?? 0) >= (ORDER[lastNav] ?? 0);
   const swap = () => {
     scenes.forEach(s => s.dispose()); scenes = []; cleanups.forEach(f => f()); cleanups = [];
-    root.style.setProperty('--acc', pr ? pr.hue : DEFAULT_ACC);
+    root.style.setProperty('--acc', pr ? CAT_ACC[pr.tag] : DEFAULT_ACC);
     app.innerHTML = `<div class="page on">${html}</div><footer><div class="wrap"><span>© 2026 Adarsh Balaji</span></div></footer>`;
     document.title = title === 'Home' ? 'Adarsh Balaji · Portfolio' : `${title} · Adarsh Balaji`;
     $$('[data-nav]').forEach(a => a.dataset.nav === nav ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
