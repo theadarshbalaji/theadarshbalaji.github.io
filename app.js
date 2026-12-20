@@ -1,7 +1,7 @@
-import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797807501';
-import { mountScene, mountHero } from './scenes.js?v=1797807501';
-import { mountDemo } from './demos.js?v=1797807501';
-import { createStars } from './stars.js?v=1797807501';
+import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797808040';
+import { mountScene, mountHero } from './scenes.js?v=1797808040';
+import { mountDemo } from './demos.js?v=1797808040';
+import { createStars } from './stars.js?v=1797808040';
 const RESUME = 'Adarsh_Balaji_Resume.pdf';
 const DEFAULT_ACC = '#22d3ee';
 const CAT_ACC = { hw: '#ff9f43', sw: '#22d3ee' };
@@ -42,7 +42,7 @@ const SECTIONS = [
   { id: 'leadership', n: 'Beyond engineering', icon: 'flag', title: 'Leading, serving, competing.', lede: 'Leading teams, representing my cohort and competing on the badminton court.' },
   { id: 'certifications', n: 'Certifications', icon: 'badge', title: 'Certifications.', lede: 'Coursework I’ve taken on beyond the degree.' },
   { id: 'letters', n: 'Letters', icon: 'quote', title: 'In their words.', lede: 'What the people I’ve worked for say about my work.' },
-  { id: 'contact', n: 'Contact', icon: 'mail', title: 'Let’s build something real.', lede: 'Open to Summer 2027 internships and new opportunities. The fastest way to reach me is email.' },
+  { id: 'contact', n: 'Contact', icon: 'mail', title: 'Now, about you.', lede: 'You’ve seen what I build. I’d love to hear what you’re working on. I’m open to Summer 2027 internships, and email is the quickest way to reach me.' },
 ];
 const IC = {
   grid: '<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',
