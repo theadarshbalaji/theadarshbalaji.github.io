@@ -1,7 +1,7 @@
-import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797786440';
-import { mountScene, mountHero } from './scenes.js?v=1797786440';
-import { mountDemo } from './demos.js?v=1797786440';
-import { createStars } from './stars.js?v=1797786440';
+import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797786560';
+import { mountScene, mountHero } from './scenes.js?v=1797786560';
+import { mountDemo } from './demos.js?v=1797786560';
+import { createStars } from './stars.js?v=1797786560';
 const RESUME = 'Adarsh_Balaji_Resume.pdf';
 const DEFAULT_ACC = '#22d3ee';
 const CAT_ACC = { hw: '#ff9f43', sw: '#22d3ee' };
@@ -63,7 +63,38 @@ const preview = {
   contact: () => 'Write to me from here',
 };
 
+const HOME = new URLSearchParams(location.search).get('home') || 'grid';
+const HPIC = { projects: 'img/cyclops/cybot.webp', work: 'img/photos/marut_team.webp', education: 'img/photos/rack.webp', leadership: 'img/photos/runner_up_trophy.webp', letters: 'img/photos/marut_team.webp', certifications: 'img/me/standing.webp', contact: 'img/me/seated.webp' };
+const intro = `<p class="kicker hero-name">Adarsh Balaji</p><p class="avail"><i aria-hidden="true"></i>Open to Summer 2027 internships</p>`;
+const nowline = () => `<p class="nowline"><span>${icon('brief', 16)} AI Intern, <b>Landus</b></span><span>${icon('cap', 16)} Research Assistant, <b>TrAC</b></span><span>${icon('badge', 16)} <b>3.84</b> GPA</span></p>`;
+function homeSplit() {
+  return `<section class="hsplit"><div class="wrap">
+    <div class="hs-l">${intro}<h1>I build systems that sense, <em>decide</em> and act.</h1>
+      <p class="lede">Computer Engineering at Iowa State. Flight firmware on real drones, neural networks in FPGA logic, AI that helps farmers decide.</p>${nowline()}</div>
+    <figure class="hs-me"><img src="img/me/standing.webp" alt="Adarsh Balaji in a navy suit, arms crossed" decoding="async" fetchpriority="high"></figure>
+    <nav class="hs-list hub" aria-label="Sections">${SECTIONS.map((x, i) => `<a class="tile" href="#/${x.id}"><span class="tn">${String(i + 1).padStart(2, '0')}</span><b>${x.n}</b><span class="go" aria-hidden="true">→</span></a>`).join('')}</nav>
+  </div></section>`;
+}
+function homeType() {
+  return `<section class="htype"><div class="wrap">
+    <div class="ht-top">${intro}<p class="lede">Computer Engineering at Iowa State. I build systems that sense, <em>decide</em> and act.</p></div>
+    <nav class="ht-list hub" aria-label="Sections">${SECTIONS.map((x, i) => `<a class="tile" href="#/${x.id}" data-pic="${HPIC[x.id]}"><b>${x.n}</b><span class="tn">${String(i + 1).padStart(2, '0')}</span></a>`).join('')}</nav>
+    <figure class="ht-pic" aria-hidden="true"><img alt="" src="${HPIC.projects}"></figure>
+  </div></section>`;
+}
+function homeIcons() {
+  return `<section class="hicons"><div class="wrap">
+    <div class="hi-top">${intro}<h1>I build systems that sense, <em>decide</em> and act.</h1>${nowline()}</div>
+    <nav class="hi-grid hub" aria-label="Sections">${SECTIONS.map((x, i) => `<a class="tile" href="#/${x.id}"><span class="ti">${icon(x.icon, 30)}</span><b>${x.n.replace(' & activities', '')}</b></a>`).join('')}</nav>
+    <p class="hint" aria-hidden="true">Use the arrow keys and Enter, or press <kbd>1</kbd>–<kbd>${SECTIONS.length}</kbd></p>
+  </div></section>`;
+}
+
 function home() {
+  if (HOME === 'split') return homeSplit();
+  if (HOME === 'type') return homeType();
+  if (HOME === 'icons') return homeIcons();
+
   return `
   <section class="hero">
     <figure class="me portrait spot"><span class="pimg"><img src="img/me/standing.webp" alt="Adarsh Balaji in a navy suit, arms crossed" width="519" height="1778" decoding="async" fetchpriority="high"></span></figure>
@@ -275,6 +306,7 @@ function hydrate() {
   chips.forEach(b => b.addEventListener('click', () => { chips.forEach(c => c.setAttribute('aria-pressed', c === b)); const f = b.dataset.f; $$('#cards .card').forEach(c => { c.hidden = f !== 'all' && c.dataset.tag !== f; }); }));
   $$('[data-scroll]', app).forEach(b => b.addEventListener('click', () => { const t = $(b.dataset.scroll); if (!t) return; t.classList.add('in'); t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); t.querySelector('video')?.focus({ preventScroll: true }); }));
   $('#copyEmail')?.addEventListener('click', async () => { const m = $('#copyMsg'); try { await navigator.clipboard.writeText('adarshbhyd@gmail.com'); m.textContent = 'Copied to your clipboard.'; } catch { m.textContent = 'Email: adarshbhyd@gmail.com'; } });
+  const hp = $('.ht-pic img', app); $$('.ht-list .tile', app).forEach(t => ['pointerenter', 'focus'].forEach(ev => t.addEventListener(ev, () => { hp.src = t.dataset.pic; hp.parentElement.classList.add('on'); })));
   const form = $('#compose'); if (form) form.addEventListener('submit', sendMail);
   $$('.hub .tile', app).forEach((t, i, all) => t.addEventListener('keydown', e => { const cols = getComputedStyle(t.parentElement).gridTemplateColumns.split(' ').length; const d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: cols, ArrowUp: -cols }[e.key]; if (d) { e.preventDefault(); all[Math.max(0, Math.min(all.length - 1, i + d))].focus(); } }));
   $$('.zoom', app).forEach(b => b.addEventListener('click', () => openLightbox(b.dataset.src, b.dataset.cap, b)));
