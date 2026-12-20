@@ -1,7 +1,7 @@
-import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797788616';
-import { mountScene, mountHero } from './scenes.js?v=1797788616';
-import { mountDemo } from './demos.js?v=1797788616';
-import { createStars } from './stars.js?v=1797788616';
+import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797788739';
+import { mountScene, mountHero } from './scenes.js?v=1797788739';
+import { mountDemo } from './demos.js?v=1797788739';
+import { createStars } from './stars.js?v=1797788739';
 const RESUME = 'Adarsh_Balaji_Resume.pdf';
 const DEFAULT_ACC = '#22d3ee';
 const CAT_ACC = { hw: '#ff9f43', sw: '#22d3ee' };
@@ -70,8 +70,9 @@ const nowline = () => `<p class="nowline"><span>${icon('brief', 16)} AI Intern, 
 const STORY = [
   ['me_offclock', 'Off the clock', `<p>I’m Adarsh, a Computer Engineering junior at Iowa State with a minor in Cyber-Physical Systems. I spent my first two years studying Computer Science at BITS Pilani before transferring through the 2+2 program.</p>
     <p>I work where software meets the physical world: embedded firmware, sensing and controls, and automation, with machine learning where it earns its place. I care about systems that behave the same in the field as they did on the bench.</p>`],
-  ['rack_wide', 'The Cy4CEA grow rack at TrAC', `<p>At Iowa State’s <b>Translational AI Center (TrAC)</b>, I’m building the sensing and controls for Cy4CEA, the university’s indoor hydroponics testbed. That means tying crop cameras, Modbus sensor networks and PLC safety interlocks into one data pipeline, and developing nutrient-dosing and lighting controllers designed for model predictive control.</p>
-    <p>I’m also an <b>AI Intern at Landus Cooperative</b>, an Iowa farmer-owned cooperative, building forecasting models and an LLM-driven workflow that turns them into recommendations for growers.</p>`],
+  ['rack_wide', 'The Cy4CEA grow rack at TrAC', `<p>I do research at Iowa State’s <b>Translational AI Center (TrAC)</b>, a Board of Regents–approved research hub that pairs AI researchers from all seven of the university’s colleges with domain experts to take AI out of the paper and into the real world. It’s also a member of NIST’s U.S. AI Safety Institute Consortium.</p>
+    <p>There, I’m building the sensing and controls for Cy4CEA, the university’s indoor hydroponics testbed: tying crop cameras, Modbus sensor networks and PLC safety interlocks into one data pipeline, and developing nutrient-dosing and lighting controllers designed for model predictive control.</p>
+    <p>On the industry side, I’m an <b>AI Intern at Landus Cooperative</b>, an Iowa farmer-owned cooperative, working in business analytics: turning enterprise grain, seed and crop-input transaction data into demand and price forecasts, and an LLM-driven workflow that turns those forecasts into recommendations for growers.</p>`],
   ['marut_team', 'With the engineering team at Marut Drones', `<p>Before that, I spent a summer at <b>Marut Drones</b> in Hyderabad writing ArduPilot firmware for agricultural spray drones and flight-testing it on real aircraft: a filter that stops false descents over irrigation wells, faster radar response, and a hill-climb assist for terraced farms.</p>`],
   ['court_days', 'Team runner-up with BITS Pilani', `<p>Away from my laptop, you’ll find me on the badminton court, where I won Men’s Singles gold at the 2026 Iowa Open, or hunting down the next great place to eat. I’m a big foodie.</p>`],
 ];
@@ -81,7 +82,7 @@ function homeAbout() {
       <header class="ha-head">
         <img class="ha-face" src="img/photos/me_headshot.webp" alt="Adarsh Balaji" width="900" height="900" decoding="async" fetchpriority="high">
         <div><h1 class="hs-name">Adarsh Balaji</h1>
-          <p class="ha-role">Computer Engineering @ Iowa State · Embedded systems, sensing & controls · AI Intern @ Landus · Research @ TrAC</p>
+          <p class="ha-role">Computer Engineering @ Iowa State · Embedded systems, sensing & controls · AI & business analytics @ Landus · Research @ TrAC</p>
           <p class="avail"><i aria-hidden="true"></i>Open to Summer 2027 internships</p></div>
       </header>
       <div class="story">${STORY.map(([img, cap, html], i) => `<div class="srow${i % 2 ? ' flip' : ''} reveal">

@@ -368,11 +368,11 @@ export const projects = [
 
 export const jobs = [
   { logo: 'landus', bg: '#0b2a3f', role: 'AI Intern', org: 'Landus Cooperative', type: 'Internship', place: 'Ames, Iowa', time: 'Sep 2026 – Present', via: 'Through Iowa State’s AgTech Forum',
-    summary: 'Building AI that helps Landus, an Iowa farmer-owned cooperative, anticipate what growers will buy and where grain prices are heading.',
+    summary: 'Business analytics and AI for Landus, an Iowa farmer-owned cooperative: helping it anticipate what growers will buy and where grain prices are heading.',
     points: ['Architecting an end-to-end AI decision-support platform with Landus leadership, built on enterprise grain, seed and crop-input transaction data.',
       'Building ML and deep-learning forecasting pipelines that model grower purchasing cycles and commodity price movements from supply-chain and macroeconomic signals.',
       'Designing an agentic LLM workflow (OpenAI and Anthropic APIs) that turns model forecasts into personalised procurement and grain-marketing recommendations, ready for CRM integration.'],
-    stack: ['Python', 'Time-series forecasting', 'Deep learning', 'LLM agents', 'OpenAI & Anthropic APIs', 'Data pipelines'] },
+    stack: ['Business analytics', 'Python', 'Time-series forecasting', 'Deep learning', 'LLM agents', 'OpenAI & Anthropic APIs', 'Data pipelines'] },
   { logo: 'trac', bg: '#83999d', role: 'Undergraduate Research Assistant', org: 'Translational AI Center (TrAC)', type: 'Research', place: 'Ames, Iowa', time: 'Oct 2026 – Present', via: 'Iowa State University',
     summary: 'Building the sensing and control backbone of Cy4CEA, Iowa State’s indoor hydroponics testbed.',
     points: ['Engineering the central data and safety pipeline that links crop cameras, Modbus sensor networks and PLC safety interlocks to one lab computer.',
