@@ -779,3 +779,18 @@ kbd{font:600 12px Inter,system-ui,sans-serif;padding:2px 7px;border-radius:6px;b
 .row3 figure:nth-child(2) img{object-position:center 30%}
 .row3 figcaption{margin-top:10px;color:var(--mute);font-size:13px;font-weight:500}
 @media(max-width:600px){.ha-pics.row3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.row3 img{border-radius:12px}.ha-pics.row3 figure:last-child{display:block}.row3 figcaption{font-size:11px}}
+/* about: story rows */
+.ha-role{font-size:16px;line-height:1.55;max-width:56ch}
+.story{display:grid;gap:44px;margin-top:52px}
+.srow{display:grid;grid-template-columns:240px minmax(0,1fr);gap:36px;align-items:center}
+.srow.flip{grid-template-columns:minmax(0,1fr) 240px}
+.srow.flip figure{order:2}
+.srow figure{margin:0}
+.srow img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;border:1px solid var(--line)}
+.srow figcaption{margin-top:10px;color:var(--mute);font-size:13px}
+.stext{display:grid;gap:14px}
+.stext p{font-size:17px;line-height:1.75;color:var(--soft)}
+.stext b{color:var(--ink);font-weight:600}
+.srow:first-child .stext p:first-child{color:var(--ink)}
+@media(max-width:700px){.srow,.srow.flip{grid-template-columns:minmax(0,1fr);gap:16px}.srow.flip figure{order:0}.srow figure{max-width:300px}.stext p{font-size:16px}}
+.srow{grid-template-columns:210px minmax(0,1fr)}.srow.flip{grid-template-columns:minmax(0,1fr) 210px}.story{gap:36px}

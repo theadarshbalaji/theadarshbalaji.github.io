@@ -1,7 +1,7 @@
-import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797788290';
-import { mountScene, mountHero } from './scenes.js?v=1797788290';
-import { mountDemo } from './demos.js?v=1797788290';
-import { createStars } from './stars.js?v=1797788290';
+import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797788616';
+import { mountScene, mountHero } from './scenes.js?v=1797788616';
+import { mountDemo } from './demos.js?v=1797788616';
+import { createStars } from './stars.js?v=1797788616';
 const RESUME = 'Adarsh_Balaji_Resume.pdf';
 const DEFAULT_ACC = '#22d3ee';
 const CAT_ACC = { hw: '#ff9f43', sw: '#22d3ee' };
@@ -67,25 +67,26 @@ const HOME = new URLSearchParams(location.search).get('home') || 'about';
 const HPIC = { projects: 'img/cyclops/cybot.webp', work: 'img/photos/marut_team.webp', education: 'img/photos/rack.webp', leadership: 'img/photos/runner_up_trophy.webp', letters: 'img/photos/marut_team.webp', certifications: 'img/me/standing.webp', contact: 'img/me/seated.webp' };
 const intro = `<p class="kicker hero-name">Adarsh Balaji</p><p class="avail"><i aria-hidden="true"></i>Open to Summer 2027 internships</p>`;
 const nowline = () => `<p class="nowline"><span>${icon('brief', 16)} AI Intern, <b>Landus</b></span><span>${icon('cap', 16)} Research Assistant, <b>TrAC</b></span><span>${icon('badge', 16)} <b>3.84</b> GPA</span></p>`;
+const STORY = [
+  ['me_offclock', 'Off the clock', `<p>I’m Adarsh, a Computer Engineering junior at Iowa State with a minor in Cyber-Physical Systems. I spent my first two years studying Computer Science at BITS Pilani before transferring through the 2+2 program.</p>
+    <p>I work where software meets the physical world: embedded firmware, sensing and controls, and automation, with machine learning where it earns its place. I care about systems that behave the same in the field as they did on the bench.</p>`],
+  ['rack_wide', 'The Cy4CEA grow rack at TrAC', `<p>At Iowa State’s <b>Translational AI Center (TrAC)</b>, I’m building the sensing and controls for Cy4CEA, the university’s indoor hydroponics testbed. That means tying crop cameras, Modbus sensor networks and PLC safety interlocks into one data pipeline, and developing nutrient-dosing and lighting controllers designed for model predictive control.</p>
+    <p>I’m also an <b>AI Intern at Landus Cooperative</b>, an Iowa farmer-owned cooperative, building forecasting models and an LLM-driven workflow that turns them into recommendations for growers.</p>`],
+  ['marut_team', 'With the engineering team at Marut Drones', `<p>Before that, I spent a summer at <b>Marut Drones</b> in Hyderabad writing ArduPilot firmware for agricultural spray drones and flight-testing it on real aircraft: a filter that stops false descents over irrigation wells, faster radar response, and a hill-climb assist for terraced farms.</p>`],
+  ['court_days', 'Team runner-up with BITS Pilani', `<p>Away from my laptop, you’ll find me on the badminton court, where I won Men’s Singles gold at the 2026 Iowa Open, or hunting down the next great place to eat. I’m a big foodie.</p>`],
+];
 function homeAbout() {
   return `<section class="habout"><div class="wrap">
     <div class="ha-main">
       <header class="ha-head">
         <img class="ha-face" src="img/photos/me_headshot.webp" alt="Adarsh Balaji" width="900" height="900" decoding="async" fetchpriority="high">
         <div><h1 class="hs-name">Adarsh Balaji</h1>
-          <p class="ha-role">Embedded systems · Controls · Automation</p>
+          <p class="ha-role">Computer Engineering @ Iowa State · Embedded systems, sensing & controls · AI Intern @ Landus · Research @ TrAC</p>
           <p class="avail"><i aria-hidden="true"></i>Open to Summer 2027 internships</p></div>
       </header>
-      <div class="ha-bio">
-        <p>I’m a Computer Engineering junior at Iowa State, minoring in Cyber-Physical Systems, and I started out at BITS Pilani through the 2+2 program.</p>
-        <p>I like the part of engineering where software meets the physical world. I’ve written terrain-following firmware that flies on agricultural spray drones, put a neural network into FPGA logic, and I’m now building the sensing and control backbone for a hydroponics research lab.</p>
-        <p>Today I’m an AI Intern at Landus Cooperative and an undergraduate researcher at Iowa State’s Translational AI Center. Away from my laptop, you’ll find me on the badminton court or hunting down the next great place to eat. I’m a big foodie.</p>
-      </div>
-      <div class="ha-pics row3">
-        <figure><img src="img/photos/me_offclock.webp" alt="Adarsh in a black leather jacket, taking a mirror photo" loading="lazy" decoding="async"><figcaption>Off the clock</figcaption></figure>
-        <figure><img src="img/photos/golden_hour.webp" alt="An orange sky over a quiet road at dusk" loading="lazy" decoding="async"><figcaption>Golden hour</figcaption></figure>
-        <figure><img src="img/photos/court_days.webp" alt="Adarsh holding a badminton team trophy" loading="lazy" decoding="async"><figcaption>Court days</figcaption></figure>
-      </div>
+      <div class="story">${STORY.map(([img, cap, html], i) => `<div class="srow${i % 2 ? ' flip' : ''} reveal">
+        <figure><img src="img/photos/${img}.webp" alt="${cap}" loading="${i ? 'lazy' : 'eager'}" decoding="async"><figcaption>${cap}</figcaption></figure>
+        <div class="stext">${html}</div></div>`).join('')}</div>
     </div>
     <nav class="ha-nav" aria-label="Sections"><p class="sk">Explore</p>${SECTIONS.map((x, i) => `<a href="#/${x.id}"><span class="tn">${String(i + 1).padStart(2, '0')}</span><b>${x.n}</b><span class="go" aria-hidden="true">→</span></a>`).join('')}
       <div class="ha-links"><a href="${RESUME}" target="_blank" rel="noopener">Résumé ↓</a><a href="https://www.linkedin.com/in/theadarshbalaji/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="${GH}" target="_blank" rel="noopener">GitHub ↗</a></div>
