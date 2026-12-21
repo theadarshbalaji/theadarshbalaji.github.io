@@ -251,9 +251,9 @@ function db(canvas) {
   const pos = [[0, 4], [-2.5, 2], [2.5, 2], [-3.75, 0], [-1.25, 0], [1.25, 0], [3.75, 0]], par = [-1, 0, 0, 1, 1, 2, 2], path = [0, 2, 5], keys = ['50', '20', '75', '10·15', '30·40', '60·65', '80·90'];
   const ms = pos.map(([x, y], i) => { const m = new THREE.Mesh(new THREE.BoxGeometry(1.6, .45, .5), off); m.position.set(x, y, 0); S.pivot.add(m); S.pivot.add(at(label(keys[i], { scale: .55 }), x, y + .55, .3)); if (par[i] >= 0) S.pivot.add(line([new THREE.Vector3(pos[par[i]][0], pos[par[i]][1] - .22, 0), new THREE.Vector3(x, y + .22, 0)], em)); return m; });
   const rows = Array.from({ length: 14 }, (_, i) => { const r = new THREE.Mesh(new THREE.BoxGeometry(.42, .28, .3), off); r.position.set(-4.2 + i * .65, -1.6, 0); S.pivot.add(r); return r; });
-  S.pivot.add(at(label('B-tree index', { sub: 'find key 65' }), -2.6, 5.2));
+  S.pivot.add(at(label('Index lookup', { sub: 'find key 65' }), -2.6, 5.2));
   S.pivot.add(at(label('table rows', { scale: .65 }), -3.4, -2.3));
-  S.pivot.add(at(label('300 s → 0.3 s', { color: '#4ade80', scale: .85 }), 2.6, 5.2));
+  S.pivot.add(at(label('18 min → 0.15 s', { color: '#4ade80', scale: .85 }), 2.6, 5.2));
   S.tick = t => { const s = Math.floor(t * 1.2) % 5; ms.forEach((m, i) => m.material = path.indexOf(i) > -1 && path.indexOf(i) <= s ? on : off); rows.forEach((r, i) => r.material = s >= 3 && i === 10 ? on : off); };
   S.start(); return S;
 }
