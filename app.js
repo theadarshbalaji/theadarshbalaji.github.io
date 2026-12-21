@@ -1,7 +1,7 @@
-import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797828154';
-import { mountScene, mountHero } from './scenes.js?v=1797828154';
-import { mountDemo } from './demos.js?v=1797828154';
-import { createStars } from './stars.js?v=1797828154';
+import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797828356';
+import { mountScene, mountHero } from './scenes.js?v=1797828356';
+import { mountDemo } from './demos.js?v=1797828356';
+import { createStars } from './stars.js?v=1797828356';
 const RESUME = 'Adarsh_Balaji_Resume.pdf';
 const DEFAULT_ACC = '#22d3ee';
 const CAT_ACC = { hw: '#ff9f43', sw: '#22d3ee' };
@@ -80,7 +80,6 @@ function homeAbout() {
   return `<section class="habout"><div class="wrap ha-solo">
     <div class="ha-main">
       <header class="ha-head">
-        <img class="ha-face" src="img/photos/me_headshot.webp" alt="Adarsh Balaji" width="900" height="900" decoding="async" fetchpriority="high">
         <div><h1 class="hs-name">Adarsh Balaji</h1>
           <p class="ha-role"><span>Computer Engineering @ Iowa State · Embedded systems, sensing & controls</span><span>AI & business analytics @ Landus · Research @ TrAC</span></p>
           <p class="avail"><i aria-hidden="true"></i>Open to Summer 2027 internships</p></div>

@@ -947,3 +947,8 @@ pre.code{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .logo b{background:none;animation:none;-webkit-text-fill-color:inherit}
 @media (prefers-reduced-motion:reduce){.logo{animation:none}}
 .ha-face{border:0;background:none}
+/* story photos a little bigger (rack row keeps its own width) */
+.srow3{grid-template-columns:minmax(0,1fr) 250px}
+.srow3.flip{grid-template-columns:250px minmax(0,1fr)}
+.story .srow3:nth-child(2){grid-template-columns:340px minmax(0,1fr)}
+@media(max-width:640px){.srow3,.srow3.flip{grid-template-columns:minmax(0,1fr) 140px}.story .srow3:nth-child(2){grid-template-columns:minmax(0,1fr) 150px}}
