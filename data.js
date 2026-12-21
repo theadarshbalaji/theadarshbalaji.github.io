@@ -399,7 +399,7 @@ export const projects = [
 ];
 
 export const jobs = [
-  { logo: 'landus', bg: '#0b2a3f', role: 'AI Intern', org: 'Landus Cooperative', type: 'Internship', place: 'Ames, Iowa', time: 'Sep 2026 – Present', via: 'Through Iowa State’s AgTech Forum',
+  { logo: 'landus', bg: '#0b2a3f', role: 'AI Intern', org: 'Landus Cooperative', type: 'Internship', place: 'Ames, Iowa', time: 'Nov 2026 – Present', via: 'Through Iowa State’s AgTech Forum',
     summary: 'Business analytics and AI for Landus, an Iowa farmer-owned cooperative: helping it predict what growers will buy and where grain prices are heading.',
     points: ['Working with Landus leadership on an AI decision-support platform built on the co-op’s grain, seed and crop-input sales data.',
       'Building ML and deep-learning models that forecast when growers buy and how commodity prices move, using supply-chain and economic data.',
