@@ -971,3 +971,4 @@ pre.code{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 }
 @media(max-width:640px){.snav a{padding:18px 18px}}
 .gallery.wide{max-width:780px}
+@media(max-width:640px){.pnav a{padding:18px 16px}.pnav b{font-size:15px}}
