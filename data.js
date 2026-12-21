@@ -396,7 +396,7 @@ export const jobs = [
 export const leadership = [
   { stat: '1st', statLabel: 'Iowa Open 2026', title: 'Competitive Badminton', org: 'BITS Pilani University Team · Iowa State Badminton Club', time: 'Aug 2024 – Present',
     points: ['Men’s Singles gold at the 2026 Iowa Open.', 'Medals for BITS Pilani at ARENA ’26, plus 2nd and 3rd place team podiums at intercollegiate tournaments.', 'Played at state and national level in India and trained seriously for 5+ years.'],
-    photos: [['runner_up_trophy', 'Boys’ team, 1st runner-up, with the BITS Pilani squad'], ['iowa_open_medal', 'Men’s Singles gold, Iowa Open 2026'], ['arena26_haul', 'The haul from ARENA ’26 at BITS Pilani, Hyderabad']] },
+    photos: [['runner_up_trophy', 'Boys’ team, 1st runner-up, with the BITS Pilani squad'], ['iowa_open_medal', 'Men’s Singles gold, Iowa Open 2026'], ['arena26_full', 'The haul from ARENA ’26 at BITS Pilani, Hyderabad']] },
   { stat: '25+', statLabel: 'students represented', title: 'Student Representative', org: 'BITS Pilani – Iowa State 2+2 Program', time: 'Sep 2024 – Present',
     points: ['Elected to represent the program’s Computer Engineering cohort to university leadership on both campuses.', 'Collect the cohort’s feedback on classes and the program and take specific requests to administrators.'],
     badge: 'BITS Pilani Certificate of Recognition', photo: ['bits_recognition', 'Receiving the BITS Pilani Certificate of Recognition'] },
