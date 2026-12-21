@@ -1,7 +1,7 @@
-import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797824344';
-import { mountScene, mountHero } from './scenes.js?v=1797824344';
-import { mountDemo } from './demos.js?v=1797824344';
-import { createStars } from './stars.js?v=1797824344';
+import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797828154';
+import { mountScene, mountHero } from './scenes.js?v=1797828154';
+import { mountDemo } from './demos.js?v=1797828154';
+import { createStars } from './stars.js?v=1797828154';
 const RESUME = 'Adarsh_Balaji_Resume.pdf';
 const DEFAULT_ACC = '#22d3ee';
 const CAT_ACC = { hw: '#ff9f43', sw: '#22d3ee' };
@@ -69,7 +69,7 @@ const HPIC = { projects: 'img/cyclops/cybot.webp', work: 'img/photos/marut_team.
 const intro = `<p class="kicker hero-name">Adarsh Balaji</p><p class="avail"><i aria-hidden="true"></i>Open to Summer 2027 internships</p>`;
 const nowline = () => `<p class="nowline"><span>${icon('brief', 16)} AI Intern, <b>Landus</b></span><span>${icon('cap', 16)} Research Assistant, <b>TrAC</b></span><span>${icon('badge', 16)} <b>3.84</b> GPA</span></p>`;
 const STORY = [
-  ['me_offclock', 'Off the clock', `<p>I’m Adarsh, a Computer Engineering junior at Iowa State with a minor in Cyber-Physical Systems. I spent my first two years studying Computer Science at <b>BITS Pilani</b>, one of India’s top engineering schools, before transferring through its 2+2 program with Iowa State.</p>
+  ['me_offclock', 'Caught mid-smile', `<p>I’m Adarsh, a Computer Engineering junior at Iowa State with a minor in Cyber-Physical Systems. I spent my first two years studying Computer Science at <b>BITS Pilani</b>, one of India’s top engineering schools, before transferring through its 2+2 program with Iowa State.</p>
     <p>Most of what I build is software that runs real hardware: embedded firmware, sensing and controls, and automation, with machine learning when it actually helps. I want my systems to work as well in the field as they did on the bench.</p>`],
   ['rack_wide', 'The Cy4CEA grow rack at TrAC', `<p>I do research at Iowa State’s <b>Translational AI Center (TrAC)</b>, the university’s center for turning AI research into tools people use, with faculty from all seven of its colleges. There, I’m building the sensing and controls for Cy4CEA, an indoor hydroponics testbed: connecting crop cameras, Modbus sensor networks and PLC safety interlocks to one data pipeline, and writing nutrient-dosing and lighting controllers built for model predictive control.</p>
     <p>At <b>Landus Cooperative</b>, I’m using AI to help an Iowa farmer-owned cooperative make better business decisions. I’m building forecasting models for what growers will buy and where grain prices are heading, and an AI agent layer that turns those forecasts into recommendations the business can act on.</p>`],
