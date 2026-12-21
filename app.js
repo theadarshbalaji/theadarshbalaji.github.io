@@ -1,7 +1,7 @@
-import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797853146';
-import { mountScene, mountHero } from './scenes.js?v=1797853146';
-import { mountDemo } from './demos.js?v=1797853146';
-import { createStars } from './stars.js?v=1797853146';
+import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797874499';
+import { mountScene, mountHero } from './scenes.js?v=1797874499';
+import { mountDemo } from './demos.js?v=1797874499';
+import { createStars } from './stars.js?v=1797874499';
 const RESUME = 'Adarsh_Balaji_Resume.pdf';
 const DEFAULT_ACC = '#22d3ee';
 const CAT_ACC = { hw: '#ff9f43', sw: '#22d3ee' };
@@ -74,7 +74,7 @@ const STORY = [
   ['rack_wide', 'The Cy4CEA grow rack at TrAC', `<p>I do research at Iowa State’s <b>Translational AI Center (TrAC)</b>, the university’s center for turning AI research into tools people use, with faculty from all seven of its colleges. There, I’m building the sensing and controls for Cy4CEA, an indoor hydroponics testbed: connecting crop cameras, Modbus sensor networks and PLC safety interlocks to one data pipeline, and writing nutrient-dosing and lighting controllers built for model predictive control.</p>
     <p>At <b>Landus Cooperative</b>, I’m using AI to help an Iowa farmer-owned cooperative make better business decisions. I’m building forecasting models for what growers will buy and where grain prices are heading, and an AI agent layer that turns those forecasts into recommendations the business can act on.</p>`],
   ['marut_team', 'With the engineering team at Marut Drones', `<p>Before that, I spent a summer at <b>Marut Drones</b> in Hyderabad writing ArduPilot firmware for agricultural spray drones and flight-testing it on real aircraft: a filter that stops false descents over irrigation wells, faster radar response, and a hill-climb assist for terraced farms.</p>`],
-  ['court_days', 'Team runner-up with BITS Pilani', `<p>Away from my laptop, you’ll find me on the badminton court, where I won Men’s Singles gold at the 2026 Iowa Open, or hunting down the next great place to eat. I’m a big foodie.</p>`],
+  ['arena26_full', 'The haul from ARENA ’26 at BITS Pilani, Hyderabad', `<p>Away from my laptop, you’ll find me on the badminton court, where I won Men’s Singles gold at the 2026 Iowa Open, or hunting down the next great place to eat. I’m a big foodie.</p>`],
 ];
 function homeAbout() {
   return `<section class="habout"><div class="wrap ha-solo">
