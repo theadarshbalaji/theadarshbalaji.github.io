@@ -46,7 +46,7 @@ export const projects = [
         ['gui', 'The operator’s live map after a run to Bay 2, with every object and hazard the robot found', [[73, 22, 'Parked at Bay 2', 'l'], [54, 50, 'Hole, found by floor sensors', 'r'], [59, 78, 'Objects sorted by width', 'r'], [17, 9, 'Live telemetry', 'r'], [8, 82, 'Drive controls', 'r']]]] },
       { h: 'The problem', p: [
         'Warehousing injury rates run at more than twice the national average, and many accidents come from hazards that move between shifts: a hatch left open, a cart parked in an aisle. People watching out for them often react too late.',
-        'Our answer: take the person out of the aisle. A robot travels instead, and its sensors, not someone’s memory of the floor, find the hazards.' ] },
+        'So we took the person out of the aisle. The robot makes the trip, and its sensors find the hazards instead of someone’s memory of the floor.' ] },
       { h: 'What it does', steps: [
         ['Scans', 'A servo turret sweeps an IR sensor and a PING ultrasonic sensor across 180° to find objects up to 50 cm away.'],
         ['Sorts', 'Tall objects are classified by width: under 8 cm is a support pillar, wider is an equipment cart.'],
@@ -93,7 +93,7 @@ export const projects = [
     smooth_climb += 0.05f * (climb - smooth_climb);     <span class="c">// low-pass</span>
 }` },
       { h: 'Results', results: [['4 m', 'wall-detection distance'], ['2 m/s', 'maximum assisted climb'], ['1 s', 'radar-dropout failsafe'], ['0', 'throttle input needed']],
-        p: ['Validated in live field testing with post-flight log analysis. This work is internal to Marut, so the code isn’t public.'] },
+        p: ['Tested in live flights and checked against the post-flight logs. This work is internal to Marut, so the code isn’t public.'] },
     ],
     stack: ['C++', 'ArduCopter Loiter mode', 'AP_Proximity', 'BendyRuler', 'MR72', 'RC aux switches'],
     repo: null,
@@ -103,7 +103,7 @@ export const projects = [
     hue: '#22d3ee',
     date: 'Jun – Jul 2026',
     title: 'Radar Latency Fix',
-    short: 'Made two drone radars see the present, not 100 ms ago.',
+    short: 'Cut the lag on two drone radars that were reporting what they saw 100 ms earlier.',
     tag: 'hw', tagLabel: 'Hardware & robotics', scene: 'drone-radar',
     metric: '15°', metricLabel: 'pitch compensation + newest-packet drivers',
     facts: [['Role', 'Firmware + integration'], ['When', 'Jun – Jul 2026'], ['Where', 'Marut Drones'], ['Sensors', 'NRA24 · MR72 (77 GHz)']],
@@ -252,7 +252,7 @@ export const projects = [
     tag: 'sw', tagLabel: 'Software & AI', scene: 'cores',
     metric: '14%', metricLabel: 'faster than random order on stragglers',
     facts: [['Role', 'Solo'], ['Workloads', '3 · 1–32 workers'], ['Type', 'Systems research'], ['Stack', 'Java · scikit-learn']],
-    tldr: 'A model predicts how long each task will take, and the scheduler runs the longest ones first. I rebuilt the project properly, with real work instead of sleeps, unseen test tasks and a perfect-knowledge “oracle” to compare against, and found exactly when ML ordering helps and when it’s wasted effort.',
+    tldr: 'A model predicts how long each task will take, and the scheduler runs the longest ones first. I rebuilt the project with real work instead of sleeps, unseen test tasks and a perfect-knowledge “oracle” to compare against, and found out when ML ordering helps and when it doesn’t.',
     sections: [
       { h: 'The question', p: [
         'If you have a pile of tasks and a few CPU cores, the order you hand them out matters: start a long task last and the other cores sit idle waiting for it. The classic fix is <strong>Longest Processing Time first (LPT)</strong>, but you need to know how long tasks take before running them.',
@@ -281,7 +281,7 @@ export const projects = [
     tag: 'sw', tagLabel: 'Software & AI', scene: 'agent',
     metric: '9', metricLabel: 'package ecosystems the agent can read',
     facts: [['Team', '3 people · notABot'], ['When', 'Nov 2025'], ['Event', 'AWS Workshop Studio hackathon'], ['My part', 'GitHub data layer']],
-    tldr: 'Point it at a repository and it works out what the project is built with, what the team is working on right now and how healthy the codebase looks. I built the agent’s eyes: the layer that pulls evidence from GitHub and packages it so the model can reason over it reliably.',
+    tldr: 'Point it at a repository and it works out what the project is built with, what the team is working on right now and how healthy the codebase looks. My part was the layer that pulls evidence from GitHub and packages it so the model can work from it.',
     sections: [
       { h: 'How it works', flow: ['Repository', 'GitHub fetcher', 'Bedrock (Mistral 7B)', 'Health report', 'DynamoDB'],
         steps: [
@@ -314,7 +314,7 @@ export const projects = [
       { h: 'What I built', steps: [
         ['App architecture', 'All pages and client-side routing, including sign-up, login and phone login, plus the customer, retailer and wholesaler dashboards.'],
         ['The order flow', 'Cart to checkout to order tracking, end to end, across the React UI and the order and product service layers.'],
-        ['Smart filtering', 'Location-based (haversine distance) and category-based filtering of the product catalogue.'],
+        ['Filtering', 'Location-based (haversine distance) and category-based filtering of the product catalogue.'],
         ['Integration', 'Merged the frontend and backend branches and fixed what broke between them.'] ] },
       { h: 'Under the hood', p: [
         'Sign-in by email, Google or a one-time phone code through Firebase Auth. A <strong>placeOrder</strong> Cloud Function checks stock, decrements inventory, writes the order, clears the cart and queues the confirmation email inside one Firestore transaction, and it supports backorders on items sourced from wholesalers.' ] },
@@ -354,7 +354,7 @@ export const projects = [
     tag: 'sw', tagLabel: 'Software & AI', scene: 'tree',
     metric: '83.2%', metricLabel: 'best grid-search accuracy',
     facts: [['Role', 'Solo'], ['Models', 'Tree + forest'], ['For', 'ACM chapter ML task'], ['Stack', 'NumPy · pandas']],
-    tldr: 'To really understand how tree models work, I built them from the ground up: impurity, splits, stopping rules, bootstrapping and voting, all hand-written, and used them to predict Titanic survival.',
+    tldr: 'I wanted to understand how tree models work, so I wrote every part myself (impurity, splits, stopping rules, bootstrapping and voting) and used them to predict Titanic survival.',
     sections: [
       { h: 'What I built', steps: [
         ['Explore', 'Survival by class (63% / 47% / 24%), by sex (74% women, 19% men), by age and by fare.'],
@@ -372,22 +372,22 @@ export const projects = [
 
 export const jobs = [
   { logo: 'landus', bg: '#0b2a3f', role: 'AI Intern', org: 'Landus Cooperative', type: 'Internship', place: 'Ames, Iowa', time: 'Sep 2026 – Present', via: 'Through Iowa State’s AgTech Forum',
-    summary: 'Business analytics and AI for Landus, an Iowa farmer-owned cooperative: helping it anticipate what growers will buy and where grain prices are heading.',
-    points: ['Architecting an end-to-end AI decision-support platform with Landus leadership, built on enterprise grain, seed and crop-input transaction data.',
-      'Building ML and deep-learning forecasting pipelines that model grower purchasing cycles and commodity price movements from supply-chain and macroeconomic signals.',
-      'Designing an agentic LLM workflow (OpenAI and Anthropic APIs) that turns model forecasts into personalised procurement and grain-marketing recommendations, ready for CRM integration.'],
+    summary: 'Business analytics and AI for Landus, an Iowa farmer-owned cooperative: helping it predict what growers will buy and where grain prices are heading.',
+    points: ['Working with Landus leadership on an AI decision-support platform built on the co-op’s grain, seed and crop-input sales data.',
+      'Building ML and deep-learning models that forecast when growers buy and how commodity prices move, using supply-chain and economic data.',
+      'Designing an LLM agent workflow (OpenAI and Anthropic APIs) that turns those forecasts into buying and grain-marketing suggestions for each grower, ready to plug into the CRM.'],
     stack: ['Business analytics', 'Python', 'Time-series forecasting', 'Deep learning', 'LLM agents', 'OpenAI & Anthropic APIs', 'Data pipelines'] },
   { logo: 'trac', bg: '#83999d', role: 'Undergraduate Research Assistant', org: 'Translational AI Center (TrAC)', type: 'Research', place: 'Ames, Iowa', time: 'Oct 2026 – Present', via: 'Iowa State University',
-    summary: 'Building the sensing and control backbone of Cy4CEA, Iowa State’s indoor hydroponics testbed.',
-    points: ['Engineering the central data and safety pipeline that links crop cameras, Modbus sensor networks and PLC safety interlocks to one lab computer.',
-      'Synchronising environmental telemetry with visual crop logs, so every plant image is stored with the conditions it grew in.',
-      'Developing automated nutrient-dosing and lighting controllers designed for real-time model predictive control (MPC).',
+    summary: 'Building the sensing and control system for Cy4CEA, Iowa State’s indoor hydroponics testbed.',
+    points: ['Connecting crop cameras, Modbus sensor networks and PLC safety interlocks to one lab computer that handles the data and the safety logic.',
+      'Matching sensor readings to crop photos, so every plant image is stored with the conditions it grew in.',
+      'Writing automated nutrient-dosing and lighting controllers that are set up for real-time model predictive control (MPC).',
       'Built an interactive 3D, 21-step simulator for planning the first prototype build.'],
     stack: ['Modbus', 'PLC interlocks', 'Computer vision', 'Model predictive control', 'Python', 'three.js'], link: '#/projects/cy4cea-build', linkLabel: 'See the build simulator' },
   { logo: 'marut', bg: '#fff', role: 'Engineering Intern', org: 'Marut Drones', type: 'Internship', place: 'Hyderabad, India', time: 'Jun – Jul 2026', via: 'Production → Software Engineering',
     summary: 'Wrote flight-controller firmware for agricultural spray drones and tested it on real aircraft in the field.',
-    points: ['Engineered a 2.5 s asymmetric delay filter in ArduPilot’s surface tracking that stops false descents over wells and crop gaps while keeping instant climb response.',
-      'Cut radar lag on both terrain and obstacle sensors by pitch-compensating the mounts by 15° and rewriting UART drivers to use only the newest packet.',
+    points: ['Added a 2.5 s asymmetric delay filter to ArduPilot’s surface tracking. It stops false descents over wells and crop gaps and still climbs instantly when the crop rises.',
+      'Cut lag on both the terrain and obstacle radars by tilting the mounts 15° to offset the drone’s pitch and rewriting the UART drivers to keep only the newest packet.',
       'Designed a 400 Hz hill-climb assist that turns forward stick input into a smooth climb on terraced farms, with a 1 s radar-dropout failsafe.',
       'Started on the production line: drone assembly, wiring, sensor installation, calibration and quality inspection.'],
     stack: ['C++', 'ArduPilot', 'Embedded firmware', 'Cube Orange+', 'UART · CAN', 'Radar integration', 'Flight-log analysis'], link: '#/projects/asymmetric-delay-filter', linkLabel: 'See the drone projects', photo: ['marut_team', 'With the engineering team at Marut Drones, Hyderabad'] },
@@ -395,19 +395,19 @@ export const jobs = [
 
 export const leadership = [
   { stat: '1st', statLabel: 'Iowa Open 2026', title: 'Competitive Badminton', org: 'BITS Pilani University Team · Iowa State Badminton Club', time: 'Aug 2024 – Present',
-    points: ['Men’s Singles gold at the 2026 Iowa Open.', 'Medals for BITS Pilani at ARENA ’26, plus 2nd and 3rd place team podiums at intercollegiate tournaments.', 'Former state and national-level player in India, with 5+ years of high-performance training.'],
+    points: ['Men’s Singles gold at the 2026 Iowa Open.', 'Medals for BITS Pilani at ARENA ’26, plus 2nd and 3rd place team podiums at intercollegiate tournaments.', 'Played at state and national level in India and trained seriously for 5+ years.'],
     photos: [['runner_up_trophy', 'Boys’ team, 1st runner-up, with the BITS Pilani squad'], ['iowa_open_medal', 'Men’s Singles gold, Iowa Open 2026'], ['arena26_haul', 'The haul from ARENA ’26 at BITS Pilani, Hyderabad']] },
   { stat: '25+', statLabel: 'students represented', title: 'Student Representative', org: 'BITS Pilani – Iowa State 2+2 Program', time: 'Sep 2024 – Present',
-    points: ['Elected to represent the program’s Computer Engineering cohort to university leadership on both campuses.', 'Turn cohort-wide academic and program feedback into concrete asks for administrators.'],
+    points: ['Elected to represent the program’s Computer Engineering cohort to university leadership on both campuses.', 'Collect the cohort’s feedback on classes and the program and take specific requests to administrators.'],
     badge: 'BITS Pilani Certificate of Recognition', photo: ['bits_recognition', 'Receiving the BITS Pilani Certificate of Recognition'] },
   { stat: '950 ns', statLabel: 'response time we shipped in hardware', title: 'Team Lead · LoadSense', org: 'AMD × IEEE FPGA Hackathon', time: 'Feb – Apr 2026',
     points: ['Led a two-person team that took an FPGA energy controller from a blank page to working, timing-verified hardware.', 'Together we trained the neural network, wrote it in Verilog for a Kintex-7 FPGA and verified it in Vivado timing simulation.'],
     link: '#/projects/loadsense', linkLabel: 'See LoadSense', photo: ['loadsense_team', 'With my LoadSense teammate'] },
   { stat: '5', statLabel: 'engineers led', title: 'Team Lead · Cyclops', org: 'CprE 288, Iowa State University', time: 'Aug – Dec 2026',
-    points: ['Led a five-person team from concept to a validated courier robot, owning the system architecture, the timeline and full-system integration.', 'Wrote the robot’s low-level C drivers and brought firmware, sensors and the operator app together.'],
+    points: ['Led a five-person team from the first idea to a tested courier robot. I was in charge of the system design, the schedule and getting every part working together.', 'Wrote the robot’s low-level C drivers and brought firmware, sensors and the operator app together.'],
     link: '#/projects/cyclops', linkLabel: 'See Cyclops', photo: ['../cyclops/cybot', 'CyBot'] },
   { stat: 'Weekly', statLabel: 'tutoring sessions', title: 'Education Volunteer', org: 'Nirmaan Organization', time: 'Jan – May 2025',
-    points: ['Tutored local school children each week, helping with homework and the topics they found hardest.'] },
+    points: ['Tutored local school children every week on their homework and the topics they found hardest.'] },
 ];
 
 export const clubs = ['IEEE Student Branch', 'CSE Club', 'Data Science Club', 'Badminton Club', 'BITS Innovation Cell'];
@@ -429,7 +429,7 @@ export const certs = [
     courses: ['Supervised Machine Learning: Regression and Classification', 'Advanced Learning Algorithms', 'Unsupervised Learning, Recommenders, Reinforcement Learning'],
     skills: ['Linear & logistic regression', 'Gradient descent', 'Regularization', 'Neural networks', 'Decision trees & XGBoost', 'Clustering & anomaly detection', 'Recommender systems', 'Reinforcement learning'] },
   { logo: 'google', title: 'Student Upskilling Launchpad', by: 'Google', time: 'May 2025',
-    summary: 'Google’s student program on workplace-ready skills.',
+    summary: 'Google’s student program on skills for the workplace.',
     skills: ['Critical thinking', 'Problem solving'] },
 ]
 

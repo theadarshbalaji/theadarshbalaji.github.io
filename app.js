@@ -1,7 +1,7 @@
-import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797813515';
-import { mountScene, mountHero } from './scenes.js?v=1797813515';
-import { mountDemo } from './demos.js?v=1797813515';
-import { createStars } from './stars.js?v=1797813515';
+import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797815651';
+import { mountScene, mountHero } from './scenes.js?v=1797815651';
+import { mountDemo } from './demos.js?v=1797815651';
+import { createStars } from './stars.js?v=1797815651';
 const RESUME = 'Adarsh_Balaji_Resume.pdf';
 const DEFAULT_ACC = '#22d3ee';
 const CAT_ACC = { hw: '#ff9f43', sw: '#22d3ee' };
@@ -38,7 +38,7 @@ const ico = {
 const SECTIONS = [
   { id: 'education', n: 'Education', icon: 'cap', title: 'Where I study.', lede: 'Computer Engineering at Iowa State, by way of BITS Pilani through the 2+2 program.' },
   { id: 'work', n: 'Work', icon: 'brief', title: 'Where I’ve worked.', lede: 'Industry, research and the field: AI for a farmer-owned cooperative, sensing and control for a hydroponics testbed, and firmware on real spray drones.' },
-  { id: 'projects', n: 'Projects', icon: 'grid', title: 'Things I’ve built.', lede: 'Drone firmware, FPGA neural networks, robots and AI systems. Each one opens into a full walkthrough: the problem, the engineering and the results.' },
+  { id: 'projects', n: 'Projects', icon: 'grid', title: 'Things I’ve built.', lede: 'Drone firmware, FPGA neural networks, robots and AI systems. Open any of them for the problem, how it was built and how it turned out.' },
   { id: 'leadership', n: 'Beyond engineering', icon: 'flag', title: 'Leading, serving, competing.', lede: 'Leading teams, representing my cohort and competing on the badminton court.' },
   { id: 'certifications', n: 'Certifications', icon: 'badge', title: 'Certifications.', lede: 'Coursework I’ve taken on beyond the degree.' },
   { id: 'letters', n: 'Letters', icon: 'quote', title: 'In their words.', lede: 'What the people I’ve worked for say about my work.' },
@@ -69,10 +69,10 @@ const HPIC = { projects: 'img/cyclops/cybot.webp', work: 'img/photos/marut_team.
 const intro = `<p class="kicker hero-name">Adarsh Balaji</p><p class="avail"><i aria-hidden="true"></i>Open to Summer 2027 internships</p>`;
 const nowline = () => `<p class="nowline"><span>${icon('brief', 16)} AI Intern, <b>Landus</b></span><span>${icon('cap', 16)} Research Assistant, <b>TrAC</b></span><span>${icon('badge', 16)} <b>3.84</b> GPA</span></p>`;
 const STORY = [
-  ['me_offclock', 'Off the clock', `<p>I’m Adarsh, a Computer Engineering junior at Iowa State with a minor in Cyber-Physical Systems. I spent my first two years studying Computer Science at <b>BITS Pilani</b>, one of India’s premier engineering institutes, before transferring through its 2+2 program with Iowa State.</p>
-    <p>I work where software meets the physical world: embedded firmware, sensing and controls, and automation, with machine learning where it earns its place. I care about systems that behave the same in the field as they did on the bench.</p>`],
-  ['rack_wide', 'The Cy4CEA grow rack at TrAC', `<p>I do research at Iowa State’s <b>Translational AI Center (TrAC)</b>, the university’s hub for taking AI out of the paper and into the real world, with faculty from all seven of its colleges. There, I’m building the sensing and controls for Cy4CEA, an indoor hydroponics testbed: tying crop cameras, Modbus sensor networks and PLC safety interlocks into one data pipeline, and developing nutrient-dosing and lighting controllers designed for model predictive control.</p>
-    <p>At <b>Landus Cooperative</b>, I’m using AI to drive smarter business decisions for an Iowa farmer-owned cooperative. I’m building forecasting models that anticipate what growers will buy and where grain prices are heading, and an agentic AI layer that turns those forecasts into decisions the business can act on.</p>`],
+  ['me_offclock', 'Off the clock', `<p>I’m Adarsh, a Computer Engineering junior at Iowa State with a minor in Cyber-Physical Systems. I spent my first two years studying Computer Science at <b>BITS Pilani</b>, one of India’s top engineering schools, before transferring through its 2+2 program with Iowa State.</p>
+    <p>Most of what I build is software that runs real hardware: embedded firmware, sensing and controls, and automation, with machine learning when it actually helps. I want my systems to work as well in the field as they did on the bench.</p>`],
+  ['rack_wide', 'The Cy4CEA grow rack at TrAC', `<p>I do research at Iowa State’s <b>Translational AI Center (TrAC)</b>, the university’s center for turning AI research into tools people use, with faculty from all seven of its colleges. There, I’m building the sensing and controls for Cy4CEA, an indoor hydroponics testbed: connecting crop cameras, Modbus sensor networks and PLC safety interlocks to one data pipeline, and writing nutrient-dosing and lighting controllers built for model predictive control.</p>
+    <p>At <b>Landus Cooperative</b>, I’m using AI to help an Iowa farmer-owned cooperative make better business decisions. I’m building forecasting models for what growers will buy and where grain prices are heading, and an AI agent layer that turns those forecasts into recommendations the business can act on.</p>`],
   ['marut_team', 'With the engineering team at Marut Drones', `<p>Before that, I spent a summer at <b>Marut Drones</b> in Hyderabad writing ArduPilot firmware for agricultural spray drones and flight-testing it on real aircraft: a filter that stops false descents over irrigation wells, faster radar response, and a hill-climb assist for terraced farms.</p>`],
   ['court_days', 'Team runner-up with BITS Pilani', `<p>Away from my laptop, you’ll find me on the badminton court, where I won Men’s Singles gold at the 2026 Iowa Open, or hunting down the next great place to eat. I’m a big foodie.</p>`],
 ];
