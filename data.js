@@ -40,7 +40,7 @@ export const projects = [
     tldr: 'Warehouse aisles hide hazards that change every shift. Cyclops carries parts across the floor so a person doesn’t have to walk it. An operator drives it from a laptop without ever seeing the floor, so the robot reports everything it senses and the control app turns that into a live map: pillars, carts, parts bins, holes in the floor and the boundary tape.',
     sections: [
       { h: 'See it', gallery: [
-        ['cybot', 'The robot: an iRobot base carrying the TM4C123 LaunchPad, an LCD and a servo turret with IR and ultrasonic sensors', [[71, 12, 'IR + ultrasonic turret', 'l'], [52, 27, 'LCD status display', 'r'], [33, 41, 'Arduino UNO R4', 'l'], [19, 21, 'Status LEDs', 'l'], [44, 59, 'TM4C123 LaunchPad', 'r'], [30, 86, 'iRobot base', 'r']]],
+        ['cybot', 'The robot: an iRobot base carrying the TM4C123 LaunchPad, an LCD and a servo turret with IR and ultrasonic sensors', [[71, 12, 'IR + ultrasonic turret', 'l'], [52, 27, 'LCD status display', 'r'], [33, 41, 'Arduino UNO R4', 'l'], [19, 21, 'Status LEDs', 'r'], [44, 59, 'TM4C123 LaunchPad', 'r'], [30, 86, 'iRobot base', 'r']]],
         ['cybot_arduino', 'Status lights: an Arduino UNO R4 shows red while Cyclops moves and green once it parks', [[43, 16, 'LCD: live robot state', 'r'], [20, 38, 'Green: parked', 'r'], [25, 61, 'Red: moving', 'r'], [57, 57, 'Arduino UNO R4 WiFi', 'r'], [85, 70, 'TM4C123', 'l']]],
         ['field', 'The test course: PVC pillars and carts, a hole in the floor and a taped boundary', [[48, 74, 'Cyclops', 'r'], [42, 26, 'Hole in the floor', 'r'], [40, 9, 'Support pillars', 'r'], [66, 21, 'Equipment cart', 'l'], [41, 57, 'Parts bin', 'l'], [87, 70, 'Boundary tape', 'l']]],
         ['gui', 'The operator’s live map after a run to Bay 2, with every object and hazard the robot found', [[73, 22, 'Parked at Bay 2', 'l'], [54, 50, 'Hole, found by floor sensors', 'r'], [59, 78, 'Objects sorted by width', 'r'], [17, 9, 'Live telemetry', 'r'], [8, 82, 'Drive controls', 'r']]]] },
@@ -72,8 +72,8 @@ export const projects = [
     facts: [['Team', '3 people'], ['When', 'Nov 2026'], ['Course', 'EE 2300 · Iowa State'], ['Parts', 'LM35 · LMC660']],
     tldr: 'For EE 2300 we built a circuit that reads an LM35 temperature sensor and shows the temperature range on three LEDs. Green is lit when it’s cool, yellow comes on above 40 °C and red joins it above 100 °C. On the way back down the LEDs switch at different points (red off at 80 °C, green back at 30 °C), so they don’t flicker when the temperature sits near a threshold. There’s no microcontroller: two comparators with positive feedback do all of it.',
     sections: [
-      { h: 'See it', gallery: [
-        ['tempind/breadboard', 'The finished circuit on the breadboard', [[45, 50, 'LMC660 comparators', 'r'], [30, 12, 'Yellow LED', 'r'], [36, 7, 'Green LED', 'r'], [84, 62, 'Red LED', 'l'], [11, 70, 'Reference pots', 'r'], [66, 58, 'LM35 sensor', 'l']]],
+      { h: 'See it', wide: true, gallery: [
+        ['tempind/breadboard', 'The finished circuit on the breadboard', [[45, 50, 'LMC660 comparators', 'r'], [30, 12, 'Yellow LED', 'l'], [36, 7, 'Green LED', 'r'], [84, 62, 'Red LED', 'l'], [11, 70, 'Reference pots', 'r'], [66, 58, 'LM35 sensor', 'l']]],
         ['tempind/schematic', 'The LTspice schematic with every component value', []]] },
       { h: 'Why we picked it', p: [
         'It tied into what I was doing in CprE 2880 (Embedded Systems), where an analog sensor gives a voltage and an ADC turns it into a number. Here the same kind of voltage drives the LEDs directly, with no processor in between.' ] },
@@ -251,7 +251,7 @@ export const projects = [
     facts: [['Role', 'Team lead (2 people)'], ['When', 'Feb – Apr 2026'], ['Event', 'AMD × IEEE hackathon'], ['Hardware', 'Xilinx Kintex-7']],
     tldr: 'LoadSense is a home energy controller built entirely in FPGA logic. A tiny neural network looks at the last 16 minutes of power use and predicts whether the next minute will spike. If it will, the hardware keeps the fridge and medical gear on and sheds, delays or moves the washer and EV charger to solar or battery, with no cloud and no microcontroller.',
     video: 'https://drive.google.com/file/d/1hY0Agr6uC9YSOEl3Wt-HpUqxWSTADT84/view?usp=sharing',
-    videoFile: 'media/loadsense_demo_075x.mp4', poster: 'img/loadsense_poster.webp',
+    videoFile: 'media/loadsense_demo_075x.mp4', poster: 'img/loadsense_poster16.webp',
     sections: [
       { h: 'The problem', p: [
         'Household demand spikes are expensive and stress the grid. Most smart-energy products react after the spike, and send data to the cloud to decide what to switch. We wanted something that <strong>predicts</strong> the spike and acts locally, fast enough that the decision is effectively instant.' ] },

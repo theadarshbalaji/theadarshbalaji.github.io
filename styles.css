@@ -952,3 +952,22 @@ pre.code{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .srow3.flip{grid-template-columns:250px minmax(0,1fr)}
 .story .srow3:nth-child(2){grid-template-columns:340px minmax(0,1fr)}
 @media(max-width:640px){.srow3,.srow3.flip{grid-template-columns:minmax(0,1fr) 140px}.story .srow3:nth-child(2){grid-template-columns:minmax(0,1fr) 150px}}
+/* ---------- bug-fix pass (Dec 2026) ---------- */
+.pnav b{overflow-wrap:break-word;word-break:normal;hyphens:none}
+.gallery.wide{grid-template-columns:minmax(0,1fr)}
+@media(max-width:640px){
+  .pnav b{font-size:16px;line-height:1.25}
+  .clist2 .cl b{font-size:14.5px;overflow-wrap:anywhere;word-break:normal}
+  .story .srow3,.story .srow3.flip,.story .srow3:nth-child(2){grid-template-columns:minmax(0,1fr);gap:14px}
+  .story .srow3 .sph3,.story .srow3.flip .sph3{order:2;max-width:260px}
+  .story .srow3:nth-child(2) .sph3{max-width:100%}
+  .load small,.load .crit,.load em{position:static;display:block}
+}
+.snav b{overflow-wrap:break-word;word-break:normal;hyphens:none}
+@media(max-width:640px){
+  .snav b{font-size:16px;line-height:1.25}
+  .clist2 .cl b{overflow-wrap:normal}
+  .gallery.wide .tg{display:none}
+}
+@media(max-width:640px){.snav a{padding:18px 18px}}
+.gallery.wide{max-width:780px}

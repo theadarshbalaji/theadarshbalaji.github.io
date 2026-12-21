@@ -1,7 +1,7 @@
-import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797829026';
-import { mountScene, mountHero } from './scenes.js?v=1797829026';
-import { mountDemo } from './demos.js?v=1797829026';
-import { createStars } from './stars.js?v=1797829026';
+import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797829503';
+import { mountScene, mountHero } from './scenes.js?v=1797829503';
+import { mountDemo } from './demos.js?v=1797829503';
+import { createStars } from './stars.js?v=1797829503';
 const RESUME = 'Adarsh_Balaji_Resume.pdf';
 const DEFAULT_ACC = '#22d3ee';
 const CAT_ACC = { hw: '#ff9f43', sw: '#22d3ee' };
@@ -167,7 +167,7 @@ function projectsPage() {
 
 function section(s) {
   let b = '';
-  if (s.gallery) return `<section class="gal reveal"><h2 class="title" style="font-size:clamp(28px,3vw,40px)">${s.h}</h2><div class="gallery">${s.gallery.map(([f, cap, L]) => `<figure><button type="button" class="zoom" data-src="img/${f.includes('/') ? f : 'cyclops/' + f}.webp" data-cap="${cap}" aria-label="Enlarge photo: ${cap}"><img src="img/${f.includes('/') ? f : 'cyclops/' + f}.webp" alt="${cap}" loading="lazy" decoding="async">${tags(L)}</button><figcaption>${cap}</figcaption></figure>`).join('')}</div></section>`;
+  if (s.gallery) return `<section class="gal reveal"><h2 class="title" style="font-size:clamp(28px,3vw,40px)">${s.h}</h2><div class="gallery${s.wide ? ' wide' : ''}">${s.gallery.map(([f, cap, L]) => `<figure><button type="button" class="zoom" data-src="img/${f.includes('/') ? f : 'cyclops/' + f}.webp" data-cap="${cap}" aria-label="Enlarge photo: ${cap}"><img src="img/${f.includes('/') ? f : 'cyclops/' + f}.webp" alt="${cap}" loading="lazy" decoding="async">${tags(L)}</button><figcaption>${cap}</figcaption></figure>`).join('')}</div></section>`;
   if (s.p && !s.flow) b += s.p.map(t => `<p>${t}</p>`).join('');
   if (s.flow) b += `<div class="flow">${s.flow.map((f, i) => `${i ? '<i>→</i>' : ''}<span class="${i === Math.floor(s.flow.length / 2) ? 'hl' : ''}">${f}</span>`).join('')}</div>` + (s.p ? s.p.map(t => `<p>${t}</p>`).join('') : '');
   if (s.steps) b += `<ol class="steps" style="margin:0;padding:0">${s.steps.map(([t, d]) => `<li><div><b>${t}</b>${d}</div></li>`).join('')}</ol>`;
@@ -261,8 +261,8 @@ function certsPage() {
 const EMAIL = 'adarshbhyd@gmail.com';
 const CONTACTS = [
   ['mailto:adarshbhyd@gmail.com', `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>`, 'Email', 'adarshbhyd@gmail.com', '↗', ''],
-  ['https://www.linkedin.com/in/theadarshbalaji/', `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0"/></svg>`, 'LinkedIn', 'linkedin.com/in/theadarshbalaji', '↗', 'target="_blank" rel="noopener"'],
-  ['https://github.com/theadarshbalaji', `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>`, 'GitHub', 'github.com/theadarshbalaji', '↗', 'target="_blank" rel="noopener"'],
+  ['https://www.linkedin.com/in/theadarshbalaji/', `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0"/></svg>`, 'LinkedIn', 'linkedin.com/in/<wbr>theadarshbalaji', '↗', 'target="_blank" rel="noopener"'],
+  ['https://github.com/theadarshbalaji', `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>`, 'GitHub', 'github.com/<wbr>theadarshbalaji', '↗', 'target="_blank" rel="noopener"'],
   ['Adarsh_Balaji_Resume.pdf', `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M12 11v6M9 14l3 3 3-3"/></svg>`, 'Résumé', 'Download the PDF', '↓', 'target="_blank" rel="noopener"'],
 ];
 function contactPage() {
