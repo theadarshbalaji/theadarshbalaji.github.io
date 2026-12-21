@@ -1,7 +1,7 @@
-import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797829503';
-import { mountScene, mountHero } from './scenes.js?v=1797829503';
-import { mountDemo } from './demos.js?v=1797829503';
-import { createStars } from './stars.js?v=1797829503';
+import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797853146';
+import { mountScene, mountHero } from './scenes.js?v=1797853146';
+import { mountDemo } from './demos.js?v=1797853146';
+import { createStars } from './stars.js?v=1797853146';
 const RESUME = 'Adarsh_Balaji_Resume.pdf';
 const DEFAULT_ACC = '#22d3ee';
 const CAT_ACC = { hw: '#ff9f43', sw: '#22d3ee' };
@@ -81,7 +81,7 @@ function homeAbout() {
     <div class="ha-main">
       <header class="ha-head">
         <div><h1 class="hs-name">Adarsh Balaji</h1>
-          <p class="ha-role"><span>Computer Engineering @ Iowa State · Embedded systems, sensing & controls</span><span>AI & business analytics @ Landus · Research @ TrAC</span></p>
+          <p class="ha-role"><span>Computer Engineering @ Iowa State · Embedded systems, sensing & controls</span><span>AI & Business analytics @ Landus · Research @ TrAC</span></p>
           <p class="avail"><i aria-hidden="true"></i>Open to Summer 2027 internships</p></div>
       </header>
       <div class="story">${STORY.map(([img, cap, html], i) => `<div class="srow3${i % 2 ? ' flip' : ''} reveal">
