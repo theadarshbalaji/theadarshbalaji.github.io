@@ -394,18 +394,18 @@ export const jobs = [
 ];
 
 export const leadership = [
-  { stat: '25+', statLabel: 'students represented', title: 'Student Representative', org: 'BITS Pilani – Iowa State 2+2 Program', time: 'Sep 2024 – Present',
-    points: ['Elected to represent the program’s Computer Engineering cohort to university leadership on both campuses.', 'Turn cohort-wide academic and program feedback into concrete asks for administrators.'],
-    badge: 'BITS Pilani Certificate of Recognition', photo: ['bits_recognition', 'Receiving the BITS Pilani Certificate of Recognition'] },
-  { stat: '5', statLabel: 'engineers led', title: 'Team Lead · Cyclops', org: 'CprE 288, Iowa State University', time: 'Aug – Dec 2026',
-    points: ['Led a five-person team from concept to a validated courier robot, owning the system architecture, the timeline and full-system integration.', 'Wrote the robot’s low-level C drivers and brought firmware, sensors and the operator app together.'],
-    link: '#/projects/cyclops', linkLabel: 'See Cyclops', photo: ['../cyclops/cybot', 'CyBot'] },
-  { stat: '950 ns', statLabel: 'response time we shipped in hardware', title: 'Team Lead · LoadSense', org: 'AMD × IEEE FPGA Hackathon', time: 'Feb – Apr 2026',
-    points: ['Led a two-person team that took an FPGA energy controller from a blank page to working, timing-verified hardware.', 'Together we trained the neural network, wrote it in Verilog for a Kintex-7 FPGA and verified it in Vivado timing simulation.'],
-    link: '#/projects/loadsense', linkLabel: 'See LoadSense', photo: ['loadsense_team', 'With my LoadSense teammate'] },
   { stat: '1st', statLabel: 'Iowa Open 2026', title: 'Competitive Badminton', org: 'BITS Pilani University Team · Iowa State Badminton Club', time: 'Aug 2024 – Present',
     points: ['Men’s Singles gold at the 2026 Iowa Open.', 'Medals for BITS Pilani at ARENA ’26, plus 2nd and 3rd place team podiums at intercollegiate tournaments.', 'Former state and national-level player in India, with 5+ years of high-performance training.'],
     photos: [['runner_up_trophy', 'Boys’ team, 1st runner-up, with the BITS Pilani squad'], ['iowa_open_medal', 'Men’s Singles gold, Iowa Open 2026'], ['arena26_haul', 'The haul from ARENA ’26 at BITS Pilani, Hyderabad']] },
+  { stat: '25+', statLabel: 'students represented', title: 'Student Representative', org: 'BITS Pilani – Iowa State 2+2 Program', time: 'Sep 2024 – Present',
+    points: ['Elected to represent the program’s Computer Engineering cohort to university leadership on both campuses.', 'Turn cohort-wide academic and program feedback into concrete asks for administrators.'],
+    badge: 'BITS Pilani Certificate of Recognition', photo: ['bits_recognition', 'Receiving the BITS Pilani Certificate of Recognition'] },
+  { stat: '950 ns', statLabel: 'response time we shipped in hardware', title: 'Team Lead · LoadSense', org: 'AMD × IEEE FPGA Hackathon', time: 'Feb – Apr 2026',
+    points: ['Led a two-person team that took an FPGA energy controller from a blank page to working, timing-verified hardware.', 'Together we trained the neural network, wrote it in Verilog for a Kintex-7 FPGA and verified it in Vivado timing simulation.'],
+    link: '#/projects/loadsense', linkLabel: 'See LoadSense', photo: ['loadsense_team', 'With my LoadSense teammate'] },
+  { stat: '5', statLabel: 'engineers led', title: 'Team Lead · Cyclops', org: 'CprE 288, Iowa State University', time: 'Aug – Dec 2026',
+    points: ['Led a five-person team from concept to a validated courier robot, owning the system architecture, the timeline and full-system integration.', 'Wrote the robot’s low-level C drivers and brought firmware, sensors and the operator app together.'],
+    link: '#/projects/cyclops', linkLabel: 'See Cyclops', photo: ['../cyclops/cybot', 'CyBot'] },
   { stat: 'Weekly', statLabel: 'tutoring sessions', title: 'Education Volunteer', org: 'Nirmaan Organization', time: 'Jan – May 2025',
     points: ['Tutored local school children each week, helping with homework and the topics they found hardest.'] },
 ];
