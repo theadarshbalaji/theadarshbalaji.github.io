@@ -941,3 +941,8 @@ pre.code{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .ha-role{max-width:none;text-align:left}
 .ha-role span{display:block}
 @media(min-width:760px){.ha-role span:first-child{white-space:nowrap}}
+/* logo: whole wordmark in the rainbow */
+.logo{background:linear-gradient(90deg,#ff5f5f,#ff9f43,#facc15,#4ade80,#22d3ee,#60a5fa,#a78bfa,#ff5f5f,#ff9f43,#facc15,#4ade80,#22d3ee,#60a5fa,#a78bfa,#ff5f5f);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:rbl 8s linear infinite}
+@keyframes rbl{to{background-position:-200% 0}}
+.logo b{background:none;animation:none;-webkit-text-fill-color:inherit}
+@media (prefers-reduced-motion:reduce){.logo{animation:none}}
