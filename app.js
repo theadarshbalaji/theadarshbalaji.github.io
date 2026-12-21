@@ -1,7 +1,7 @@
-import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797877284';
-import { mountScene, mountHero } from './scenes.js?v=1797877284';
-import { mountDemo } from './demos.js?v=1797877284';
-import { createStars } from './stars.js?v=1797877284';
+import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797879378';
+import { mountScene, mountHero } from './scenes.js?v=1797879378';
+import { mountDemo } from './demos.js?v=1797879378';
+import { createStars } from './stars.js?v=1797879378';
 const RESUME = 'Adarsh_Balaji_Resume.pdf';
 const DEFAULT_ACC = '#22d3ee';
 const CAT_ACC = { hw: '#ff9f43', sw: '#22d3ee' };
@@ -85,7 +85,7 @@ function homeAbout() {
           <p class="avail"><i aria-hidden="true"></i>Open to Summer 2027 internships</p></div>
       </header>
       <div class="story">${STORY.map(([img, cap, html], i) => `<div class="srow3${i % 2 ? ' flip' : ''} reveal">
-        <figure class="sph3"><img src="img/photos/${img}.webp" alt="${cap}" loading="${i ? 'lazy' : 'eager'}" decoding="async"><figcaption>${cap}</figcaption></figure>
+        <figure class="sph3"><img src="img/photos/${img}.webp" alt="${cap}" loading="${i > 1 ? 'lazy' : 'eager'}" decoding="async"><figcaption>${cap}</figcaption></figure>
         <div class="stext">${html}</div></div>`).join('')}</div>
       <div class="more"><h2>Want to know more about me?</h2>
         <nav class="morenav" aria-label="Sections">${SECTIONS.map(x => `<a href="#/${x.id}">${icon(x.icon, 18)}<b>${x.n}</b><span class="go" aria-hidden="true">→</span></a>`).join('')}</nav></div>
