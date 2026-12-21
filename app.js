@@ -1,7 +1,7 @@
-import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797822373';
-import { mountScene, mountHero } from './scenes.js?v=1797822373';
-import { mountDemo } from './demos.js?v=1797822373';
-import { createStars } from './stars.js?v=1797822373';
+import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797824344';
+import { mountScene, mountHero } from './scenes.js?v=1797824344';
+import { mountDemo } from './demos.js?v=1797824344';
+import { createStars } from './stars.js?v=1797824344';
 const RESUME = 'Adarsh_Balaji_Resume.pdf';
 const DEFAULT_ACC = '#22d3ee';
 const CAT_ACC = { hw: '#ff9f43', sw: '#22d3ee' };
@@ -168,7 +168,7 @@ function projectsPage() {
 
 function section(s) {
   let b = '';
-  if (s.gallery) return `<section class="gal reveal"><h2 class="title" style="font-size:clamp(28px,3vw,40px)">${s.h}</h2><div class="gallery">${s.gallery.map(([f, cap, L]) => `<figure><button type="button" class="zoom" data-src="img/cyclops/${f}.webp" data-cap="${cap}" aria-label="Enlarge photo: ${cap}"><img src="img/cyclops/${f}.webp" alt="${cap}" loading="lazy" decoding="async">${tags(L)}</button><figcaption>${cap}</figcaption></figure>`).join('')}</div></section>`;
+  if (s.gallery) return `<section class="gal reveal"><h2 class="title" style="font-size:clamp(28px,3vw,40px)">${s.h}</h2><div class="gallery">${s.gallery.map(([f, cap, L]) => `<figure><button type="button" class="zoom" data-src="img/${f.includes('/') ? f : 'cyclops/' + f}.webp" data-cap="${cap}" aria-label="Enlarge photo: ${cap}"><img src="img/${f.includes('/') ? f : 'cyclops/' + f}.webp" alt="${cap}" loading="lazy" decoding="async">${tags(L)}</button><figcaption>${cap}</figcaption></figure>`).join('')}</div></section>`;
   if (s.p && !s.flow) b += s.p.map(t => `<p>${t}</p>`).join('');
   if (s.flow) b += `<div class="flow">${s.flow.map((f, i) => `${i ? '<i>→</i>' : ''}<span class="${i === Math.floor(s.flow.length / 2) ? 'hl' : ''}">${f}</span>`).join('')}</div>` + (s.p ? s.p.map(t => `<p>${t}</p>`).join('') : '');
   if (s.steps) b += `<ol class="steps" style="margin:0;padding:0">${s.steps.map(([t, d]) => `<li><div><b>${t}</b>${d}</div></li>`).join('')}</ol>`;
@@ -185,7 +185,7 @@ function project(slug) {
   return `<div class="wrap cat-${p.tag}">
     <section class="phero">
       <div><a class="back" href="#/projects">← All projects</a><p class="kicker" style="margin:14px 0 0">${p.tagLabel} <span class="pdate">${p.date}</span></p><h1 class="ptitle">${p.title}</h1><p class="lede">${p.short}</p>
-        <div class="row" style="margin-top:28px">${links || '<span class="pill" style="cursor:default">Code not public</span>'}</div></div>
+        <div class="row" style="margin-top:28px">${links || (p.noCode ? '' : '<span class="pill" style="cursor:default">Code not public</span>')}</div></div>
       <canvas id="p3d" aria-label="3D illustration of ${p.title}" role="img"></canvas>
     </section>
     <div class="facts reveal">${p.facts.map(([k, v]) => `<div><b>${k}</b><span>${v}</span></div>`).join('')}</div>

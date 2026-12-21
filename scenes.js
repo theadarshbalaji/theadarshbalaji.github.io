@@ -304,8 +304,33 @@ function badminton(canvas) {
   S.start(); return S;
 }
 
+function thermo(canvas) {
+  const S = stage(canvas, { pos: [0, 4.6, 10], look: [0, 1.3, 0] });
+  const board = new THREE.Mesh(new THREE.BoxGeometry(6.4, .2, 3.4), std({ color: 0xe8e6e1, roughness: .9 })); board.position.y = -.1; S.pivot.add(board);
+  for (let r = 0; r < 2; r++) for (let k = 0; k < 24; k++) { const h = new THREE.Mesh(new THREE.BoxGeometry(.06, .02, .06), std({ color: 0x9ca3af })); h.position.set(-2.9 + k * .25, .01, r ? 1.4 : -1.4); S.pivot.add(h); }
+  const ic = new THREE.Mesh(new THREE.BoxGeometry(1.2, .22, .55), std({ color: 0x1d1d24 })); ic.position.set(-.6, .11, 0); S.pivot.add(ic);
+  S.pivot.add(at(label('LMC660', { sub: '2 comparators + hysteresis', scale: .7 }), -.2, .8, 1.4));
+  const sensor = new THREE.Mesh(new THREE.CylinderGeometry(.18, .18, .45, 20, 1, false, 0, Math.PI * 1.2), std({ color: 0x1d1d24 })); sensor.position.set(-2.4, .3, 0); S.pivot.add(sensor);
+  S.pivot.add(at(label('LM35', { sub: '10 mV / °C', scale: .7 }), -1.75, 1.45, .6));
+  const cols = [0x4ade80, 0xfacc15, 0xff5f5f], leds = cols.map((c, i) => { const g = new THREE.Group(); g.position.set(1.4 + i * .7, 0, 0); const dome = new THREE.Mesh(new THREE.CapsuleGeometry(.22, .32, 6, 16), new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0, transparent: true, opacity: .9 })); dome.position.y = .45; g.add(dome); for (const x of [-.06, .06]) { const leg = new THREE.Mesh(new THREE.CylinderGeometry(.015, .015, .3), std({ color: 0xd4d4d4, metalness: .9 })); leg.position.set(x, .12, 0); g.add(leg); } const halo = new THREE.Mesh(new THREE.SphereGeometry(.42, 16, 16), new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0, depthWrite: false })); halo.position.y = .5; g.add(halo); S.pivot.add(g); return { dome, halo }; });
+  // thermometer
+  const tube = new THREE.Mesh(new THREE.CylinderGeometry(.16, .16, 2.6, 20, 1, true), new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: .15, depthWrite: false })); tube.position.set(-2.4, 2.6, -1); S.pivot.add(tube);
+  const fill = new THREE.Mesh(new THREE.CylinderGeometry(.1, .1, 1, 16), new THREE.MeshBasicMaterial({ color: 0xff9f43 })); S.pivot.add(fill);
+  const bulb = new THREE.Mesh(new THREE.SphereGeometry(.26, 18, 18), fill.material); bulb.position.set(-2.4, 1.2, -1); S.pivot.add(bulb);
+  S.pivot.add(at(label('temperature', { scale: .6 }), -2.4, 4.2, -1));
+  S.pivot.add(at(label('rises: 40 °C → yellow, 100 °C → red', { scale: .6 }), 2.1, 2.2, -1)); S.pivot.add(at(label('falls: 80 °C → red off, 30 °C → green', { scale: .6 }), 2.1, 1.7, -1));
+  let warm = false, hot = false;
+  S.tick = t => {
+    const T = 62 - 50 * Math.cos(t * .45);
+    if (T > 40) warm = true; if (T < 30) warm = false; if (T > 100) hot = true; if (T < 80) hot = false;
+    const h = 2.4 * (T - 10) / 110; fill.scale.y = Math.max(.01, h); fill.position.set(-2.4, 1.3 + h / 2, -1);
+    [!warm, warm, hot].forEach((on, i) => { leds[i].dome.material.emissiveIntensity = on ? 1.6 : 0; leds[i].dome.material.opacity = on ? 1 : .35; leds[i].halo.material.opacity = on ? .22 : 0; });
+  };
+  S.start(); return S;
+}
+
 const market = c => graph(c, [['Wholesaler', 'bulk stock'], ['Retailer', 'restocks · sells'], ['placeOrder', 'one transaction'], ['Customer', 'nearby shops']], 'stock never goes negative');
 const agent = c => graph(c, [['GitHub repo', 'manifests · PRs · commits'], ['Fetcher', 'LLM-ready bundle'], ['Bedrock', 'Mistral 7B'], ['DynamoDB', 'report history']], '“Health score: 92/100”');
-const map = { market, agent, 'drone-gap': droneGap, 'drone-radar': droneRadar, 'drone-terrace': droneTerrace, robot, chip, cores, rack, db, tree, graph, badminton };
+const map = { market, agent, 'drone-gap': droneGap, 'drone-radar': droneRadar, 'drone-terrace': droneTerrace, robot, chip, thermo, cores, rack, db, tree, graph, badminton };
 export function mountScene(canvas, kind) { return (map[kind] || graph)(canvas); }
 export function mountHero(canvas, style) { return hero(canvas, style); }

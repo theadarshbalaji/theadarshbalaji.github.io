@@ -62,6 +62,34 @@ export const projects = [
     repoUrl: 'https://github.com/ambvish/Cyclops',
   },
   {
+    slug: 'temperature-indicator',
+    hue: '#facc15',
+    date: 'Nov 2026',
+    title: 'Temperature Indicator Circuit',
+    short: 'An analog circuit that lights green, yellow or red LEDs from a temperature sensor, with separate switch points for heating and cooling.',
+    tag: 'hw', tagLabel: 'Hardware & robotics', scene: 'thermo', noCode: true,
+    metric: '±0.10 V', metricLabel: 'every switch point within 0.05–0.10 V of its target',
+    facts: [['Team', '3 people'], ['When', 'Nov 2026'], ['Course', 'EE 2300 · Iowa State'], ['Parts', 'LM35 · LMC660']],
+    tldr: 'For EE 2300 we built a circuit that reads an LM35 temperature sensor and shows the temperature range on three LEDs. Green is lit when it’s cool, yellow comes on above 40 °C and red joins it above 100 °C. On the way back down the LEDs switch at different points (red off at 80 °C, green back at 30 °C), so they don’t flicker when the temperature sits near a threshold. There’s no microcontroller: two comparators with positive feedback do all of it.',
+    sections: [
+      { h: 'See it', gallery: [
+        ['tempind/breadboard', 'The finished circuit on the breadboard', [[45, 50, 'LMC660 comparators', 'r'], [30, 12, 'Yellow LED', 'r'], [36, 7, 'Green LED', 'r'], [84, 62, 'Red LED', 'l'], [11, 70, 'Reference pots', 'r'], [66, 58, 'LM35 sensor', 'l']]],
+        ['tempind/schematic', 'The LTspice schematic with every component value', []]] },
+      { h: 'Why we picked it', p: [
+        'It tied into what I was doing in CprE 2880 (Embedded Systems), where an analog sensor gives a voltage and an ADC turns it into a number. Here the same kind of voltage drives the LEDs directly, with no processor in between.' ] },
+      { h: 'How it works', steps: [
+        ['Sensor', 'The LM35 outputs 10 mV per °C, so 40 °C is 0.40 V and 100 °C is 1.00 V. That voltage goes to both comparators.'],
+        ['Comparator 1', 'Switches between green and yellow. Its reference is set by a 10 kΩ pot, and a 470 kΩ feedback resistor gives it hysteresis.'],
+        ['Comparator 2', 'Turns the red LED on and off. Its reference comes from a 1 kΩ pot, with 150 kΩ of feedback.'],
+        ['Hysteresis', 'Feedback from each comparator’s output moves its own threshold, so the rising and falling switch points are different and the LEDs don’t chatter.'],
+        ['LEDs', 'Each LED has a 1.5 kΩ resistor. Green sits between output 1 and ground; yellow and red sit between +5 V and their comparator outputs.'] ] },
+      { h: 'Results', results: [['4 / 4', 'switch points measured on the breadboard'], ['0.05–0.10 V', 'off from the calculated targets']],
+        table: [['Switch point (target)', 'Measured'], ['Green → yellow, rising (40 °C, 0.40 V)', '0.50 V (50 °C)'], ['Red on, rising (100 °C, 1.00 V)', '1.10 V (110 °C)'], ['Red off, falling (80 °C, 0.80 V)', '0.70 V (70 °C)'], ['Yellow → green, falling (30 °C, 0.30 V)', '0.25 V (25 °C)']],
+        p: ['We worked out the resistor values by hand, checked the switching sequence with an LTspice transient run, then tuned the reference pots on the breadboard. The circuit was demonstrated to the lab supervisor.'] },
+    ],
+    stack: ['LM35', 'LMC660', 'Comparators with hysteresis', 'LTspice', 'Breadboarding'],
+  },
+  {
     slug: 'hill-climb-assist',
     hue: '#a3e635',
     date: 'Jun – Jul 2026',
