@@ -42,8 +42,8 @@ export const projects = [
       { h: 'See it', gallery: [
         ['cybot', 'The robot: an iRobot base carrying the TM4C123 LaunchPad, an LCD and a servo turret with IR and ultrasonic sensors', [[71, 12, 'IR + ultrasonic turret', 'l'], [52, 27, 'LCD status display', 'r'], [33, 41, 'Arduino UNO R4', 'l'], [19, 21, 'Status LEDs', 'r'], [44, 59, 'TM4C123 LaunchPad', 'r'], [30, 86, 'iRobot base', 'r']]],
         ['cybot_arduino', 'Status lights: an Arduino UNO R4 shows red while Cyclops moves and green once it parks', [[43, 16, 'LCD: live robot state', 'r'], [20, 38, 'Green: parked', 'r'], [25, 61, 'Red: moving', 'r'], [57, 57, 'Arduino UNO R4 WiFi', 'r'], [85, 70, 'TM4C123', 'l']]],
-        ['field', 'The test course: PVC pillars and carts, a hole in the floor and a taped boundary', [[48, 74, 'Cyclops', 'r'], [42, 26, 'Hole in the floor', 'r'], [40, 9, 'Support pillars', 'r'], [66, 21, 'Equipment cart', 'l'], [41, 57, 'Parts bin', 'l'], [87, 70, 'Boundary tape', 'l']]],
-        ['gui', 'The operator’s live map after a run to Bay 2, with every object and hazard the robot found', [[73, 22, 'Parked at Bay 2', 'l'], [54, 50, 'Hole, found by floor sensors', 'r'], [59, 78, 'Objects sorted by width', 'r'], [17, 9, 'Live telemetry', 'r'], [8, 82, 'Drive controls', 'r']]]] },
+        ['field', 'The test course: PVC pillars and carts, a hole in the floor and a taped boundary', [[48, 74, 'Cyclops', 'l'], [42, 26, 'Hole in the floor', 'l'], [40, 9, 'Support pillars', 'r'], [66, 21, 'Equipment cart', 'r'], [41, 57, 'Parts bin', 'l'], [87, 62, 'Boundary tape', 'l']]],
+        ['gui', 'The operator’s live map after a run to Bay 2, with every object and hazard the robot found', [[73, 22, 'Parked at Bay 2', 'l'], [54, 50, 'Hole, found by floor sensors', 'l'], [59, 78, 'Sorted by width', 'r'], [17, 9, 'Live telemetry', 'r'], [8, 82, 'Drive controls', 'r']]]] },
       { h: 'The problem', p: [
         'Warehousing injury rates run at more than twice the national average, and many accidents come from hazards that move between shifts: a hatch left open, a cart parked in an aisle. People watching out for them often react too late.',
         'So we took the person out of the aisle. The robot makes the trip, and its sensors find the hazards instead of someone’s memory of the floor.' ] },
@@ -232,9 +232,9 @@ export const projects = [
         ['Single-column + composite indexes', 'In-memory maps from a value straight to its record IDs, plus multi-column keys (e.g. semester and year) answered in one lookup.'],
         ['Index-aware planning', 'When a query fixes an indexed column to a constant, the planner swaps the table scan for an index lookup, composite indexes first.'] ] },
       { h: 'Results', table: [['Query', 'Baseline → optimized + indexed'],
-        ['Q1 · 4-table join', '1,097 s, 6.0M block accesses → 0.15 s, 353'],
-        ['Q2', '0.16 s, 1,011 → 0.026 s, 179'],
-        ['Q3', '0.051 s, 310 → 0.005 s, 33'] ] },
+        ['Q1 · 4-table join', '1,097 s, 6.0M block accesses → 0.15 s, 353 block accesses'],
+        ['Q2 · Student + Enrollment join', '0.16 s, 1,011 block accesses → 0.026 s, 179 block accesses'],
+        ['Q3 · Instructor + Section join', '0.051 s, 310 block accesses → 0.005 s, 33 block accesses'] ] },
     ],
     stack: ['Python', 'Query optimization', 'Indexing', 'Relational algebra', 'Benchmarking'],
     repo: 'DBMS_Project2',
