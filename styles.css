@@ -946,3 +946,4 @@ pre.code{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 @keyframes rbl{to{background-position:-200% 0}}
 .logo b{background:none;animation:none;-webkit-text-fill-color:inherit}
 @media (prefers-reduced-motion:reduce){.logo{animation:none}}
+.ha-face{border:0;background:none}
