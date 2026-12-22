@@ -1,7 +1,7 @@
-import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797951159';
-import { mountScene, mountHero } from './scenes.js?v=1797951159';
-import { mountDemo } from './demos.js?v=1797951159';
-import { createStars } from './stars.js?v=1797951159';
+import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1797951169';
+import { mountScene, mountHero } from './scenes.js?v=1797951169';
+import { mountDemo } from './demos.js?v=1797951169';
+import { createStars } from './stars.js?v=1797951169';
 const RESUME = 'Adarsh_Balaji_Resume.pdf';
 const DEFAULT_ACC = '#22d3ee';
 const CAT_ACC = { hw: '#ff9f43', sw: '#22d3ee' };
@@ -67,7 +67,7 @@ const preview = {
 const HOME = new URLSearchParams(location.search).get('home') || 'about';
 const HPIC = { projects: 'img/cyclops/cybot.webp', work: 'img/photos/marut_team.webp', education: 'img/photos/rack.webp', leadership: 'img/photos/runner_up_trophy.webp', letters: 'img/photos/marut_team.webp', certifications: 'img/me/standing.webp', contact: 'img/me/seated.webp' };
 const intro = `<p class="kicker hero-name">Adarsh Balaji</p><p class="avail"><i aria-hidden="true"></i>Open to Summer 2027 internships</p>`;
-const nowline = () => `<p class="nowline"><span>${icon('brief', 16)} AI Intern, <b>Landus</b></span><span>${icon('cap', 16)} Research Assistant, <b>TrAC</b></span><span>${icon('badge', 16)} <b>3.84</b> GPA</span></p>`;
+const nowline = () => `<p class="nowline"><span>${icon('brief', 16)} AI Intern, <b>Landus</b></span><span>${icon('cap', 16)} Research Assistant, <b>TrAC</b></span><span>${icon('badge', 16)} <b>3.76</b> GPA</span></p>`;
 const STORY = [
   ['me_desk', 'Caught mid-smile', `<p>I’m Adarsh, a Computer Engineering junior at Iowa State with a minor in Cyber-Physical Systems. I spent my first two years studying Computer Science at <b>BITS Pilani</b>, one of India’s top engineering schools, before transferring through its 2+2 program with Iowa State.</p>
     <p>Most of what I build is software that runs real hardware: embedded firmware, sensing and controls, and automation, with machine learning when it actually helps. I want my systems to work as well in the field as they did on the bench.</p>`],
@@ -133,7 +133,7 @@ function home() {
       <p class="avail"><i aria-hidden="true"></i>Open to Summer 2027 internships</p>
       <h1><span class="line"><span>I build systems</span></span><span class="line"><span>that sense,</span></span><span class="line"><span><em>decide</em> and act.</span></span></h1>
       <p class="lede">Computer Engineering at Iowa State. I write flight firmware that flies on real drones, put neural networks into FPGA logic, and build AI that helps farmers decide.</p>
-      <p class="nowline"><span>${icon('brief', 16)} AI Intern, <b>Landus</b></span><span>${icon('cap', 16)} Research Assistant, <b>TrAC</b></span><span>${icon('badge', 16)} <b>3.84</b> GPA</span></p>
+      <p class="nowline"><span>${icon('brief', 16)} AI Intern, <b>Landus</b></span><span>${icon('cap', 16)} Research Assistant, <b>TrAC</b></span><span>${icon('badge', 16)} <b>3.76</b> GPA</span></p>
     </div>
   </section>
   <section class="hubsec"><div class="wrap">
