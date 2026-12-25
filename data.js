@@ -399,12 +399,12 @@ export const projects = [
 ];
 
 export const jobs = [
-  { logo: 'landus', bg: '#0b2a3f', role: 'AI Intern', org: 'Landus Cooperative', type: 'Internship', place: 'Ames, Iowa', time: 'Oct 2026 – Present', via: 'Through Iowa State’s AgTech Forum',
+  { logo: 'landus', bg: '#0b2a3f', role: 'AI and Business Analytics Intern', org: 'Landus Cooperative', type: 'Internship', place: 'Ames, Iowa', time: 'Oct 2026 – Present', via: 'Through Iowa State’s AgTech Forum',
     summary: 'Business analytics and AI for Landus, an Iowa farmer-owned cooperative: helping it predict what growers will buy and where grain prices are heading.',
     points: ['Working with Landus leadership on an AI decision-support platform built on the co-op’s grain, seed and crop-input sales data.',
       'Building ML and deep-learning models that forecast when growers buy and how commodity prices move, using supply-chain and economic data.',
-      'Designing an LLM agent workflow (OpenAI and Anthropic APIs) that turns those forecasts into buying and grain-marketing suggestions for each grower, ready to plug into the CRM.'],
-    stack: ['Business analytics', 'Python', 'Time-series forecasting', 'Deep learning', 'LLM agents', 'OpenAI & Anthropic APIs', 'Data pipelines'] },
+      'Designing an LLM agent workflow (Anthropic’s Claude API) that turns those forecasts into buying and grain-marketing suggestions for each grower, ready to plug into the CRM.'],
+    stack: ['Business analytics', 'Python', 'Time-series forecasting', 'Deep learning', 'LLM agents', 'Anthropic Claude API', 'Data pipelines'] },
   { logo: 'trac', bg: '#83999d', role: 'Undergraduate Research Assistant', org: 'Translational AI Center (TrAC)', type: 'Research', place: 'Ames, Iowa', time: 'Nov 2026 – Present', via: 'Iowa State University',
     summary: 'Building the sensing and control system for Cy4CEA, Iowa State’s indoor hydroponics testbed.',
     points: ['Connecting crop cameras, Modbus sensor networks and PLC safety interlocks to one lab computer that handles the data and the safety logic.',
