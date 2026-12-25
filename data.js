@@ -462,10 +462,10 @@ export const certs = [
 ]
 
 export const education = [
-  { logo: 'isu', title: 'B.S. Computer Engineering', org: 'Iowa State University', place: 'Ames, Iowa', time: 'Aug 2026 – May 2028 (expected)',
+  { logo: 'isu', title: 'B.S. Computer Engineering', org: 'Iowa State University', place: 'Ames, Iowa', time: 'Expected May 2028',
     lines: ['Minor in Cyber-Physical Systems', 'GPA 3.76 / 4.00 · Junior'],
     courses: ['Embedded Systems I', 'Electric Circuits and Systems'], photo: ['isu_campanile', 'The Campanile, Iowa State'] },
-  { logo: 'bits', title: 'B.E. (Hons) Computer Science', org: 'BITS Pilani, Hyderabad Campus', place: 'Hyderabad, India', time: 'Aug 2024 – May 2026',
+  { logo: 'bits', title: 'B.E. (Hons) Computer Science', org: 'BITS Pilani, Hyderabad Campus', place: 'Hyderabad, India',
     lines: ['First two years of the BITS Pilani – Iowa State 2+2 program', 'Elected Student Representative of the 2+2 cohort'],
     courses: ['Computer Programming', 'Data Structures and Algorithms', 'Object Oriented Programming', 'Database Systems', 'Digital Design', 'Microprocessors and Interfacing'], photo: ['bits_hyd', 'BITS Pilani, Hyderabad Campus'] },
 ];
