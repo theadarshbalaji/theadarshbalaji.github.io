@@ -972,3 +972,13 @@ pre.code{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 @media(max-width:640px){.snav a{padding:18px 18px}}
 .gallery.wide{max-width:780px}
 @media(max-width:640px){.pnav a{padding:18px 16px}.pnav b{font-size:15px}}
+/* narrow phones: keep the whole logo and Résumé button on screen */
+.top .logo{flex:none}
+@media(max-width:380px){.top .wrap{padding:0 14px;gap:8px}.hdr{gap:4px}.hic{width:32px;height:32px}.hdr .pill.solid{padding:0 12px;font-size:14px}}
+/* LoadSense tiles: "critical" sits in the corner, clear of the name */
+@media(max-width:640px){.load em{position:absolute;display:inline;top:6px;right:10px}.load{padding-top:22px}}
+/* project tag and date wrap without an indent */
+.kicker:has(.pdate){display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.kicker .pdate{margin-left:0}
+/* space between the last divider and Previous / Next */
+.block~.pnav,.gal~.pnav{margin-top:32px}
