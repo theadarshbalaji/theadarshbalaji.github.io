@@ -1,4 +1,4 @@
-import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1798200000';
+import { projects, jobs, leadership, clubs, letters, certs, education, GH } from './data.js?v=1798651700';
 import { mountScene, mountHero } from './scenes.js?v=1798200000';
 import { mountDemo } from './demos.js?v=1798200000';
 import { createStars } from './stars.js?v=1798200000';
